@@ -1,0 +1,257 @@
+{
+ "note": "expect 为空表示没有能对应的单一工具（负例，不计入召回指标）；session 抽出的 20 条里仅 6 条可标注",
+ "from_sessions": 20,
+ "from_supplement": 30,
+ "items": [
+  {
+   "text": "所有对话",
+   "expect": "list_sessions",
+   "src": "session"
+  },
+  {
+   "text": "所有对话分类并提取技能",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "清除所有对话内容",
+   "expect": "context_clean",
+   "src": "session"
+  },
+  {
+   "text": "分析当前所有数据",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "当前agent和工业级agent对比",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "继续",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "当前项目进程和耗电",
+   "expect": "top_processes",
+   "src": "session"
+  },
+  {
+   "text": "这些进程能不能合并成一个",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "我按exit后还有几个",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "改一下，网页版只有用的时候开",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "为什么上下文长这么快，之前都没有这么快",
+   "expect": "context_status",
+   "src": "session"
+  },
+  {
+   "text": "他是按日期算的，有时候又突然改",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "你好",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "，没有输出了",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "重启成功了吗",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "为什么价格显示还是不对还有token",
+   "expect": "balance_check",
+   "src": "session"
+  },
+  {
+   "text": "输出所有特殊字符",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "研究这些特殊字符在agent输出中是否有用处",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "你来优化吧",
+   "expect": "",
+   "src": "session"
+  },
+  {
+   "text": "输出所有渲染块，让我看看你能渲染什么",
+   "expect": "render",
+   "src": "session"
+  },
+  {
+   "text": "查电量",
+   "expect": "battery_status",
+   "src": "supplement"
+  },
+  {
+   "text": "看天气",
+   "expect": "",
+   "src": "supplement"
+  },
+  {
+   "text": "读 config.toml",
+   "expect": "read_file",
+   "src": "supplement"
+  },
+  {
+   "text": "搜 xxx",
+   "expect": "web_search",
+   "src": "supplement"
+  },
+  {
+   "text": "截图",
+   "expect": "screenshot",
+   "src": "supplement"
+  },
+  {
+   "text": "列目录",
+   "expect": "list_dir",
+   "src": "supplement"
+  },
+  {
+   "text": "发微信",
+   "expect": "open_app",
+   "src": "supplement"
+  },
+  {
+   "text": "定时提醒",
+   "expect": "schedule_add",
+   "src": "supplement"
+  },
+  {
+   "text": "看上次对话",
+   "expect": "list_sessions",
+   "src": "supplement"
+  },
+  {
+   "text": "今天花多少钱",
+   "expect": "balance_check",
+   "src": "supplement"
+  },
+  {
+   "text": "记一下这件事",
+   "expect": "remember",
+   "src": "supplement"
+  },
+  {
+   "text": "看没做完的任务",
+   "expect": "task_list",
+   "src": "supplement"
+  },
+  {
+   "text": "打开微信",
+   "expect": "open_app",
+   "src": "supplement"
+  },
+  {
+   "text": "现在在哪个应用",
+   "expect": "current_app",
+   "src": "supplement"
+  },
+  {
+   "text": "内存还剩多少",
+   "expect": "storage_info",
+   "src": "supplement"
+  },
+  {
+   "text": "读 PDF",
+   "expect": "pdf_read",
+   "src": "supplement"
+  },
+  {
+   "text": "翻译成英文",
+   "expect": "",
+   "src": "supplement"
+  },
+  {
+   "text": "检查网络",
+   "expect": "wifi_info",
+   "src": "supplement"
+  },
+  {
+   "text": "有没有新短信",
+   "expect": "sms_list",
+   "src": "supplement"
+  },
+  {
+   "text": "打开相机",
+   "expect": "open_app",
+   "src": "supplement"
+  },
+  {
+   "text": "查位置",
+   "expect": "get_location",
+   "src": "supplement"
+  },
+  {
+   "text": "总结文件",
+   "expect": "pdf_summary",
+   "src": "supplement"
+  },
+  {
+   "text": "看进程",
+   "expect": "top_processes",
+   "src": "supplement"
+  },
+  {
+   "text": "装 xxx 包",
+   "expect": "run_shell",
+   "src": "supplement"
+  },
+  {
+   "text": "备份配置",
+   "expect": "self_backup",
+   "src": "supplement"
+  },
+  {
+   "text": "切 xxx 模式",
+   "expect": "apply_preset",
+   "src": "supplement"
+  },
+  {
+   "text": "算一下",
+   "expect": "",
+   "src": "supplement"
+  },
+  {
+   "text": "清临时文件",
+   "expect": "run_shell",
+   "src": "supplement"
+  },
+  {
+   "text": "电池温度",
+   "expect": "battery_status",
+   "src": "supplement"
+  },
+  {
+   "text": "查日程",
+   "expect": "schedule_list",
+   "src": "supplement"
+  }
+ ]
+}

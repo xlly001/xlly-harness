@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>控制台 · XLLY</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  /* 控制台页专用小样式，不动主样式表，避免影响对话页 */
+  .m-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 6px;
+          position:sticky;top:0;z-index:5;background:inherit;
+          scrollbar-width:none}
+  .m-tabs::-webkit-scrollbar{display:none}
+  .m-tab{flex:0 0 auto;padding:8px 14px;border-radius:10px;
+         border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+         color:inherit;font-size:14px;font-weight:600;white-space:nowrap}
+  .m-tab.active{background:rgba(120,190,255,.22);border-color:rgba(140,200,255,.5)}
+  .m-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+         padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .m-row:last-child{border-bottom:none}
+  .m-main{min-width:0;flex:1}
+  .m-title{font-weight:600;font-size:14px;word-break:break-word}
+  .m-sub{color:#8b9bb0;font-size:12.5px;margin-top:3px;word-break:break-word;
+         white-space:pre-wrap}
+  .m-acts{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+  .m-acts button{padding:6px 10px;border-radius:8px;font-size:12.5px}
+  .m-badge{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11.5px;
+           border:1px solid rgba(255,255,255,.18);margin-left:6px;white-space:nowrap}
+  .m-empty{color:#8b9bb0;padding:16px 0;font-size:13.5px}
+  .m-input{display:flex;gap:8px;margin:12px 0}
+  .m-input input{flex:1;min-width:0}
+  .m-err{color:#ff8a8a;font-size:13px;padding:10px 0;white-space:pre-wrap}
+  .m-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .m-stat{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:7px 11px;
+          font-size:12.5px;background:rgba(255,255,255,.04)}
+  .m-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+  .m-kv b{font-weight:600;color:#a9bdd2}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/">对话</a>
+  <a href="/manage.html" class="active">控制台</a>
+  <a href="/events.html">事件</a>
+  <a href="/workflows.html">工作流</a>
+  <a href="/traces.html">轨迹</a>
+  <a href="/schedule.html">定时</a>
+  <a href="/logs.html">日志</a>
+</nav>
+<div class="m-tabs" id="tabs"></div>
+<main>
+  <section class="panel" id="panel"></section>
+</main>
+
+<script src="/static/common.js"></script>
+<script>
+const panel = document.getElementById('panel');
+const tabsEl = document.getElementById('tabs');
+let current = 'skills';
+
+function h(html){ panel.innerHTML = html; }
+function bad(e){ h('<div class="m-err">加载失败：' + escHtml(e && e.message || e) + '</div>'); }
+function badge(t, color){
+  return '<span class="m-badge"' + (color ? ' style="color:' + color + '"' : '') + '>' + escHtml(t) + '</span>';
+}
+async function guard(fn){ try { await fn(); } catch(e){ bad(e); } }
+
+// ── 技能 ──────────────────────────────────────────
+async function loadSkills(){
+  const d = await API.get('/v1/skills');
+  const st = d.stats || {};
+  const by = st.by_status || {};
+  let html = '<div class="m-stats">' +
+    '<div class="m-stat">总计 <b>' + (st.total || 0) + '</b></div>' +
+    Object.keys(by).map(k => '<div class="m-stat">' + escHtml(k) + ' <b>' + by[k] + '</b></div>').join('') +
+    '</div>';
+  const list = d.skills || [];
+  if (!list.length) return h(html + '<div class="m-empty">（没有技能）</div>');
+  html += list.map(s =>
+    '<div class="m-row" data-name="' + escHtml(s.name) + '">' +
+      '<div class="m-main">' +
+        '<div class="m-title">' + escHtml(s.name) + badge(s.status || '?') +
+          (s.uses ? badge('用过 ' + s.uses + ' 次') : '') + '</div>' +
+        '<div class="m-sub">' + escHtml(s.description || '') + '</div>' +
+      '</div>' +
+      '<div class="m-acts">' +
+        '<button data-act="run">运行</button>' +
+        '<button data-act="del">删除</button>' +
+      '</div>' +
+    '</div>').join('');
+  h(html);
+  panel.querySelectorAll('.m-row').forEach(row => {
+    const name = row.dataset.name;
+    row.querySelector('[data-act=run]').onclick = async () => {
+      const input = prompt('传给技能的输入（可留空）：', '') || '';
+      h('<div class="m-empty">正在执行 ' + escHtml(name) + ' …</div>');
+      const r = await API.post('/v1/skills/run', {name, input});
+      h('<div class="m-sub" style="white-space:pre-wrap">' +
+        escHtml(r.result || r.detail || JSON.stringify(r, null, 2)) + '</div>' +
+        '<div class="m-input"><button id="back">返回列表</button></div>');
+      document.getElementById('back').onclick = () => guard(loadSkills);
+    };
+    row.querySelector('[data-act=del]').onclick = async () => {
+      if (!confirm('删除技能 ' + name + ' ？')) return;
+      await API.post('/v1/skills/delete', {name});
+      guard(loadSkills);
+    };
+  });
+}
+
+// ── 人格 ──────────────────────────────────────────
+async function loadPersonas(){
+  const d = await API.get('/v1/personas');
+  const list = d.personas || [];
+  const cur = d.current || '';
+  let html = '<div class="m-stats"><div class="m-stat">当前人格 <b>' +
+             escHtml(cur || '无') + '</b></div></div>';
+  if (!list.length) return h(html + '<div class="m-empty">（没有自定义人格，只有内置的）</div>');
+  html += list.map(p =>
+    '<div class="m-row" data-name="' + escHtml(p.name) + '">' +
+      '<div class="m-main">' +
+        '<div class="m-title">' + escHtml(p.label || p.name) +
+          (p.name === cur ? badge('使用中', '#7ee0a0') : '') + '</div>' +
+        '<div class="m-sub">' + escHtml(p.desc || '') + '</div>' +
+      '</div>' +
+      '<div class="m-acts"><button data-act="sw">' +
+        (p.name === cur ? '已在用' : '切换') + '</button></div>' +
+    '</div>').join('');
+  h(html);
+  panel.querySelectorAll('.m-row').forEach(row => {
+    const name = row.dataset.name;
+    row.querySelector('[data-act=sw]').onclick = async () => {
+      await API.post('/v1/personas/switch', {name});
+      guard(loadPersonas);
+    };
+  });
+}
+
+// ── 工作区 ────────────────────────────────────────
+async function loadWorkspaces(){
+  const d = await API.get('/v1/workspaces');
+  const list = d.workspaces || [];
+  let html = '<div class="m-stats">' +
+    '<div class="m-stat">当前工作区 <b>' + escHtml(d.current_workspace || '') + '</b></div>' +
+    '<div class="m-stat">当前会话 <b>' + escHtml(d.current_session || '') + '</b></div>' +
+    '<div class="m-stat">目录 <b>' + escHtml(d.cwd || '') + '</b></div>' +
+    '</div>' +
+    '<div class="m-input"><input id="ws-name" placeholder="新工作区名字">' +
+    '<button id="ws-add">新建</button></div>';
+  if (!list.length) return h(html + '<div class="m-empty">（没有工作区）</div>');
+  html += list.map(w => {
+    const isCur = w.name === d.current_workspace;
+    const sess = (w.sessions || []).map(s =>
+      '<button class="m-badge" data-ws="' + escHtml(w.name) + '" data-sess="' +
+      escHtml(s) + '" style="cursor:pointer;background:transparent;color:inherit">' +
+      (s === d.current_session && isCur ? '● ' : '') + escHtml(s) + '</button>').join(' ');
+    return '<div class="m-row" data-name="' + escHtml(w.name) + '">' +
+      '<div class="m-main">' +
+        '<div class="m-title">' + escHtml(w.name) +
+          (isCur ? badge('当前', '#7ee0a0') : '') +
+          badge((w.session_count || 0) + ' 个会话') +
+          badge((w.msgs || 0) + ' 条消息') + '</div>' +
+        '<div class="m-sub">' + escHtml(w.cwd || '') + '</div>' +
+        '<div class="m-sub">' + (sess || '（无会话）') + '</div>' +
+      '</div>' +
+      '<div class="m-acts">' +
+        (isCur ? '' : '<button data-act="sw">切到此区</button>') +
+        '<button data-act="del">删除</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  h(html);
+
+  document.getElementById('ws-add').onclick = async () => {
+    const name = (document.getElementById('ws-name').value || '').trim();
+    if (!name) return alert('先填名字');
+    await API.post('/v1/workspaces/create', {name});
+    guard(loadWorkspaces);
+  };
+  panel.querySelectorAll('[data-sess]').forEach(b => {
+    b.onclick = async () => {
+      await API.post('/v1/sessions/switch',
+                     {workspace: b.dataset.ws, name: b.dataset.sess});
+      guard(loadWorkspaces);
+    };
+  });
+  panel.querySelectorAll('.m-row').forEach(row => {
+    const name = row.dataset.name;
+    const sw = row.querySelector('[data-act=sw]');
+    if (sw) sw.onclick = async () => {
+      await API.post('/v1/workspaces/switch', {name});
+      guard(loadWorkspaces);
+    };
+    row.querySelector('[data-act=del]').onclick = async () => {
+      if (!confirm('删除工作区 ' + name + '（含它的会话与记忆）？')) return;
+      await API.post('/v1/workspaces/delete', {name});
+      guard(loadWorkspaces);
+    };
+  });
+}
+
+// ── 任务清单 ──────────────────────────────────────
+async function loadTasks(){
+  const d = await API.get('/v1/tasks');
+  const s = d.summary || {};
+  const list = d.tasks || [];
+  let html = '<div class="m-stats">' +
+    ['pending', 'in_progress', 'done', 'blocked'].map(k =>
+      '<div class="m-stat">' + k + ' <b>' + (s[k] || 0) + '</b></div>').join('') +
+    '<div class="m-stat">会话 <b>' + escHtml(d.session || '') + '</b></div>' +
+    '</div>' +
+    '<div class="m-input"><input id="tk-title" placeholder="新任务"></input>' +
+    '<button id="tk-add">添加</button></div>';
+  if (!list.length) return h(html + '<div class="m-empty">（当前会话还没有任务）</div>');
+  html += list.map(t =>
+    '<div class="m-row" data-id="' + escHtml(t.id) + '" data-st="' + escHtml(t.status || '') + '">' +
+      '<div class="m-main">' +
+        '<div class="m-title">' + escHtml(t.title || '') + badge(t.status || '?') +
+          (t.priority ? badge('P' + t.priority) : '') + '</div>' +
+        (t.note ? '<div class="m-sub">' + escHtml(t.note) + '</div>' : '') +
+      '</div>' +
+      '<div class="m-acts">' +
+        '<button data-act="done">完成</button>' +
+        '<button data-act="del">删除</button>' +
+      '</div>' +
+    '</div>').join('');
+  h(html);
+  document.getElementById('tk-add').onclick = async () => {
+    const title = (document.getElementById('tk-title').value || '').trim();
+    if (!title) return alert('先填任务标题');
+    await API.post('/v1/tasks/add', {title});
+    guard(loadTasks);
+  };
+  panel.querySelectorAll('.m-row').forEach(row => {
+    const id = row.dataset.id;
+    row.querySelector('[data-act=done]').onclick = async () => {
+      await API.post('/v1/tasks/update', {id, status: 'done'});
+      guard(loadTasks);
+    };
+    row.querySelector('[data-act=del]').onclick = async () => {
+      await API.post('/v1/tasks/remove', {id});
+      guard(loadTasks);
+    };
+  });
+}
+
+// ── 记忆（情节 + 经验） ───────────────────────────
+async function loadMemory(){
+  const [ep, ls] = await Promise.all([
+    API.get('/v1/memory/episodes').catch(() => ({episodes: []})),
+    API.get('/v1/memory/lessons').catch(() => ({lessons: []})),
+  ]);
+  const eps = ep.episodes || [];
+  const les = ls.lessons || [];
+  let html = '<div class="m-stats">' +
+    '<div class="m-stat">情节记忆 <b>' + eps.length + '</b></div>' +
+    '<div class="m-stat">经验库 <b>' + les.length + '</b></div></div>';
+  html += '<div class="m-title" style="margin:10px 0 4px">情节记忆</div>';
+  html += eps.length ? eps.slice(0, 40).map(e =>
+    '<div class="m-row"><div class="m-main"><div class="m-title">' +
+      escHtml(e.summary || e.text || '') +
+      (e.importance != null ? badge('重要 ' + e.importance) : '') + '</div>' +
+      (e.detail ? '<div class="m-sub">' + escHtml(String(e.detail).slice(0, 300)) + '</div>' : '') +
+    '</div></div>').join('') : '<div class="m-empty">（无）</div>';
+  html += '<div class="m-title" style="margin:16px 0 4px">经验库</div>';
+  html += les.length ? les.slice(0, 40).map(l =>
+    '<div class="m-row"><div class="m-main"><div class="m-title">' +
+      escHtml(l.kind || '') + badge(l.id || '') + '</div>' +
+      '<div class="m-sub">' + escHtml(String(l.summary || '').slice(0, 400)) + '</div>' +
+    '</div></div>').join('') : '<div class="m-empty">（无）</div>';
+  h(html);
+}
+
+// ── 后台队列 ──────────────────────────────────────
+async function loadQueue(){
+  const d = await API.get('/v1/queue');
+  const list = d.tasks || [];
+  let html = '<div class="m-stats"><div class="m-stat">队列 <b>' + list.length +
+             '</b></div></div>';
+  if (!list.length) return h(html + '<div class="m-empty">（队列为空）</div>');
+  html += list.map(t =>
+    '<div class="m-row" data-id="' + escHtml(t.id) + '">' +
+      '<div class="m-main">' +
+        '<div class="m-title">' + escHtml(t.task || '') + badge(t.status || '?') +
+          (t.priority ? badge('P' + t.priority) : '') + '</div>' +
+        (t.result ? '<div class="m-sub">' + escHtml(String(t.result).slice(0, 300)) + '</div>' : '') +
+      '</div>' +
+      '<div class="m-acts">' +
+        (t.status === 'pending' ? '<button data-act="rm">取消</button>' : '') +
+      '</div>' +
+    '</div>').join('');
+  h(html);
+  panel.querySelectorAll('.m-row').forEach(row => {
+    const b = row.querySelector('[data-act=rm]');
+    if (b) b.onclick = async () => {
+      await API.post('/v1/queue/remove', {id: row.dataset.id});
+      guard(loadQueue);
+    };
+  });
+}
+
+// ── 知识库 ────────────────────────────────────────
+async function loadRag(){
+  const d = await API.get('/v1/rag/docs');
+  const docs = d.docs || [];
+  let html = '<div class="m-stats"><div class="m-stat">已索引文档 <b>' +
+             docs.length + '</b></div></div>' +
+    '<div class="m-input"><input id="rag-q" placeholder="语义搜索…"></input>' +
+    '<button id="rag-go">搜索</button></div><div id="rag-out"></div>';
+  html += docs.length ? docs.map(x =>
+    '<div class="m-row"><div class="m-main"><div class="m-title">' +
+      escHtml(typeof x === 'string' ? x : (x.path || x.name || '')) + '</div></div></div>'
+    ).join('') : '<div class="m-empty">（知识库为空，可以让 agent 用 rag_index_file 建索引）</div>';
+  h(html);
+  document.getElementById('rag-go').onclick = async () => {
+    const q = (document.getElementById('rag-q').value || '').trim();
+    if (!q) return;
+    const out = document.getElementById('rag-out');
+    out.innerHTML = '<div class="m-empty">搜索中…</div>';
+    const r = await API.post('/v1/rag/search', {query: q, top_k: 8});
+    const hits = r.hits || r.results || [];
+    out.innerHTML = hits.length ? hits.map(x =>
+      '<div class="m-row"><div class="m-main"><div class="m-title">' +
+        escHtml(x.path || x.source || '') + badge(x.score != null ? Number(x.score).toFixed(3) : '') +
+        '</div><div class="m-sub">' + escHtml(String(x.text || x.content || '').slice(0, 400)) +
+        '</div></div></div>').join('') : '<div class="m-empty">（无命中）</div>';
+  };
+}
+
+// ── 状态 ──────────────────────────────────────────
+async function loadStatus(){
+  const d = await API.get('/v1/status');
+  const kv = [
+    ['版本', d.version], ['模型', d.model], ['厂商', d.provider],
+    ['会话', d.session], ['工作区', d.workspace], ['目录', d.cwd],
+    ['省电模式', d.power_save ? '开' : '关'],
+  ];
+  let html = '<div class="m-kv">' + kv.map(([k, v]) =>
+    '<b>' + escHtml(k) + '</b><span>' + escHtml(String(v == null ? '-' : v)) + '</span>'
+  ).join('') + '</div>';
+  if (d.tokens) {
+    html += '<div class="m-title" style="margin:16px 0 6px">Token 用量</div>' +
+      '<div class="m-kv">' + Object.keys(d.tokens).map(k =>
+        '<b>' + escHtml(k) + '</b><span>' + escHtml(String(d.tokens[k])) + '</span>'
+      ).join('') + '</div>';
+  }
+  h(html);
+}
+
+// ── 标签与初始化 ──────────────────────────────────
+const TABS = [
+  {id: 'skills', label: '技能', fn: loadSkills},
+  {id: 'personas', label: '人格', fn: loadPersonas},
+  {id: 'workspaces', label: '工作区', fn: loadWorkspaces},
+  {id: 'tasks', label: '任务', fn: loadTasks},
+  {id: 'memory', label: '记忆', fn: loadMemory},
+  {id: 'queue', label: '队列', fn: loadQueue},
+  {id: 'rag', label: '知识库', fn: loadRag},
+  {id: 'status', label: '状态', fn: loadStatus},
+];
+function showTab(id){
+  current = id;
+  tabsEl.querySelectorAll('.m-tab').forEach(b =>
+    b.classList.toggle('active', b.dataset.id === id));
+  const t = TABS.find(x => x.id === id);
+  h('<div class="m-empty">加载中…</div>');
+  guard(t.fn);
+}
+tabsEl.innerHTML = TABS.map(t =>
+  '<button class="m-tab" data-id="' + t.id + '">' + t.label + '</button>').join('');
+tabsEl.querySelectorAll('.m-tab').forEach(b =>
+  b.onclick = () => showTab(b.dataset.id));
+showTab('skills');
+</script>
+</body>
+</html>

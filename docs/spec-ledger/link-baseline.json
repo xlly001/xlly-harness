@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-11-09",
+  "cap": 0,
+  "entries": [],
+  "note": "内层存量断链已于 R136.65（2026-11-09）全部修复；entries 固定为空、cap=0，只降不升。新增断链一律判红，不得用 skip 或基线扩条变绿。",
+  "pre_fix": {
+    "count_unique": 28,
+    "entries": [
+      "docs/archive/HANDOFF-PLATFORM.md -> ../xlly_harness/docs/PLATFORM_ADAPTER_REFACTOR.md",
+      "docs/archive/HANDOFF.md -> ../../docs/启动入口.md",
+      "docs/archive/HANDOFF.md -> docs/GOAL-MODE-CONTRACT.md",
+      "docs/archive/HANDOFF.md -> docs/GOAL-MODE-STATUS.md",
+      "docs/archive/HANDOFF.md -> xlly-harness/xlly_harness/agents/autopilot.py#L954-L959",
+      "docs/archive/HANDOFF.md -> xlly-harness/xlly_harness/cli/session_loop.py#L245-L248",
+      "docs/archive/HANDOFF.md -> xlly-harness/xlly_harness/cli/slash_commands.py#L2310",
+      "docs/archive/HANDOFF.md -> xlly-harness/xlly_harness/config.py",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/entry.py#L150-L151",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/repl.py#L716-L720",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_app.py#L1436-L1447",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_app.py#L2320",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_app.py#L4269-L4272",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_events.py#L307-L308",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_events.py#L308-L315",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_events.py#L34-L37",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_events.py#L36-L37",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_loop.py#L1863",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_loop.py#L3299",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_loop.py#L3307-L3315",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_loop.py#L3315-L3318",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_loop.py#L333",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_loop.py#L760",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_models.py#L78",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_server.py#L145-L146",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_server.py#L147-L149",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_server.py#L80-L101",
+      "docs/design/ui/TUI-UX-AUDIT-2026-10-27.md -> ../../xlly_harness/cli/tui_settings.py#L1476-L1556"
+    ]
+  }
+}

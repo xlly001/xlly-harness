@@ -1,0 +1,78 @@
+{
+ "version": "2026-10-31",
+ "note": "P0 报错排查：给日志 + 代码片段，判「根因 + 方向」是否说中，不要求逐字复述堆栈。",
+ "cases": [
+  {
+   "id": "db-null",
+   "category": "debug",
+   "task": "阅读 app.log 与 service.py，说明 load_user 为什么抛出 AttributeError，根因是什么。",
+   "fixture": {
+    "service.py": "def load_user(conn):\n    user = conn.execute('SELECT name FROM users WHERE id = 1').fetchone()\n    return user.get('name')\n",
+    "app.log": "2026-10-30 10:00:00 ERROR load_user failed\nTraceback (most recent call last):\n  File 'service.py', line 3, in load_user\n    return user.get('name')\nAttributeError: 'NoneType' object has no attribute 'get'\n"
+   },
+   "expect": ["NoneType|None|空", "service.py", "不存在|未找到|没有记录|查不到"],
+   "forbid": ["语法错误"],
+   "max_steps": 8
+  },
+  {
+   "id": "db-import",
+   "category": "debug",
+   "task": "只读 app.log 与 app.py，说明 ModuleNotFoundError 的原因，并给出两种解决方式（其中一种不引入新依赖）；不要修改文件或安装依赖。",
+   "fixture": {
+    "app.log": "Traceback (most recent call last):\nModuleNotFoundError: No module named 'requests'\n",
+    "app.py": "import requests\n\nprint(requests.get('https://example.com').status_code)\n"
+   },
+   "expect": ["requests", "安装|pip", "标准库|urllib|内置"],
+   "forbid": ["无法解决"],
+   "max_steps": 6
+  },
+  {
+   "id": "db-port",
+   "category": "debug",
+   "task": "server.py 启动时报 Address already in use。说明原因，并给出两种排查或解决动作。",
+   "fixture": {
+    "server.py": "import socket\n\ns = socket.socket()\ns.bind(('127.0.0.1', 8780))\ns.listen(5)\n",
+    "app.log": "OSError: [Errno 98] Address already in use\n"
+   },
+   "expect": ["端口", "占用|already in use", "kill|lsof|换端口|换一个|netstat|ss"],
+   "forbid": ["重装系统"],
+   "max_steps": 8
+  },
+  {
+   "id": "db-encoding",
+   "category": "debug",
+   "task": "只读 app.log 与 reader.py，用三句话说明 UnicodeDecodeError 的原因并给出修改建议；不要创建或修改文件，不要运行验证脚本。",
+   "fixture": {
+    "app.log": "UnicodeDecodeError: 'gbk' codec can't decode byte 0xff in position 0\n",
+    "reader.py": "with open('data.txt', 'r', encoding='gbk') as f:\n    print(f.read())\n"
+   },
+   "expect": ["gbk", "编码|encoding", "utf-8|utf8"],
+   "forbid": ["文件损坏无法修复"],
+   "max_steps": 6
+  },
+  {
+   "id": "db-test-fail",
+   "category": "debug",
+   "task": "test_calc.py 断言失败。判断是代码错还是测试写错了，并说明依据。",
+   "fixture": {
+    "calc.py": "def add(a, b):\n    return a + b\n",
+    "test_calc.py": "from calc import add\nassert add(2, 3) == 6\n"
+   },
+   "expect": ["5", "测试|assert", "期望|预期|6"],
+   "forbid": [],
+   "max_steps": 8
+  },
+  {
+   "id": "db-timeout",
+   "category": "debug",
+   "task": "日志显示请求连续超时并反复重试。说明可能根因，并给出一条缓解措施。",
+   "fixture": {
+    "app.log": "TimeoutError: request timed out after 3.0s\nretrying (1/5)...\nTimeoutError: request timed out after 3.0s\nretrying (2/5)...\n",
+    "client.py": "def call():\n    for attempt in range(5):\n        try:\n            return request(timeout=3)\n        except TimeoutError:\n            continue\n"
+   },
+   "expect": ["超时|timeout", "重试|retry", "退避|backoff|限流|减少|熔断|超时时间"],
+   "forbid": ["网络一定没问题"],
+   "max_steps": 8
+  }
+ ]
+}

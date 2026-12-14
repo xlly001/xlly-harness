@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XLLY 下一代架构：一内核 × 三横切</title>
+<style>
+  :root {
+    --bg-0: #070b16;
+    --bg-1: #0d1428;
+    --core: #16233d;
+    --core-line: #3b82f6;
+    --dev: #10b981;
+    --proto: #a855f7;
+    --obs: #f59e0b;
+    --base: #1a2438;
+    --base-line: #475569;
+    --entry: #24303f;
+    --entry-line: #64748b;
+    --t-primary: #eef2f8;
+    --t-secondary: #9fb0c9;
+    --t-dim: #6b7d99;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 20% 0%, #12203c 0%, var(--bg-0) 55%, #05080f 100%);
+    color: var(--t-primary);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border: 1px solid #1e2c44;
+    border-radius: 12px;
+    background: rgba(20, 30, 50, 0.55);
+    font-size: 13px;
+    color: var(--t-secondary);
+  }
+  .legend b { color: var(--t-primary); font-weight: 600; }
+  .lg { display: flex; align-items: center; gap: 8px; }
+  .sw { width: 26px; height: 3px; border-radius: 2px; }
+  .foot {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--t-dim);
+    line-height: 1.9;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<svg viewBox="0 0 1400 1520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XLLY 下一代架构图：一内核、三横切、底座能力">
+  <defs>
+    <linearGradient id="gCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b2c4a"/>
+      <stop offset="100%" stop-color="#111b31"/>
+    </linearGradient>
+    <linearGradient id="gDev" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e3b32"/>
+      <stop offset="100%" stop-color="#0b2622"/>
+    </linearGradient>
+    <linearGradient id="gProto" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#33204d"/>
+      <stop offset="100%" stop-color="#1d1430"/>
+    </linearGradient>
+    <linearGradient id="gObs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d2c0e"/>
+      <stop offset="100%" stop-color="#251a08"/>
+    </linearGradient>
+    <linearGradient id="gBase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1c2740"/>
+      <stop offset="100%" stop-color="#141d2f"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f7ba8"/>
+    </marker>
+    <marker id="arLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arDot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a855f7"/>
+    </marker>
+  </defs>
+
+  <!-- ============ 标题 ============ -->
+  <text x="700" y="54" text-anchor="middle" fill="#f0f5ff" font-size="31" font-weight="700" letter-spacing="1">XLLY 下一代架构 · 一内核 × 三横切</text>
+  <text x="700" y="88" text-anchor="middle" fill="#8fa6c4" font-size="15">并行度参数化：P=1 就是单设备，P=N 就是孪生协同 —— 同一颗核，不改代码路径</text>
+
+  <!-- ============ 入口层 ============ -->
+  <text x="60" y="132" fill="#7f92ad" font-size="13" font-weight="600" letter-spacing="2">入口层 · 适配器（只管翻译，不承载逻辑）</text>
+
+  <g>
+    <rect x="60"   y="146" width="200" height="54" rx="10" fill="#1b2637" stroke="#64748b" stroke-width="1.2"/>
+    <text x="160"  y="169" text-anchor="middle" fill="#dbe6f5" font-size="15" font-weight="600">命令行 CLI</text>
+    <text x="160"  y="188" text-anchor="middle" fill="#7f92ad" font-size="11.5">已有</text>
+
+    <rect x="280"  y="146" width="200" height="54" rx="10" fill="#1b2637" stroke="#64748b" stroke-width="1.2"/>
+    <text x="380"  y="169" text-anchor="middle" fill="#dbe6f5" font-size="15" font-weight="600">终端界面 TUI</text>
+    <text x="380"  y="188" text-anchor="middle" fill="#7f92ad" font-size="11.5">已有</text>
+
+    <rect x="500"  y="146" width="200" height="54" rx="10" fill="#1b2637" stroke="#64748b" stroke-width="1.2"/>
+    <text x="600"  y="169" text-anchor="middle" fill="#dbe6f5" font-size="15" font-weight="600">网页 / HTTP</text>
+    <text x="600"  y="188" text-anchor="middle" fill="#7f92ad" font-size="11.5">已有</text>
+
+    <rect x="720"  y="146" width="200" height="54" rx="10" fill="#1b2637" stroke="#3b82f6" stroke-width="1.6"/>
+    <text x="820"  y="169" text-anchor="middle" fill="#dbe6f5" font-size="15" font-weight="600">MCP</text>
+    <text x="820"  y="188" text-anchor="middle" fill="#6fa3e8" font-size="11.5">P1 优先补 · 对外能力</text>
+
+    <rect x="940"  y="146" width="200" height="54" rx="10" fill="#1b2637" stroke="#10b981" stroke-width="1.6"/>
+    <text x="1040" y="169" text-anchor="middle" fill="#dbe6f5" font-size="15" font-weight="600">孪生内网 agents_lang</text>
+    <text x="1040" y="188" text-anchor="middle" fill="#4fd1a5" font-size="11.5">已在位 · 主力通道</text>
+
+    <rect x="1160" y="146" width="200" height="54" rx="10" fill="#1b2637" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="1260" y="169" text-anchor="middle" fill="#dbe6f5" font-size="15" font-weight="600">A2A</text>
+    <text x="1260" y="188" text-anchor="middle" fill="#7f92ad" font-size="11.5">后置 · 仅补子集</text>
+  </g>
+
+  <!-- ============ 主体区 ============ -->
+  <text x="60" y="238" fill="#7f92ad" font-size="13" font-weight="600" letter-spacing="2">一内核 · 唯一流程（P 只改并行度，不改路径）</text>
+  <text x="580" y="238" fill="#4fd1a5" font-size="12.5" font-weight="600">横切 A · 设备层</text>
+  <text x="845" y="238" fill="#c084fc" font-size="12.5" font-weight="600">横切 B · 协议层</text>
+  <text x="1110" y="238" fill="#fbbf24" font-size="12.5" font-weight="600">横切 C · 观测层</text>
+
+  <!-- 2026-10-26 状态徽标：✓ 已完成 / ◐ 正在做 -->
+  <g id="status-badges">
+    <text x="60" y="218" fill="#22c55e" font-size="11" font-weight="600">✓ 单机自编排内核</text>
+    <text x="245" y="218" fill="#22c55e" font-size="11">✓ T9/T10 实跑</text>
+    <text x="580" y="218" fill="#22c55e" font-size="11" font-weight="600">✓ T3d 并行派发·组合回归绿</text>
+    <text x="845" y="218" fill="#22c55e" font-size="11" font-weight="600">✓ T3a/T4 证据链·组合回归绿</text>
+    <text x="1110" y="218" fill="#22c55e" font-size="11" font-weight="600">✓ T1/T2 实跑通过</text>
+    <text x="60" y="236" fill="#22c55e" font-size="11" font-weight="600">✓ R3.1 caps 调度</text>
+    <text x="225" y="236" fill="#22c55e" font-size="11" font-weight="600">✓ R3.3 extra_sig</text>
+    <text x="400" y="236" fill="#22c55e" font-size="11" font-weight="600">✓ R3.4 失败注入</text>
+    <text x="580" y="236" fill="#22c55e" font-size="11" font-weight="600">✓ R4 T5 路由接线</text>
+    <text x="745" y="236" fill="#22c55e" font-size="11" font-weight="600">✓ R5 MCP 薄适配</text>
+    <text x="920" y="236" fill="#f59e0b" font-size="11" font-weight="600">◐ R2 真机 P≥2（0-3 段已验）</text>
+    <text x="1110" y="236" fill="#f59e0b" font-size="11" font-weight="600">◐ R3.2 跨设备写锁（需设备）</text>
+  </g>
+
+  <!-- 内核 6 步 -->
+  <g>
+    <!-- 1 目标理解 -->
+    <rect x="60" y="252" width="470" height="110" rx="14" fill="url(#gCore)" stroke="#3b82f6" stroke-width="1.6"/>
+    <circle cx="96" cy="290" r="16" fill="#1d4ed8" opacity="0.9"/>
+    <text x="96" y="296" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">1</text>
+    <text x="126" y="287" fill="#eaf2ff" font-size="17" font-weight="700">目标理解</text>
+    <text x="126" y="307" fill="#5f80ad" font-size="11.5">goal_intake</text>
+    <text x="82" y="336" fill="#a9c0dd" font-size="13">原始诉求 → 目标 + 可验证的验收标准</text>
+    <text x="82" y="353" fill="#7f92ad" font-size="12">没有验收标准就不许开工（先问清，不许猜）</text>
+
+    <!-- 2 分解 -->
+    <rect x="60" y="382" width="470" height="110" rx="14" fill="url(#gCore)" stroke="#3b82f6" stroke-width="1.6"/>
+    <circle cx="96" cy="420" r="16" fill="#1d4ed8" opacity="0.9"/>
+    <text x="96" y="426" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">2</text>
+    <text x="126" y="417" fill="#eaf2ff" font-size="17" font-weight="700">分解</text>
+    <text x="126" y="437" fill="#5f80ad" font-size="11.5">decompose</text>
+    <text x="82" y="466" fill="#a9c0dd" font-size="13">目标 → 任务图 DAG（依赖 + 写作用域）</text>
+    <text x="82" y="483" fill="#7f92ad" font-size="12">write_scopes 已接：写冲突的步骤不进同一批</text>
+
+    <!-- 3 派发 -->
+    <rect x="60" y="512" width="470" height="110" rx="14" fill="url(#gCore)" stroke="#3b82f6" stroke-width="1.6"/>
+    <circle cx="96" cy="550" r="16" fill="#1d4ed8" opacity="0.9"/>
+    <text x="96" y="556" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">3</text>
+    <text x="126" y="547" fill="#eaf2ff" font-size="17" font-weight="700">派发</text>
+    <text x="126" y="567" fill="#5f80ad" font-size="11.5">dispatch · 并行度 P</text>
+    <text x="82" y="596" fill="#a9c0dd" font-size="13">就绪子任务 → 执行者（P=1 本地，P=N 对端）</text>
+    <text x="82" y="613" fill="#7f92ad" font-size="12">同一个接口：本地调用与跨设备委托是同一条路</text>
+
+    <!-- 4 执行 -->
+    <rect x="60" y="642" width="470" height="110" rx="14" fill="url(#gCore)" stroke="#3b82f6" stroke-width="1.6"/>
+    <circle cx="96" cy="680" r="16" fill="#1d4ed8" opacity="0.9"/>
+    <text x="96" y="686" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">4</text>
+    <text x="126" y="677" fill="#eaf2ff" font-size="17" font-weight="700">执行</text>
+    <text x="126" y="697" fill="#5f80ad" font-size="11.5">execute</text>
+    <text x="82" y="726" fill="#a9c0dd" font-size="13">子任务 → 产物（策略路由 + 工具网关）</text>
+    <text x="82" y="743" fill="#7f92ad" font-size="12">策略由注册表按任务特征选，不写死在代码里</text>
+
+    <!-- 5 验收 -->
+    <rect x="60" y="772" width="470" height="110" rx="14" fill="#122a24" stroke="#10b981" stroke-width="1.8"/>
+    <circle cx="96" cy="810" r="16" fill="#059669"/>
+    <text x="96" y="816" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">5</text>
+    <text x="126" y="807" fill="#e9fbf3" font-size="17" font-weight="700">验收 · 证据闸门</text>
+    <text x="126" y="827" fill="#3f9d7c" font-size="11.5">verify</text>
+    <text x="82" y="856" fill="#a7dcc6" font-size="13">产物 → 证据（命令 + 输出摘要，可复验）</text>
+    <text x="82" y="873" fill="#6fae97" font-size="12">空证据一律不算完成 —— 跨设备尤其如此</text>
+
+    <!-- 6 反思 -->
+    <rect x="60" y="902" width="470" height="110" rx="14" fill="url(#gCore)" stroke="#3b82f6" stroke-width="1.6"/>
+    <circle cx="96" cy="940" r="16" fill="#1d4ed8" opacity="0.9"/>
+    <text x="96" y="946" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">6</text>
+    <text x="126" y="937" fill="#eaf2ff" font-size="17" font-weight="700">反思 / 重规划</text>
+    <text x="126" y="957" fill="#5f80ad" font-size="11.5">replan</text>
+    <text x="82" y="986" fill="#a9c0dd" font-size="13">失败 → 分类后重排剩余（目标错 / 步骤错 / 证据不足）</text>
+    <text x="82" y="1003" fill="#7f92ad" font-size="12">只重排没完成的，已完成的不重跑（重放安全）</text>
+
+    <!-- 主干连线 -->
+    <line x1="295" y1="362" x2="295" y2="380" stroke="#5f7ba8" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="295" y1="492" x2="295" y2="510" stroke="#5f7ba8" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="295" y1="622" x2="295" y2="640" stroke="#5f7ba8" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="295" y1="752" x2="295" y2="770" stroke="#5f7ba8" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="295" y1="882" x2="295" y2="900" stroke="#5f7ba8" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <!-- 验收失败回环：5 左边 → 2 左边 -->
+    <path d="M 60 827 L 30 827 L 30 437 L 58 437" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arLoop)"/>
+    <text x="20" y="640" fill="#f59e0b" font-size="11.5" transform="rotate(-90 20 640)" text-anchor="middle">验收失败 → 重规划回环</text>
+  </g>
+
+  <!-- 横切 A 设备层 -->
+  <g>
+    <rect x="580" y="252" width="245" height="760" rx="14" fill="url(#gDev)" stroke="#10b981" stroke-width="1.4"/>
+    <text x="702" y="288" text-anchor="middle" fill="#6ee7b7" font-size="16" font-weight="700">设备层 Device Fabric</text>
+    <text x="702" y="310" text-anchor="middle" fill="#4b8a76" font-size="11.5">供给并行度 P，不决定流程</text>
+    <line x1="600" y1="324" x2="805" y2="324" stroke="#1d5c4a" stroke-width="1"/>
+
+    <text x="600" y="356" fill="#b9e7d5" font-size="13">名册 / 探活</text>
+    <text x="600" y="376" fill="#5f9b87" font-size="11.5">agents_lang list / ping</text>
+
+    <text x="600" y="414" fill="#b9e7d5" font-size="13">能力卡 caps</text>
+    <text x="600" y="434" fill="#5f9b87" font-size="11.5">平台 / 标签 / 电量 / 忙闲</text>
+
+    <text x="600" y="472" fill="#b9e7d5" font-size="13">租约 + 幂等键</text>
+    <text x="600" y="492" fill="#5f9b87" font-size="11.5">同一子任务只被认领一次</text>
+
+    <text x="600" y="530" fill="#b9e7d5" font-size="13">断线重连</text>
+    <text x="600" y="550" fill="#5f9b87" font-size="11.5">对端没了 → 回队列，不丢活</text>
+
+    <text x="600" y="588" fill="#b9e7d5" font-size="13">降级收敛</text>
+    <text x="600" y="608" fill="#5f9b87" font-size="11.5">P 自动降到可用设备数</text>
+
+    <line x1="600" y1="632" x2="805" y2="632" stroke="#1d5c4a" stroke-width="1"/>
+    <text x="600" y="662" fill="#6ee7b7" font-size="12.5" font-weight="600">已有底子</text>
+    <text x="600" y="684" fill="#5f9b87" font-size="11.5">agents_lang/fleet.py</text>
+    <text x="600" y="702" fill="#5f9b87" font-size="11.5">arch/peers.py</text>
+
+    <text x="600" y="742" fill="#6ee7b7" font-size="12.5" font-weight="600">当前进度</text>
+    <text x="600" y="764" fill="#8fc9b5" font-size="11.5">dispatch_many 已接（T3d）</text>
+    <text x="600" y="782" fill="#8fc9b5" font-size="11.5">租约 + 幂等键已接</text>
+    <text x="600" y="800" fill="#8fc9b5" font-size="11.5">待真机 P≥2 验证</text>
+
+    <rect x="600" y="838" width="205" height="150" rx="10" fill="#0a1f1b" stroke="#1d5c4a"/>
+    <text x="702" y="864" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">并行度刻度</text>
+    <text x="616" y="890" fill="#8fc9b5" font-size="11.5">P=1  单设备（默认）</text>
+    <text x="616" y="912" fill="#8fc9b5" font-size="11.5">P=2  结对</text>
+    <text x="616" y="934" fill="#8fc9b5" font-size="11.5">P=3~5 编队</text>
+    <text x="616" y="956" fill="#8fc9b5" font-size="11.5">P=N  网格 / 联合</text>
+    <text x="616" y="978" fill="#4b8a76" font-size="11">P 只是数字，不改路径</text>
+  </g>
+
+  <!-- 横切 B 协议层 -->
+  <g>
+    <rect x="845" y="252" width="245" height="760" rx="14" fill="url(#gProto)" stroke="#a855f7" stroke-width="1.4"/>
+    <text x="967" y="288" text-anchor="middle" fill="#d8b4fe" font-size="16" font-weight="700">协议层 Protocol</text>
+    <text x="967" y="310" text-anchor="middle" fill="#77618f" font-size="11.5">怎么说话、怎么留痕</text>
+    <line x1="865" y1="324" x2="1070" y2="324" stroke="#4c3572" stroke-width="1"/>
+
+    <text x="865" y="356" fill="#e3ccff" font-size="13">agents_lang</text>
+    <text x="865" y="376" fill="#8a74a8" font-size="11.5">孪生内网（主力）</text>
+
+    <text x="865" y="414" fill="#e3ccff" font-size="13">MCP</text>
+    <text x="865" y="434" fill="#8a74a8" font-size="11.5">对外暴露能力（P1）</text>
+
+    <text x="865" y="472" fill="#9d86b8" font-size="13">A2A（虚线后置）</text>
+    <text x="865" y="492" fill="#8a74a8" font-size="11.5">只补子集，不追全集</text>
+
+    <line x1="865" y1="516" x2="1070" y2="516" stroke="#4c3572" stroke-width="1"/>
+    <text x="865" y="548" fill="#d8b4fe" font-size="12.5" font-weight="600">事件日志（替代黑板）</text>
+    <text x="865" y="570" fill="#8a74a8" font-size="11.5">append-only，只追加不改</text>
+    <text x="865" y="588" fill="#8a74a8" font-size="11.5">可重放 / 可审计 / 无写冲突</text>
+
+    <text x="865" y="626" fill="#d8b4fe" font-size="12.5" font-weight="600">证据契约</text>
+    <text x="865" y="648" fill="#8a74a8" font-size="11.5">交付必带 命令 + 输出摘要</text>
+    <text x="865" y="666" fill="#8a74a8" font-size="11.5">空证据 → 不算完成</text>
+
+    <line x1="865" y1="690" x2="1070" y2="690" stroke="#4c3572" stroke-width="1"/>
+    <text x="865" y="720" fill="#d8b4fe" font-size="12.5" font-weight="600">已有底子</text>
+    <text x="865" y="742" fill="#8a74a8" font-size="11.5">team_task_complete</text>
+    <text x="865" y="760" fill="#8a74a8" font-size="11.5">已强制 evidence</text>
+
+    <text x="865" y="800" fill="#d8b4fe" font-size="12.5" font-weight="600">当前进度</text>
+    <text x="865" y="822" fill="#a893c4" font-size="11.5">evidence 已投影为 cmd+out</text>
+    <text x="865" y="840" fill="#a893c4" font-size="11.5">Delivery 空证据不合法</text>
+    <text x="865" y="858" fill="#a893c4" font-size="11.5">trace 随 TaskResult 回传</text>
+
+    <rect x="865" y="880" width="205" height="108" rx="10" fill="#180f26" stroke="#4c3572"/>
+    <text x="967" y="906" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="600">为什么不建黑板</text>
+    <text x="881" y="932" fill="#a893c4" font-size="11.5">可变共享状态 = 并发</text>
+    <text x="881" y="952" fill="#a893c4" font-size="11.5">写冲突 + 谁赢的问题</text>
+    <text x="881" y="972" fill="#a893c4" font-size="11.5">一个框，无穷 bug</text>
+  </g>
+
+  <!-- 横切 C 观测层 -->
+  <g>
+    <rect x="1110" y="252" width="250" height="760" rx="14" fill="url(#gObs)" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="1235" y="288" text-anchor="middle" fill="#fcd34d" font-size="16" font-weight="700">观测层 Observability</text>
+    <text x="1235" y="310" text-anchor="middle" fill="#8a6d34" font-size="11.5">怎么知道谁对、错在哪台</text>
+    <line x1="1130" y1="324" x2="1340" y2="324" stroke="#6b4f16" stroke-width="1"/>
+
+    <text x="1130" y="356" fill="#fde68a" font-size="13">trace_id 贯通</text>
+    <text x="1130" y="376" fill="#9c8348" font-size="11.5">一个目标一个 id，跨设备传</text>
+
+    <text x="1130" y="414" fill="#fde68a" font-size="13">span 三件套</text>
+    <text x="1130" y="434" fill="#9c8348" font-size="11.5">派发 / 执行 / 验收 各自成段</text>
+
+    <text x="1130" y="472" fill="#fde68a" font-size="13">成本账本</text>
+    <text x="1130" y="492" fill="#9c8348" font-size="11.5">每任务花了多少，可归因</text>
+
+    <text x="1130" y="530" fill="#fde68a" font-size="13">健康体检</text>
+    <text x="1130" y="550" fill="#9c8348" font-size="11.5">doctor / 双机对比</text>
+
+    <text x="1130" y="588" fill="#fde68a" font-size="13">重放 replay</text>
+    <text x="1130" y="608" fill="#9c8348" font-size="11.5">事件日志回放，复现故障</text>
+
+    <line x1="1130" y1="632" x2="1340" y2="632" stroke="#6b4f16" stroke-width="1"/>
+    <text x="1130" y="662" fill="#fcd34d" font-size="12.5" font-weight="600">已有底子</text>
+    <text x="1130" y="684" fill="#9c8348" font-size="11.5">cost_digest / self_progress</text>
+    <text x="1130" y="702" fill="#9c8348" font-size="11.5">health.report / 日志</text>
+
+    <text x="1130" y="742" fill="#fcd34d" font-size="12.5" font-weight="600">当前进度</text>
+    <text x="1130" y="764" fill="#b89b5c" font-size="11.5">trace_id 已贯通编排</text>
+    <text x="1130" y="782" fill="#b89b5c" font-size="11.5">跨设备随 Delivery 回传</text>
+    <text x="1130" y="800" fill="#b89b5c" font-size="11.5">真机拼接尚待验证</text>
+
+    <rect x="1130" y="826" width="210" height="162" rx="10" fill="#1a1206" stroke="#6b4f16"/>
+    <text x="1235" y="852" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="600">优先级判断</text>
+    <text x="1146" y="878" fill="#b89b5c" font-size="11.5">比补 MCP / A2A 更重要</text>
+    <text x="1146" y="900" fill="#b89b5c" font-size="11.5">没有 trace，多设备</text>
+    <text x="1146" y="920" fill="#b89b5c" font-size="11.5">就是黑箱：只知道失败，</text>
+    <text x="1146" y="940" fill="#b89b5c" font-size="11.5">不知道哪台哪步失败。</text>
+    <text x="1146" y="966" fill="#fcd34d" font-size="11.5">先把眼睛装上，再长手。</text>
+  </g>
+
+  <!-- ============ 底座 ============ -->
+  <text x="60" y="1064" fill="#7f92ad" font-size="13" font-weight="600" letter-spacing="2">底座 · 能力块（全部复用旧组件，不重造）</text>
+
+  <g>
+    <rect x="60" y="1078" width="200" height="108" rx="12" fill="url(#gBase)" stroke="#475569" stroke-width="1.2"/>
+    <text x="160" y="1092" text-anchor="middle" fill="#f59e0b" font-size="10.5">◐ T5 代码已落</text>
+    <text x="160" y="1106" text-anchor="middle" fill="#dbe6f5" font-size="14" font-weight="600">策略注册表</text>
+    <text x="160" y="1130" text-anchor="middle" fill="#8798b3" font-size="11.5">12 个架构</text>
+    <text x="160" y="1149" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 路由规则</text>
+    <text x="160" y="1168" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 各自校验器</text>
+
+    <rect x="280" y="1078" width="200" height="108" rx="12" fill="url(#gBase)" stroke="#475569" stroke-width="1.2"/>
+    <text x="380" y="1106" text-anchor="middle" fill="#dbe6f5" font-size="14" font-weight="600">工具网关</text>
+    <text x="380" y="1130" text-anchor="middle" fill="#8798b3" font-size="11.5">569 工具（实测）</text>
+    <text x="380" y="1149" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 安全闸门</text>
+    <text x="380" y="1168" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 审批分级</text>
+
+    <rect x="500" y="1078" width="200" height="108" rx="12" fill="url(#gBase)" stroke="#475569" stroke-width="1.2"/>
+    <text x="600" y="1106" text-anchor="middle" fill="#dbe6f5" font-size="14" font-weight="600">记忆 / 学习</text>
+    <text x="600" y="1130" text-anchor="middle" fill="#8798b3" font-size="11.5">四层记忆 + 情节</text>
+    <text x="600" y="1149" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 经验 / 技能</text>
+    <text x="600" y="1168" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 向量检索</text>
+
+    <rect x="720" y="1078" width="200" height="108" rx="12" fill="url(#gBase)" stroke="#475569" stroke-width="1.2"/>
+    <text x="820" y="1106" text-anchor="middle" fill="#dbe6f5" font-size="14" font-weight="600">存储</text>
+    <text x="820" y="1130" text-anchor="middle" fill="#8798b3" font-size="11.5">SQLite 五库</text>
+    <text x="820" y="1149" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 产物 / 索引</text>
+    <text x="820" y="1168" text-anchor="middle" fill="#8798b3" font-size="11.5">+ 一致快照</text>
+
+    <rect x="940" y="1078" width="200" height="108" rx="12" fill="url(#gBase)" stroke="#475569" stroke-width="1.2"/>
+    <text x="1040" y="1106" text-anchor="middle" fill="#dbe6f5" font-size="14" font-weight="600">平台适配</text>
+    <text x="1040" y="1130" text-anchor="middle" fill="#8798b3" font-size="11.5">Windows / Linux / macOS</text>
+    <text x="1040" y="1149" text-anchor="middle" fill="#8798b3" font-size="11.5">Termux / 云</text>
+    <text x="1040" y="1168" text-anchor="middle" fill="#8798b3" font-size="11.5">同一份代码能跑</text>
+
+    <rect x="1160" y="1078" width="200" height="108" rx="12" fill="url(#gBase)" stroke="#475569" stroke-width="1.2"/>
+    <text x="1260" y="1106" text-anchor="middle" fill="#dbe6f5" font-size="14" font-weight="600">任务 / 队列</text>
+    <text x="1260" y="1130" text-anchor="middle" fill="#8798b3" font-size="11.5">持久化 + 断点</text>
+    <text x="1260" y="1149" text-anchor="middle" fill="#8798b3" font-size="11.5">断线续接</text>
+    <text x="1260" y="1168" text-anchor="middle" fill="#8798b3" font-size="11.5">不因重启丢活</text>
+  </g>
+
+  <!-- 底座到主干的承托线 -->
+  <line x1="700" y1="1012" x2="700" y2="1074" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- ============ 三条原则 ============ -->
+  <line x1="60" y1="1236" x2="1360" y2="1236" stroke="#1e2c44" stroke-width="1"/>
+  <text x="60" y="1272" fill="#7f92ad" font-size="13" font-weight="600" letter-spacing="2">三条不可退让的原则</text>
+
+  <rect x="60" y="1290" width="420" height="96" rx="12" fill="#0f1728" stroke="#3b82f6" stroke-width="1"/>
+  <text x="80" y="1318" fill="#9fc3f5" font-size="13.5" font-weight="600">一、只有一条流程</text>
+  <text x="80" y="1342" fill="#8798b3" font-size="12">P 只改并行度，不改代码路径。</text>
+  <text x="80" y="1362" fill="#8798b3" font-size="12">设备少了就变慢，不是换模式。</text>
+
+  <rect x="500" y="1290" width="420" height="96" rx="12" fill="#0f1728" stroke="#10b981" stroke-width="1"/>
+  <text x="520" y="1318" fill="#7fd8b8" font-size="13.5" font-weight="600">二、只追加，不改写</text>
+  <text x="520" y="1342" fill="#8798b3" font-size="12">事件日志代替共享黑板。</text>
+  <text x="520" y="1362" fill="#8798b3" font-size="12">没有共享可变状态，就没有写冲突。</text>
+
+  <rect x="940" y="1290" width="420" height="96" rx="12" fill="#0f1728" stroke="#f59e0b" stroke-width="1"/>
+  <text x="960" y="1318" fill="#fcd34d" font-size="13.5" font-weight="600">三、没有证据不算完成</text>
+  <text x="960" y="1342" fill="#8798b3" font-size="12">任何设备交活必须带可复验证据。</text>
+  <text x="960" y="1362" fill="#8798b3" font-size="12">这条对孪生姊妹尤其重要。</text>
+
+  <!-- 落款 -->
+  <text x="60" y="1444" fill="#3f4f68" font-size="11.5">XLLY 下一代架构 · 单文件自包含 SVG · 零外链零依赖 · 对应文档 docs/design/arch/xlly_next_arch.md</text>
+  <text x="60" y="1466" fill="#3f4f68" font-size="11.5">图内数字均来自本机实测（架构 12 个来自 xlly_harness/arch/，工具 569 来自运行时 TOOL_MAP）；标「要做的事」的为设计目标，尚未实现。</text>
+
+  <!-- ============ 完成态框线：绿实线=已实现并实跑；红虚线=未开始 ============ -->
+  <g id="status-frames" fill="none">
+    <!-- 内核 6 环节：全部已完成（✓ 单机自编排内核） -->
+    <rect x="53" y="245" width="484" height="124" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="53" y="375" width="484" height="124" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="53" y="505" width="484" height="124" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="53" y="635" width="484" height="124" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="53" y="765" width="484" height="124" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="53" y="895" width="484" height="124" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+
+    <!-- 入口层：CLI/TUI/网页HTTP/MCP/孪生内网 已完成；A2A 未做 -->
+    <rect x="53" y="139" width="214" height="68" rx="14" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="273" y="139" width="214" height="68" rx="14" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="493" y="139" width="214" height="68" rx="14" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="713" y="139" width="214" height="68" rx="14" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="933" y="139" width="214" height="68" rx="14" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="1153" y="139" width="214" height="68" rx="14" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="6 4"/>
+
+    <!-- 底座 6 能力块：复用旧组件，全部在位 -->
+    <rect x="53" y="1071" width="214" height="122" rx="16" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="273" y="1071" width="214" height="122" rx="16" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="493" y="1071" width="214" height="122" rx="16" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="713" y="1071" width="214" height="122" rx="16" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="933" y="1071" width="214" height="122" rx="16" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="1153" y="1071" width="214" height="122" rx="16" stroke="#22c55e" stroke-width="2.6"/>
+
+    <!-- 三横切面板：基础设施已实现并实跑；内部 ◐ 项（R2/R3.2/真机拼接）待真机验证 -->
+    <rect x="573" y="245" width="259" height="774" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="838" y="245" width="259" height="774" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+    <rect x="1103" y="245" width="264" height="774" rx="18" stroke="#22c55e" stroke-width="2.6"/>
+  </g>
+</svg>
+
+<div class="legend">
+  <div class="lg"><span class="sw" style="background:#3b82f6"></span><span><b>一内核</b> 唯一流程，6 个环节</span></div>
+  <div class="lg"><span class="sw" style="background:#10b981"></span><span><b>设备层</b> 供给并行度</span></div>
+  <div class="lg"><span class="sw" style="background:#a855f7"></span><span><b>协议层</b> 通道 + 留痕</span></div>
+  <div class="lg"><span class="sw" style="background:#f59e0b"></span><span><b>观测层</b> 眼睛</span></div>
+  <div class="lg"><span class="sw" style="background:#f59e0b;opacity:.6"></span><span>虚线 = 失败回环 / 后置项</span></div>
+  <div class="lg"><span class="sw" style="background:#475569"></span><span>底座 = 复用旧组件</span></div>
+  <div class="lg"><span class="sw" style="background:#22c55e"></span><span><b>✓ 已完成</b> 代码 + 实跑</span></div>
+  <div class="lg"><span class="sw" style="background:#f59e0b"></span><span><b>◐ 正在做</b> 代码已落，回归待跑</span></div>
+  <div class="lg"><span class="sw" style="background:#64748b"></span><span><b>○ 未开始</b> / 旧件复用</span></div>
+  <div class="lg"><span style="display:inline-block;width:16px;height:16px;border:2px solid #22c55e;border-radius:3px;box-sizing:border-box"></span><span><b>绿框</b> 已完成并实跑；三横切层绿框=其基础设施已实现（内部 ◐ 项待真机验证）</span></div>
+  <div class="lg"><span style="display:inline-block;width:16px;height:16px;border:2px dashed #ef4444;border-radius:3px;box-sizing:border-box"></span><span><b>红虚框</b> 明确未开始（A2A，仅补子集，暂未实施）</span></div>
+</div>
+
+<div class="foot">
+读图说明：入口层只做适配（把外部请求翻译成目标），不承载逻辑；左侧一内核是唯一流程；右侧三条横切贯穿全程，
+分别回答「有几台能干活」「怎么说话和留痕」「怎么知道对不对」。底座全部是已有组件，不重造。
+</div>
+
+<div class="foot" style="color:#9fb3c8">
+<b>状态（2026-10-27）</b>：✓ 单机自编排内核、T1 trace、T2 journal（T9/T10 实跑通过）；
+✓ T3 dispatch / T3d 并行·租约·写作用域 / T4 Delivery / T5 catalog / 跨设备 trace 回传
+（`run_quick --strict` 组合回归全绿；`unified_dispatch` **默认开**，显式 0 回旧路径；2026-10-27 决策：回滚开关保留一个发布周期，0.43 再评估删除）；
+✓ queued 异步回收（T23 离线通过 + 真机 fetch_status 已验：r2task123739 done，sleep 25s 经 4 次轮询捞回）；
+✓ R1 G7 评测（P=1 vs P=2，固定 8 场景离线假 peer，成功率/证据覆盖率门槛全过，报告 docs/eval/p1_vs_pn_20261027.md）；
+✓ R3.1 caps 能力卡调度（select_workers + 步骤 required_caps，无匹配本地兜底，不触发 ensure_loaded）；
+✓ R3.3 extra_sig 信封签名（extra 完整性可选签，兼容旧端，错口令 fail-closed）；
+✓ R3.4 失败注入（网络分区/重复投递/租约过期/冲突编辑/排队不丢，确定性假 peer 测试）；
+✓ R4 T5 路由接线（strategy_hint 只写建议不改路径）；
+✓ R5 MCP 薄适配（agent_orchestrate 工具，复用 run_self_orchestrated 与安全闸门）；
+✓ R5 协议面 stdio e2e（`tests/mcp_server_test.py`：initialize/tools/resources + 关 stdin rc0；实跑通过，同时修 EOF 空转）。
+◐ R2 真机 P≥2：阶段 0/1/2/3 已真机通过（委托对端实执行 + remote_trace 两端一致 + 长任务 queued 回捞）；阶段 4（反向委托、≥2 远端并发）未过 —— 需第二台对端与反向隧道，报告 <code>docs/eval/r2_real_device_20261025.md</code>。◐ R3.2 跨设备写锁（冲突门槛需第二台对端，当前无法验）。R6 A2A 属 P4 子集，暂未实施。
+<br><b>R2 真机证据（2026-10-25）</b>：对端 cloud = cloud-host / Linux x86_64；委托标记 R2MARK123720、R2K123739 原样返回（非缓存非编造）；对端 done 存档 remote_trace=xl-7f0e06d6d8384cfe 与本端生成值逐字符一致；长任务 sleep 25s 由本端 8s 超时后 4 次轮询捞回 done；P=2 实测为 1 远端槽 + 1 本地槽（双方 marker 不串）。
+</div>
+
+<div class="foot" style="color:#7f92ad">
+开发流程、状态口径与更新规则：<code>docs/handoff/next_arch_dev_workflow.md</code>
+（每完成一项，更新本图徽标与底部日期；未跑绿不标 ✓）。
+</div>
+
+</div>
+</body>
+</html>

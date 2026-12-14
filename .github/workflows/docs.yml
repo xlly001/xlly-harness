@@ -1,0 +1,21 @@
+name: AI Docs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -e .
+      - name: Check generated AI docs
+        run: python scripts/gen_ai_docs.py --check
+      - name: AI docs contract
+        run: python tests/ai_docs_test.py

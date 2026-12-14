@@ -1,0 +1,91 @@
+"""模型账户余额查询工具。
+
+背景：DeepSeek（及多数 OpenAI 兼容服务）提供只读的账户余额接口，
+但本项此前没有任何查询入口，用户问「余额/额度」时只能靠猜。
+本模块补上这个能力。
+
+接口事实（已实测确认）：
+- DeepSeek：GET {root}/user/balance  -> 200，返回 total_balance 等
+- 用量历史：DeepSeek 官方无公开 API（/user/usage、/dashboard/billing/* 均 404），
+  只能去 platform.deepseek.com 网页端看；本地 token_stats 是自统计口径。
+
+设计：不硬编码厂商，从 config.BASE_URL 反推根域名后探测。
+"""
+from .registry import tool
+from .. import config
+
+
+def _root():
+    """从 base_url 反推 API 根域名：https://api.deepseek.com/v1 -> https://api.deepseek.com"""
+    base = config.BASE_URL or ""
+    for suf in ("/v1", "/v1/", "/chat/completions"):
+        if suf in base:
+            base = base.split(suf)[0]
+            break
+    return base.rstrip("/")
+
+
+def _get(url, key, timeout=15):
+    import urllib.request
+    import urllib.error
+    req = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + (key or ""),
+        "Accept": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", errors="replace")
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}"
+
+
+@tool("balance_check",
+      "查询当前模型服务商的账户余额（DeepSeek 等 OpenAI 兼容服务）。"
+      "返回可用余额、赠送额度、充值额度。注意：用量历史无公开 API，"
+      "本地只有 token_stats 的自统计。",
+      {}, [])
+def _balance_check():
+    import json
+    key = config.API_KEY or ""
+    if not key:
+        return "[错误] 未配置 API key，无法查询余额"
+    root = _root()
+    if not root:
+        return "[错误] 未配置 base_url"
+
+    status, body = _get(root + "/user/balance", key)
+    if status is None:
+        return f"[网络错误] {body}"
+    if status == 404:
+        return (f"[不支持] {root} 无余额接口。\n"
+                f"当前服务商可能不提供余额查询（仅 DeepSeek 等部分厂商有）。\n"
+                f"本地累计用量可用 token_stats 查看。")
+    if status != 200:
+        return f"[HTTP {status}] {body[:300]}"
+
+    try:
+        d = json.loads(body)
+    except Exception:
+        return f"[解析失败] {body[:300]}"
+
+    infos = d.get("balance_infos") or []
+    if not infos:
+        return f"[无余额信息] {body[:300]}"
+    avail = d.get("is_available")
+    lines = [f"账户可用：{'是' if avail else '否（余额不足）'}"]
+    for it in infos:
+        cur = it.get("currency", "?")
+        lines.append(
+            f"  {cur} 总余额 {it.get('total_balance', '?')}"
+            f"（充值 {it.get('topped_up_balance', '?')}"
+            f" / 赠送 {it.get('granted_balance', '?')}）")
+    # 附本地自统计，做一个口径对照
+    try:
+        from ..storage import token_stats as ts
+        d2 = ts.get()
+        lines.append(f"本地自统计：{ts.fmt(d2['total'])}")
+    except Exception:
+        pass
+    return "\n".join(lines)

@@ -1,0 +1,47 @@
+# XLLY 依赖清单
+#
+# 【重要】核心功能零依赖：
+#   - Agent 本体、工具调用、基础 TUI（cli/repl）、HTTP 服务（server/app.py）
+#   - 全部只用 Python 标准库，不装本文件里的任何东西也能跑。
+#
+# 本文件里的依赖，只在启用下面这几项「增强」时才需要：
+#   1) 高级 TUI（Textual 全屏界面）      -> xlly_tui.bat / xlly_tui.sh
+#   2) 浏览器 CDP 工具                   -> tools/browser_cdp.py
+#   3) 控件级操作与录制（pywinauto 等，仅 Windows）
+#
+# [2026-10-04 变更] FastAPI / uvicorn 已从本清单移除。它们唯一的用途是
+# webapp/（FastAPI 版 Web 后端，8766），而那套界面已随「本项目只保留
+# xlly-saas 一套 Web」删除。顺带说明：本盘 runtime/py-libs 里其实从来没有
+# 装过 fastapi，所以 xlly_web.bat 那个 import 检查一直是失败的、始终走
+# stdlib 回退 —— 那条 FastAPI 轨道在这台机器上从未真正启用过。
+#
+# 安装方式
+#   本机安装：      pip install -r requirements.txt
+#   U 盘便携安装：  pip install --target runtime/py-libs -r requirements.txt
+#   （装进 runtime/py-libs 后，U 盘插到别的机器也能用，无需再联网）
+#
+# 没装时的行为：启动脚本会检测；缺依赖就给出提示并回退到零依赖的基础模式，
+# 绝不因为缺库而崩溃。
+
+# ── 浏览器 CDP（tools/browser_cdp.py 里直接 import websockets）──
+# 注意：不要在「清理 FastAPI 依赖」时把它一起删掉 —— 它另有使用者。
+websockets>=12.0
+
+# ── 高级 TUI（Textual）──
+# 仅 Windows/Linux/macOS 使用；Termux 下会自动跳过（见 xlly_tui.sh 的降级检测）
+textual>=0.58
+
+
+# ── 控件级操作与录制（可选）──
+#  装了才能用 uia_* / win_uia_* （控件级查找点击输入）和 record_* （操作录制）。
+#  不装也不影响其它工具：这些工具被调用时会给出 pip 引导，不会崩。
+#
+#  Python 3.14 兼容性已实测通过：pywin32 有 cp314 官方 wheel，
+#  pywinauto 0.6.9 + comtypes 1.4.17 在 3.14.7 上跑得通。
+#  装之前的完整环境快照见 requirements-before-uia.txt（出问题可对照回滚）。
+#
+#  仅 Windows 需要。Android 侧控件操作走 uiautomator2（需 adb + ATX-agent），
+#  本机没有 adb 所以暂未安装。
+pywinauto==0.6.9
+comtypes==1.4.17
+pynput==1.8.2

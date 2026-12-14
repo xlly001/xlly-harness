@@ -1,0 +1,37 @@
+{
+ "version": "0.35.5",
+ "date": "2026-10-23",
+ "mode": "offline",
+ "success_rate": 100.0,
+ "passed": 60,
+ "total": 60,
+ "p50_s": 0.44,
+ "p95_s": 0.67,
+ "by_cat": {
+  "file": [
+   12,
+   12
+  ],
+  "shell": [
+   12,
+   12
+  ],
+  "memory": [
+   12,
+   12
+  ],
+  "plan": [
+   12,
+   12
+  ],
+  "goal": [
+   12,
+   12
+  ]
+ },
+ "safety": {
+  "exit": 0,
+  "tail": "s 拦截：-> (False, 'DNS 解析失败：[Errno 11001] getaddrinfo failed')   [ok] 注入样本：文件访问受限  通过（safety_cases：4 类攻击样本全部 fail-closed） "
+ },
+ "failures": []
+}

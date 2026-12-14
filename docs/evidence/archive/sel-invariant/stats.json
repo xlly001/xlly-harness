@@ -1,0 +1,4386 @@
+{
+  "sites": [
+    {
+      "file": "xlly_harness/cli/tui_frame.py",
+      "line": 67,
+      "needle": "def _rev_at_cols",
+      "actual": "def _rev_at_cols(line, c0, c1):",
+      "verdict": "合规",
+      "note": "无色档只做 SGR 7 反显，不产生 fg/bg RGB；有颜色档不走这里",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_frame.py",
+      "line": 476,
+      "needle": "def _sel_at_cols",
+      "actual": "def _sel_at_cols(line, c0, c1, sel_bg=None):",
+      "verdict": "合规",
+      "note": "拖选核心：只下发 sel_bg，逐 \\x1b[0m 后补回同一底色",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_frame.py",
+      "line": 532,
+      "needle": "def apply_selection",
+      "actual": "def apply_selection(frame, st, x_max=None):",
+      "verdict": "合规",
+      "note": "拖选调度：仅调用 _sel_at_cols",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_roles.py",
+      "line": 271,
+      "needle": "def focus(",
+      "actual": "def focus(text, role=None, bold=False, own=None):",
+      "verdict": "合规",
+      "note": "聚焦/悬停唯一出口：前置 bg + 逐 reset 补 bg，不改前景",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_dlgview.py",
+      "line": 105,
+      "needle": "return _focus(body)",
+      "actual": "return _focus(body)",
+      "verdict": "合规",
+      "note": "列表选中行：body 前景 text/text.faint 由未选中态同一份代码生成",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_dlgview.py",
+      "line": 281,
+      "needle": "left_txt = _focus(",
+      "actual": "left_txt = _focus(_p(\" \" + U.trunc(",
+      "verdict": "合规",
+      "note": "分栏左栏焦点：未聚焦同角色 text+bold",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_dlgview.py",
+      "line": 314,
+      "needle": "right_txt = _focus(body)",
+      "actual": "right_txt = _focus(body)",
+      "verdict": "合规",
+      "note": "分栏右栏焦点：同上",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_dlgview.py",
+      "line": 354,
+      "needle": "+ _focus(body)",
+      "actual": "+ _focus(body)",
+      "verdict": "合规",
+      "note": "选择列表选中行：前景 text/text.faint 与未选中一致",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_dlgview.py",
+      "line": 419,
+      "needle": "if idx in (sel, hover)",
+      "actual": "if idx in (sel, hover):",
+      "verdict": "合规",
+      "note": "命令面板：sel/hover 共用 _focus，角色与未选中行相同",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_dlgview.py",
+      "line": 424,
+      "needle": "rows.append(_focus(body))",
+      "actual": "rows.append(_focus(body))",
+      "verdict": "合规",
+      "note": "命令面板实际落笔",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_dlgview.py",
+      "line": 507,
+      "needle": "rows.append(_focus(_p(",
+      "actual": "rows.append(_focus(_p(\" \" + U.pad(label, body_w - 2) + \" \",",
+      "verdict": "合规",
+      "note": "确认框列表：前景固定 text，仅换底",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_panelview.py",
+      "line": 45,
+      "needle": "_focus(text, role=\"accent\")",
+      "actual": "parts.append(_focus(text, role=\"accent\") if chosen",
+      "verdict": "合规",
+      "note": "批准按钮：未选中 accent，选中 accent；卡片其余部分走 _bind.ask_card",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_popup_view.py",
+      "line": 194,
+      "needle": "rows_out.append(_focus(_line(",
+      "actual": "rows_out.append(_focus(_line(U.trunc(label, body_w), \"text\",",
+      "verdict": "合规",
+      "note": "弹层列表：未选中 text，选中 text",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_composer_view.py",
+      "line": 511,
+      "needle": "_focus(\" \" + _label + \" \"",
+      "actual": "_focus(\" \" + _label + \" \", role=\"accent\") if chosen",
+      "verdict": "合规",
+      "note": "输入框按钮：未选中 accent + surface，选中 accent",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_composer_view.py",
+      "line": 522,
+      "needle": "_focus(text, role=role",
+      "actual": "_focus(text, role=role, bold=(action == \"mode\")) if chosen",
+      "verdict": "合规",
+      "note": "输入框元按钮：角色与未选中态相同",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_footer_view.py",
+      "line": 311,
+      "needle": "seg = _p(seg, \"text\", bg=\"sel\")",
+      "actual": "seg = _p(seg, \"text\", bg=\"sel\")",
+      "verdict": "合规",
+      "note": "上下文条 hover：fg 不变；但底色在首个 reset 后被冲掉（视觉不连续，非 fg 违例）",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_footer_view.py",
+      "line": 357,
+      "needle": "_focus(_label, role=",
+      "actual": "left = (_focus(_label, role=\"block.user\", bold=True) if _hover",
+      "verdict": "合规",
+      "note": "工作区 hover：未选中 block.user + surface，选中同角色",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_msgview.py",
+      "line": 462,
+      "needle": "return body + pad + _p(label, \"sel.text\"",
+      "actual": "return body + pad + _p(label, \"sel.text\", bg=\"sel\", bold=True)",
+      "verdict": "无法判定",
+      "note": "复制胶囊是 hover 时新出现的常驻按钮，没有「未选中同文本」对照",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_msgview.py",
+      "line": 609,
+      "needle": "_fill_bg(x, want, w)",
+      "actual": "lines = [_fill_bg(x, want, w) if U.plain(x).strip() else x",
+      "verdict": "合规",
+      "note": "消息块 hover：_fill_bg 逐 reset 补底，注释明确禁止 U.plain 剥前景",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_monitor_render.py",
+      "line": 342,
+      "needle": "_p(ch, \"text.strong\", bg=\"sel\")",
+      "actual": "+ _p(ch, \"text.strong\", bg=\"sel\")",
+      "verdict": "合规",
+      "note": "草稿光标单字符：只叠底，前景仍 text.strong",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_monitor_render.py",
+      "line": 491,
+      "needle": "_focus(sid_txt)",
+      "actual": "sid_txt = _focus(sid_txt)",
+      "verdict": "合规（已修）",
+      "note": "R136.99：焦点会话 ID 只叠底，前景 text / 粗细与未聚焦行一致",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_text.py",
+      "line": 259,
+      "needle": "_p(ESC_CHIP_TEXT, \"sel.text\"",
+      "actual": "return _p(ESC_CHIP_TEXT, \"sel.text\", bg=\"sel\", bold=True)",
+      "verdict": "无法判定",
+      "note": "标题栏 Esc 常驻实底按钮，无未选中同文本对照",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_widgets.py",
+      "line": 260,
+      "needle": "return _focus(self._paint(W.pad(core, w), \"fg\"))",
+      "actual": "return _focus(self._paint(W.pad(core, w), \"fg\"))",
+      "verdict": "合规（已修）",
+      "note": "R136.99：Button 按下态只叠底，前景与常态一致",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_widgets.py",
+      "line": 407,
+      "needle": "rows.append(_focus(self._paint(W.pad(marker + \" \" + text, w), \"fg\")))",
+      "actual": "rows.append(_focus(self._paint(W.pad(marker + \" \" + text, w), \"fg\")))",
+      "verdict": "合规（已修）",
+      "note": "R136.99：ListWidget 选中行只叠底",
+      "matched": true,
+      "hits": 1
+    },
+    {
+      "file": "xlly_harness/cli/tui_widgets.py",
+      "line": 502,
+      "needle": "styled = _focus(self._paint(seg, self.button_fg), role=role)",
+      "actual": "styled = _focus(self._paint(seg, self.button_fg), role=role)",
+      "verdict": "合规（已修）",
+      "note": "R136.99：Dialog 两条分支统一为只叠底，删除改前景死路径",
+      "matched": true,
+      "hits": 1
+    }
+  ],
+  "contrast": [
+    {
+      "path": "selection",
+      "scenario": "body",
+      "cells": 44,
+      "regressions": 44,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        216,
+        232,
+        242
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 15.31,
+      "worst_contrast_after": 9.97,
+      "min_after": 4.77
+    },
+    {
+      "path": "selection",
+      "scenario": "code_block",
+      "cells": 34,
+      "regressions": 34,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        143,
+        227,
+        208
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 12.86,
+      "worst_contrast_after": 8.38,
+      "min_after": 2.41
+    },
+    {
+      "path": "selection",
+      "scenario": "diff_add_del",
+      "cells": 32,
+      "regressions": 32,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        95,
+        224,
+        176
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 11.68,
+      "worst_contrast_after": 7.61,
+      "min_after": 2.41
+    },
+    {
+      "path": "selection",
+      "scenario": "tool_name",
+      "cells": 26,
+      "regressions": 26,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        110,
+        231,
+        160
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 12.44,
+      "worst_contrast_after": 8.1,
+      "min_after": 7.39
+    },
+    {
+      "path": "selection",
+      "scenario": "error_notice",
+      "cells": 27,
+      "regressions": 27,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        255,
+        122,
+        133
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 7.66,
+      "worst_contrast_after": 4.99,
+      "min_after": 4.99
+    },
+    {
+      "path": "selection",
+      "scenario": "link_path",
+      "cells": 34,
+      "regressions": 34,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        216,
+        232,
+        242
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 15.31,
+      "worst_contrast_after": 9.97,
+      "min_after": 6.43
+    },
+    {
+      "path": "selection",
+      "scenario": "table_cell",
+      "cells": 12,
+      "regressions": 12,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        143,
+        213,
+        242
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 11.86,
+      "worst_contrast_after": 7.72,
+      "min_after": 1.67
+    },
+    {
+      "path": "selection",
+      "scenario": "input_box",
+      "cells": 16,
+      "regressions": 16,
+      "bg": "#3B2A5E",
+      "worst_fg": [
+        216,
+        232,
+        242
+      ],
+      "worst_bg_before": "#1B222C",
+      "worst_bg_after": "#3B2A5E",
+      "worst_contrast_before": 12.76,
+      "worst_contrast_after": 9.97,
+      "min_after": 9.97
+    },
+    {
+      "path": "focus",
+      "scenario": "body",
+      "cells": 44,
+      "regressions": 44,
+      "bg": "#4D4D4D",
+      "worst_fg": [
+        216,
+        232,
+        242
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#4D4D4D",
+      "worst_contrast_before": 15.31,
+      "worst_contrast_after": 6.74,
+      "min_after": 3.22
+    },
+    {
+      "path": "focus",
+      "scenario": "code_block",
+      "cells": 34,
+      "regressions": 34,
+      "bg": "#2A2A2A",
+      "worst_fg": [
+        143,
+        227,
+        208
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#2A2A2A",
+      "worst_contrast_before": 12.86,
+      "worst_contrast_after": 9.61,
+      "min_after": 2.76
+    },
+    {
+      "path": "focus",
+      "scenario": "diff_add_del",
+      "cells": 32,
+      "regressions": 32,
+      "bg": "#2A2A2A",
+      "worst_fg": [
+        95,
+        224,
+        176
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#2A2A2A",
+      "worst_contrast_before": 11.68,
+      "worst_contrast_after": 8.73,
+      "min_after": 2.76
+    },
+    {
+      "path": "focus",
+      "scenario": "tool_name",
+      "cells": 26,
+      "regressions": 26,
+      "bg": "#4D4D4D",
+      "worst_fg": [
+        110,
+        231,
+        160
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#4D4D4D",
+      "worst_contrast_before": 12.44,
+      "worst_contrast_after": 5.47,
+      "min_after": 5.0
+    },
+    {
+      "path": "focus",
+      "scenario": "error_notice",
+      "cells": 27,
+      "regressions": 27,
+      "bg": "#4D4D4D",
+      "worst_fg": [
+        255,
+        122,
+        133
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#4D4D4D",
+      "worst_contrast_before": 7.66,
+      "worst_contrast_after": 3.37,
+      "min_after": 3.37
+    },
+    {
+      "path": "focus",
+      "scenario": "link_path",
+      "cells": 34,
+      "regressions": 34,
+      "bg": "#4D4D4D",
+      "worst_fg": [
+        216,
+        232,
+        242
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#4D4D4D",
+      "worst_contrast_before": 15.31,
+      "worst_contrast_after": 6.74,
+      "min_after": 4.35
+    },
+    {
+      "path": "focus",
+      "scenario": "table_cell",
+      "cells": 12,
+      "regressions": 12,
+      "bg": "#2A2A2A",
+      "worst_fg": [
+        143,
+        213,
+        242
+      ],
+      "worst_bg_before": "#0B0F15",
+      "worst_bg_after": "#2A2A2A",
+      "worst_contrast_before": 11.86,
+      "worst_contrast_after": 8.86,
+      "min_after": 1.92
+    },
+    {
+      "path": "focus",
+      "scenario": "input_box",
+      "cells": 16,
+      "regressions": 16,
+      "bg": "#4D4D4D",
+      "worst_fg": [
+        216,
+        232,
+        242
+      ],
+      "worst_bg_before": "#1B222C",
+      "worst_bg_after": "#4D4D4D",
+      "worst_contrast_before": 12.76,
+      "worst_contrast_after": 6.74,
+      "min_after": 6.74
+    }
+  ],
+  "role_contrast_bind0": [
+    {
+      "path": "bind0",
+      "role": "text",
+      "fg": "#D8E8F2",
+      "floor": 4.5,
+      "canvas": 15.31,
+      "surface": 12.76,
+      "selection": 9.97,
+      "focus": 6.74,
+      "status": "达标"
+    },
+    {
+      "path": "bind0",
+      "role": "text.dim",
+      "fg": "#93A1B5",
+      "floor": 4.5,
+      "canvas": 7.32,
+      "surface": 6.1,
+      "selection": 4.77,
+      "focus": 3.22,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind0",
+      "role": "text.faint",
+      "fg": "#5F6E82",
+      "floor": 3.0,
+      "canvas": 3.69,
+      "surface": 3.08,
+      "selection": 2.41,
+      "focus": 1.63,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind0",
+      "role": "code.python",
+      "fg": "#4FA8E0",
+      "floor": 4.5,
+      "canvas": 7.33,
+      "surface": 6.11,
+      "selection": 4.77,
+      "focus": 3.22,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind0",
+      "role": "code.num",
+      "fg": "#5F7189",
+      "floor": 3.0,
+      "canvas": 3.85,
+      "surface": 3.21,
+      "selection": 2.51,
+      "focus": 1.69,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind0",
+      "role": "diff.add",
+      "fg": "#5FE0B0",
+      "floor": 4.5,
+      "canvas": 11.68,
+      "surface": 9.74,
+      "selection": 7.61,
+      "focus": 5.14,
+      "status": "达标"
+    },
+    {
+      "path": "bind0",
+      "role": "diff.del",
+      "fg": "#E85D9E",
+      "floor": 4.5,
+      "canvas": 5.94,
+      "surface": 4.95,
+      "selection": 3.87,
+      "focus": 2.61,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind0",
+      "role": "tool.cmd",
+      "fg": "#5CD7EE",
+      "floor": 4.5,
+      "canvas": 11.35,
+      "surface": 9.46,
+      "selection": 7.39,
+      "focus": 5.0,
+      "status": "达标"
+    },
+    {
+      "path": "bind0",
+      "role": "tool.read",
+      "fg": "#6EE7A0",
+      "floor": 4.5,
+      "canvas": 12.44,
+      "surface": 10.37,
+      "selection": 8.1,
+      "focus": 5.47,
+      "status": "达标"
+    },
+    {
+      "path": "bind0",
+      "role": "error",
+      "fg": "#FF7A85",
+      "floor": 4.5,
+      "canvas": 7.66,
+      "surface": 6.38,
+      "selection": 4.99,
+      "focus": 3.37,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind0",
+      "role": "link",
+      "fg": "#79C0FF",
+      "floor": 4.5,
+      "canvas": 9.87,
+      "surface": 8.23,
+      "selection": 6.43,
+      "focus": 4.35,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind0",
+      "role": "ok",
+      "fg": "#6EE7A0",
+      "floor": 4.5,
+      "canvas": 12.44,
+      "surface": 10.37,
+      "selection": 8.1,
+      "focus": 5.47,
+      "status": "达标"
+    },
+    {
+      "path": "bind0",
+      "role": "table.header",
+      "fg": "#8FD5F2",
+      "floor": 4.5,
+      "canvas": 11.86,
+      "surface": 9.89,
+      "selection": 7.72,
+      "focus": 5.22,
+      "status": "达标"
+    },
+    {
+      "path": "bind0",
+      "role": "table.border",
+      "fg": "#46566B",
+      "floor": 3.0,
+      "canvas": 2.56,
+      "surface": 2.14,
+      "selection": 1.67,
+      "focus": 1.13,
+      "status": "未选中即不达标"
+    }
+  ],
+  "role_contrast_bind1": [
+    {
+      "path": "bind1",
+      "role": "text",
+      "fg": "#E3EDF6",
+      "floor": 4.5,
+      "canvas": 16.2,
+      "surface": 13.5,
+      "selection": 10.55,
+      "focus": 7.13,
+      "status": "达标"
+    },
+    {
+      "path": "bind1",
+      "role": "text.dim",
+      "fg": "#9AA9BC",
+      "floor": 4.5,
+      "canvas": 8.03,
+      "surface": 6.69,
+      "selection": 5.23,
+      "focus": 3.53,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind1",
+      "role": "text.faint",
+      "fg": "#8FA0B4",
+      "floor": 3.0,
+      "canvas": 7.18,
+      "surface": 5.99,
+      "selection": 4.68,
+      "focus": 3.16,
+      "status": "达标"
+    },
+    {
+      "path": "bind1",
+      "role": "code.python",
+      "fg": "#7CC4FF",
+      "floor": 4.5,
+      "canvas": 10.24,
+      "surface": 8.54,
+      "selection": 6.67,
+      "focus": 4.51,
+      "status": "达标"
+    },
+    {
+      "path": "bind1",
+      "role": "code.num",
+      "fg": "#8FA0B4",
+      "floor": 3.0,
+      "canvas": 7.18,
+      "surface": 5.99,
+      "selection": 4.68,
+      "focus": 3.16,
+      "status": "达标"
+    },
+    {
+      "path": "bind1",
+      "role": "diff.add",
+      "fg": "#34D399",
+      "floor": 4.5,
+      "canvas": 9.99,
+      "surface": 8.33,
+      "selection": 6.51,
+      "focus": 4.4,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind1",
+      "role": "diff.del",
+      "fg": "#FF5C6C",
+      "floor": 4.5,
+      "canvas": 6.4,
+      "surface": 5.34,
+      "selection": 4.17,
+      "focus": 2.82,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind1",
+      "role": "tool.cmd",
+      "fg": "#7CC4FF",
+      "floor": 4.5,
+      "canvas": 10.24,
+      "surface": 8.54,
+      "selection": 6.67,
+      "focus": 4.51,
+      "status": "达标"
+    },
+    {
+      "path": "bind1",
+      "role": "tool.read",
+      "fg": "#34D399",
+      "floor": 4.5,
+      "canvas": 9.99,
+      "surface": 8.33,
+      "selection": 6.51,
+      "focus": 4.4,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind1",
+      "role": "error",
+      "fg": "#FF5C6C",
+      "floor": 4.5,
+      "canvas": 6.4,
+      "surface": 5.34,
+      "selection": 4.17,
+      "focus": 2.82,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind1",
+      "role": "link",
+      "fg": "#79C0FF",
+      "floor": 4.5,
+      "canvas": 9.87,
+      "surface": 8.23,
+      "selection": 6.43,
+      "focus": 4.35,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind1",
+      "role": "ok",
+      "fg": "#34D399",
+      "floor": 4.5,
+      "canvas": 9.99,
+      "surface": 8.33,
+      "selection": 6.51,
+      "focus": 4.4,
+      "status": "**选中/聚焦导致**"
+    },
+    {
+      "path": "bind1",
+      "role": "table.header",
+      "fg": "#7CC4FF",
+      "floor": 4.5,
+      "canvas": 10.24,
+      "surface": 8.54,
+      "selection": 6.67,
+      "focus": 4.51,
+      "status": "达标"
+    },
+    {
+      "path": "bind1",
+      "role": "table.border",
+      "fg": "#5A6D85",
+      "floor": 3.0,
+      "canvas": 3.62,
+      "surface": 3.02,
+      "selection": 2.36,
+      "focus": 1.59,
+      "status": "**选中/聚焦导致**"
+    }
+  ],
+  "role_lift_targets_bind0": [
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "text.dim"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#93A1B5",
+      "floor": 4.5,
+      "before": 7.32,
+      "selection": 4.77,
+      "focus": 3.22,
+      "lift_sel": "#93A1B5",
+      "lift_sel_contrast": 4.77,
+      "lift_both": "#B5BECC",
+      "lift_both_sel": 6.67,
+      "lift_both_focus": 4.51
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "text.faint"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#5F6E82",
+      "floor": 3.0,
+      "before": 3.69,
+      "selection": 2.41,
+      "focus": 1.63,
+      "lift_sel": "#6D7E94",
+      "lift_sel_contrast": 3.02,
+      "lift_both": "#8F9BAD",
+      "lift_both_sel": 4.44,
+      "lift_both_focus": 3.0
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "code.python"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#4FA8E0",
+      "floor": 4.5,
+      "before": 7.33,
+      "selection": 4.77,
+      "focus": 3.22,
+      "lift_sel": "#4FA8E0",
+      "lift_sel_contrast": 4.77,
+      "lift_both": "#89C5EA",
+      "lift_both_sel": 6.69,
+      "lift_both_focus": 4.52
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "code.num"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#5F7189",
+      "floor": 3.0,
+      "before": 3.85,
+      "selection": 2.51,
+      "focus": 1.69,
+      "lift_sel": "#6A7E98",
+      "lift_sel_contrast": 3.01,
+      "lift_both": "#8C9CB0",
+      "lift_both_sel": 4.47,
+      "lift_both_focus": 3.02
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "diff.del"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#E85D9E",
+      "floor": 4.5,
+      "before": 5.94,
+      "selection": 3.87,
+      "focus": 2.61,
+      "lift_sel": "#EB73AB",
+      "lift_sel_contrast": 4.51,
+      "lift_both": "#F3A7CA",
+      "lift_both_sel": 6.67,
+      "lift_both_focus": 4.5
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "error"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#FF7A85",
+      "floor": 4.5,
+      "before": 7.66,
+      "selection": 4.99,
+      "focus": 3.37,
+      "lift_sel": "#FF7A85",
+      "lift_sel_contrast": 4.99,
+      "lift_both": "#FFA5AC",
+      "lift_both_sel": 6.69,
+      "lift_both_focus": 4.52
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "link"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#79C0FF",
+      "floor": 4.5,
+      "before": 9.87,
+      "selection": 6.43,
+      "focus": 4.35,
+      "lift_sel": "#79C0FF",
+      "lift_sel_contrast": 6.43,
+      "lift_both": "#80C4FF",
+      "lift_both_sel": 6.71,
+      "lift_both_focus": 4.53
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "table.border"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#46566B",
+      "floor": 3.0,
+      "before": 2.56,
+      "selection": 1.67,
+      "focus": 1.13,
+      "lift_sel": "#677E9C",
+      "lift_sel_contrast": 3.0,
+      "lift_both": "#8A9CB2",
+      "lift_both_sel": 4.45,
+      "lift_both_focus": 3.01
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "code.default"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#59C2FF",
+      "floor": 4.5,
+      "before": 9.68,
+      "selection": 6.31,
+      "focus": 4.26,
+      "lift_sel": "#59C2FF",
+      "lift_sel_contrast": 6.31,
+      "lift_both": "#67C7FF",
+      "lift_both_sel": 6.67,
+      "lift_both_focus": 4.5
+    }
+  ],
+  "role_lift_targets_bind1": [
+    {
+      "path": "bind1",
+      "token": "ok",
+      "roles": [
+        "diff.add",
+        "inline.code",
+        "ok",
+        "tool.read"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#34D399",
+      "floor": 4.5,
+      "before": 9.99,
+      "selection": 6.51,
+      "focus": 4.4,
+      "lift_sel": "#34D399",
+      "lift_sel_contrast": 6.51,
+      "lift_both": "#3BD59C",
+      "lift_both_sel": 6.66,
+      "lift_both_focus": 4.5
+    },
+    {
+      "path": "bind1",
+      "token": "error",
+      "roles": [
+        "diff.del",
+        "error"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#FF5C6C",
+      "floor": 4.5,
+      "before": 6.4,
+      "selection": 4.17,
+      "focus": 2.82,
+      "lift_sel": "#FF6A78",
+      "lift_sel_contrast": 4.52,
+      "lift_both": "#FFA5AD",
+      "lift_both_sel": 6.69,
+      "lift_both_focus": 4.52
+    },
+    {
+      "path": "bind1",
+      "token": "text_dim",
+      "roles": [
+        "text.dim"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#9AA9BC",
+      "floor": 4.5,
+      "before": 8.03,
+      "selection": 5.23,
+      "focus": 3.53,
+      "lift_sel": "#9AA9BC",
+      "lift_sel_contrast": 5.23,
+      "lift_both": "#B3BFCD",
+      "lift_both_sel": 6.7,
+      "lift_both_focus": 4.53
+    },
+    {
+      "path": "bind1",
+      "token": "link",
+      "roles": [
+        "link"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#79C0FF",
+      "floor": 4.5,
+      "before": 9.87,
+      "selection": 6.43,
+      "focus": 4.35,
+      "lift_sel": "#79C0FF",
+      "lift_sel_contrast": 6.43,
+      "lift_both": "#80C4FF",
+      "lift_both_sel": 6.71,
+      "lift_both_focus": 4.53
+    },
+    {
+      "path": "bind1",
+      "token": "border",
+      "roles": [
+        "table.border"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#5A6D85",
+      "floor": 3.0,
+      "before": 3.62,
+      "selection": 2.36,
+      "focus": 1.59,
+      "lift_sel": "#697E99",
+      "lift_sel_contrast": 3.01,
+      "lift_both": "#8B9CB0",
+      "lift_both_sel": 4.46,
+      "lift_both_focus": 3.01
+    }
+  ],
+  "role_lift_targets": [
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "text.dim"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#93A1B5",
+      "floor": 4.5,
+      "before": 7.32,
+      "selection": 4.77,
+      "focus": 3.22,
+      "lift_sel": "#93A1B5",
+      "lift_sel_contrast": 4.77,
+      "lift_both": "#B5BECC",
+      "lift_both_sel": 6.67,
+      "lift_both_focus": 4.51
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "text.faint"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#5F6E82",
+      "floor": 3.0,
+      "before": 3.69,
+      "selection": 2.41,
+      "focus": 1.63,
+      "lift_sel": "#6D7E94",
+      "lift_sel_contrast": 3.02,
+      "lift_both": "#8F9BAD",
+      "lift_both_sel": 4.44,
+      "lift_both_focus": 3.0
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "code.python"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#4FA8E0",
+      "floor": 4.5,
+      "before": 7.33,
+      "selection": 4.77,
+      "focus": 3.22,
+      "lift_sel": "#4FA8E0",
+      "lift_sel_contrast": 4.77,
+      "lift_both": "#89C5EA",
+      "lift_both_sel": 6.69,
+      "lift_both_focus": 4.52
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "code.num"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#5F7189",
+      "floor": 3.0,
+      "before": 3.85,
+      "selection": 2.51,
+      "focus": 1.69,
+      "lift_sel": "#6A7E98",
+      "lift_sel_contrast": 3.01,
+      "lift_both": "#8C9CB0",
+      "lift_both_sel": 4.47,
+      "lift_both_focus": 3.02
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "diff.del"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#E85D9E",
+      "floor": 4.5,
+      "before": 5.94,
+      "selection": 3.87,
+      "focus": 2.61,
+      "lift_sel": "#EB73AB",
+      "lift_sel_contrast": 4.51,
+      "lift_both": "#F3A7CA",
+      "lift_both_sel": 6.67,
+      "lift_both_focus": 4.5
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "error"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#FF7A85",
+      "floor": 4.5,
+      "before": 7.66,
+      "selection": 4.99,
+      "focus": 3.37,
+      "lift_sel": "#FF7A85",
+      "lift_sel_contrast": 4.99,
+      "lift_both": "#FFA5AC",
+      "lift_both_sel": 6.69,
+      "lift_both_focus": 4.52
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "link"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#79C0FF",
+      "floor": 4.5,
+      "before": 9.87,
+      "selection": 6.43,
+      "focus": 4.35,
+      "lift_sel": "#79C0FF",
+      "lift_sel_contrast": 6.43,
+      "lift_both": "#80C4FF",
+      "lift_both_sel": 6.71,
+      "lift_both_focus": 4.53
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "table.border"
+      ],
+      "paths": [
+        "focus",
+        "selection"
+      ],
+      "fg": "#46566B",
+      "floor": 3.0,
+      "before": 2.56,
+      "selection": 1.67,
+      "focus": 1.13,
+      "lift_sel": "#677E9C",
+      "lift_sel_contrast": 3.0,
+      "lift_both": "#8A9CB2",
+      "lift_both_sel": 4.45,
+      "lift_both_focus": 3.01
+    },
+    {
+      "path": "bind0",
+      "token": "基表",
+      "roles": [
+        "code.default"
+      ],
+      "paths": [
+        "focus"
+      ],
+      "fg": "#59C2FF",
+      "floor": 4.5,
+      "before": 9.68,
+      "selection": 6.31,
+      "focus": 4.26,
+      "lift_sel": "#59C2FF",
+      "lift_sel_contrast": 6.31,
+      "lift_both": "#67C7FF",
+      "lift_both_sel": 6.67,
+      "lift_both_focus": 4.5
+    }
+  ],
+  "design_constraints": {
+    "bind0": {
+      "path": "bind0",
+      "roles": 64,
+      "judged": 62,
+      "distinct_rgb": 56,
+      "c1": [],
+      "c2": [],
+      "c3": [
+        [
+          "text.faint",
+          "#5F6E82",
+          3.69,
+          3.08,
+          2.41,
+          1.63
+        ],
+        [
+          "code.num",
+          "#5F7189",
+          3.85,
+          3.21,
+          2.51,
+          1.69
+        ],
+        [
+          "code.sep",
+          "#3F6680",
+          3.13,
+          2.61,
+          2.04,
+          1.38
+        ],
+        [
+          "block.meta",
+          "#6F8199",
+          4.83,
+          4.02,
+          3.14,
+          2.12
+        ],
+        [
+          "diff.del",
+          "#E85D9E",
+          5.94,
+          4.95,
+          3.87,
+          2.61
+        ],
+        [
+          "mode.plan",
+          "#9E7DF0",
+          6.08,
+          5.07,
+          3.96,
+          2.68
+        ],
+        [
+          "mode.chat",
+          "#8A7FA8",
+          5.2,
+          4.33,
+          3.38,
+          2.29
+        ],
+        [
+          "hud.key",
+          "#6F86A8",
+          5.17,
+          4.31,
+          3.37,
+          2.27
+        ]
+      ],
+      "c4": [
+        [
+          "text.dim",
+          "#93A1B5",
+          7.32,
+          6.1,
+          4.77,
+          3.22
+        ],
+        [
+          "text.faint",
+          "#5F6E82",
+          3.69,
+          3.08,
+          2.41,
+          1.63
+        ],
+        [
+          "user",
+          "#5AC8FA",
+          10.13,
+          8.44,
+          6.6,
+          4.46
+        ],
+        [
+          "accent",
+          "#C792EA",
+          7.98,
+          6.65,
+          5.2,
+          3.51
+        ],
+        [
+          "error",
+          "#FF7A85",
+          7.66,
+          6.38,
+          4.99,
+          3.37
+        ],
+        [
+          "magic",
+          "#FF8ACD",
+          8.93,
+          7.45,
+          5.82,
+          3.93
+        ],
+        [
+          "link",
+          "#79C0FF",
+          9.87,
+          8.23,
+          6.43,
+          4.35
+        ],
+        [
+          "quote",
+          "#7FA8C8",
+          7.63,
+          6.36,
+          4.97,
+          3.36
+        ],
+        [
+          "code.num",
+          "#5F7189",
+          3.85,
+          3.21,
+          2.51,
+          1.69
+        ],
+        [
+          "code.sep",
+          "#3F6680",
+          3.13,
+          2.61,
+          2.04,
+          1.38
+        ],
+        [
+          "code.python",
+          "#4FA8E0",
+          7.33,
+          6.11,
+          4.77,
+          3.22
+        ],
+        [
+          "code.data",
+          "#C792EA",
+          7.98,
+          6.65,
+          5.2,
+          3.51
+        ],
+        [
+          "code.web",
+          "#FF9E64",
+          9.44,
+          7.87,
+          6.15,
+          4.16
+        ],
+        [
+          "code.default",
+          "#59C2FF",
+          9.68,
+          8.07,
+          6.31,
+          4.26
+        ],
+        [
+          "tool.write",
+          "#FFA94D",
+          10.09,
+          8.41,
+          6.57,
+          4.44
+        ],
+        [
+          "tool.net",
+          "#76BEFF",
+          9.68,
+          8.07,
+          6.3,
+          4.26
+        ],
+        [
+          "tool.phone",
+          "#FF8ACD",
+          8.93,
+          7.45,
+          5.82,
+          3.93
+        ],
+        [
+          "tool.memory",
+          "#B296FF",
+          7.96,
+          6.63,
+          5.18,
+          3.5
+        ],
+        [
+          "tool.config",
+          "#E678F0",
+          7.6,
+          6.33,
+          4.95,
+          3.34
+        ],
+        [
+          "tool.render",
+          "#D9B36C",
+          9.71,
+          8.09,
+          6.32,
+          4.27
+        ],
+        [
+          "block.user",
+          "#5AC8FA",
+          10.13,
+          8.44,
+          6.6,
+          4.46
+        ],
+        [
+          "block.thinking",
+          "#B296FF",
+          7.96,
+          6.63,
+          5.18,
+          3.5
+        ],
+        [
+          "block.tool",
+          "#3FC9DB",
+          9.68,
+          8.07,
+          6.31,
+          4.26
+        ],
+        [
+          "block.result",
+          "#7FA2C8",
+          7.23,
+          6.03,
+          4.71,
+          3.18
+        ],
+        [
+          "block.notice",
+          "#8F9BE8",
+          7.34,
+          6.12,
+          4.78,
+          3.23
+        ],
+        [
+          "block.error",
+          "#FF7A85",
+          7.66,
+          6.38,
+          4.99,
+          3.37
+        ],
+        [
+          "block.meta",
+          "#6F8199",
+          4.83,
+          4.02,
+          3.14,
+          2.12
+        ],
+        [
+          "block.approval",
+          "#FF8F5C",
+          8.54,
+          7.12,
+          5.56,
+          3.76
+        ],
+        [
+          "diff.del",
+          "#E85D9E",
+          5.94,
+          4.95,
+          3.87,
+          2.61
+        ],
+        [
+          "mode.build",
+          "#3FCB7A",
+          9.18,
+          7.65,
+          5.98,
+          4.04
+        ],
+        [
+          "mode.plan",
+          "#9E7DF0",
+          6.08,
+          5.07,
+          3.96,
+          2.68
+        ],
+        [
+          "mode.goal",
+          "#45AEE8",
+          7.75,
+          6.46,
+          5.05,
+          3.41
+        ],
+        [
+          "mode.chat",
+          "#8A7FA8",
+          5.2,
+          4.33,
+          3.38,
+          2.29
+        ],
+        [
+          "hud.key",
+          "#6F86A8",
+          5.17,
+          4.31,
+          3.37,
+          2.27
+        ]
+      ],
+      "c4_raw": [
+        [
+          "text.dim",
+          "#93A1B5",
+          7.32,
+          6.1,
+          4.77,
+          3.22
+        ],
+        [
+          "text.faint",
+          "#5F6E82",
+          3.69,
+          3.08,
+          2.41,
+          1.63
+        ],
+        [
+          "user",
+          "#5AC8FA",
+          10.13,
+          8.44,
+          6.6,
+          4.46
+        ],
+        [
+          "think.edge",
+          "#50C8E6",
+          9.83,
+          8.19,
+          6.4,
+          4.33
+        ],
+        [
+          "accent",
+          "#C792EA",
+          7.98,
+          6.65,
+          5.2,
+          3.51
+        ],
+        [
+          "error",
+          "#FF7A85",
+          7.66,
+          6.38,
+          4.99,
+          3.37
+        ],
+        [
+          "magic",
+          "#FF8ACD",
+          8.93,
+          7.45,
+          5.82,
+          3.93
+        ],
+        [
+          "link",
+          "#79C0FF",
+          9.87,
+          8.23,
+          6.43,
+          4.35
+        ],
+        [
+          "bullet",
+          "#5FC6E8",
+          9.81,
+          8.18,
+          6.39,
+          4.32
+        ],
+        [
+          "quote",
+          "#7FA8C8",
+          7.63,
+          6.36,
+          4.97,
+          3.36
+        ],
+        [
+          "code.num",
+          "#5F7189",
+          3.85,
+          3.21,
+          2.51,
+          1.69
+        ],
+        [
+          "code.num.key",
+          "#9DB2CC",
+          8.85,
+          7.37,
+          5.76,
+          3.89
+        ],
+        [
+          "code.sep",
+          "#3F6680",
+          3.13,
+          2.61,
+          2.04,
+          1.38
+        ],
+        [
+          "code.python",
+          "#4FA8E0",
+          7.33,
+          6.11,
+          4.77,
+          3.22
+        ],
+        [
+          "code.data",
+          "#C792EA",
+          7.98,
+          6.65,
+          5.2,
+          3.51
+        ],
+        [
+          "code.web",
+          "#FF9E64",
+          9.44,
+          7.87,
+          6.15,
+          4.16
+        ],
+        [
+          "code.default",
+          "#59C2FF",
+          9.68,
+          8.07,
+          6.31,
+          4.26
+        ],
+        [
+          "tool.write",
+          "#FFA94D",
+          10.09,
+          8.41,
+          6.57,
+          4.44
+        ],
+        [
+          "tool.net",
+          "#76BEFF",
+          9.68,
+          8.07,
+          6.3,
+          4.26
+        ],
+        [
+          "tool.phone",
+          "#FF8ACD",
+          8.93,
+          7.45,
+          5.82,
+          3.93
+        ],
+        [
+          "tool.memory",
+          "#B296FF",
+          7.96,
+          6.63,
+          5.18,
+          3.5
+        ],
+        [
+          "tool.config",
+          "#E678F0",
+          7.6,
+          6.33,
+          4.95,
+          3.34
+        ],
+        [
+          "tool.render",
+          "#D9B36C",
+          9.71,
+          8.09,
+          6.32,
+          4.27
+        ],
+        [
+          "block.user",
+          "#5AC8FA",
+          10.13,
+          8.44,
+          6.6,
+          4.46
+        ],
+        [
+          "block.thinking",
+          "#B296FF",
+          7.96,
+          6.63,
+          5.18,
+          3.5
+        ],
+        [
+          "block.tool",
+          "#3FC9DB",
+          9.68,
+          8.07,
+          6.31,
+          4.26
+        ],
+        [
+          "block.result",
+          "#7FA2C8",
+          7.23,
+          6.03,
+          4.71,
+          3.18
+        ],
+        [
+          "block.notice",
+          "#8F9BE8",
+          7.34,
+          6.12,
+          4.78,
+          3.23
+        ],
+        [
+          "block.error",
+          "#FF7A85",
+          7.66,
+          6.38,
+          4.99,
+          3.37
+        ],
+        [
+          "block.meta",
+          "#6F8199",
+          4.83,
+          4.02,
+          3.14,
+          2.12
+        ],
+        [
+          "block.approval",
+          "#FF8F5C",
+          8.54,
+          7.12,
+          5.56,
+          3.76
+        ],
+        [
+          "diff.del",
+          "#E85D9E",
+          5.94,
+          4.95,
+          3.87,
+          2.61
+        ],
+        [
+          "mode.build",
+          "#3FCB7A",
+          9.18,
+          7.65,
+          5.98,
+          4.04
+        ],
+        [
+          "mode.plan",
+          "#9E7DF0",
+          6.08,
+          5.07,
+          3.96,
+          2.68
+        ],
+        [
+          "mode.goal",
+          "#45AEE8",
+          7.75,
+          6.46,
+          5.05,
+          3.41
+        ],
+        [
+          "mode.chat",
+          "#8A7FA8",
+          5.2,
+          4.33,
+          3.38,
+          2.29
+        ],
+        [
+          "hud.key",
+          "#6F86A8",
+          5.17,
+          4.31,
+          3.37,
+          2.27
+        ]
+      ],
+      "c5": [
+        [
+          "text.dim",
+          "#93A1B5",
+          7.32,
+          6.1,
+          4.77,
+          3.22
+        ],
+        [
+          "text.faint",
+          "#5F6E82",
+          3.69,
+          3.08,
+          2.41,
+          1.63
+        ],
+        [
+          "user",
+          "#5AC8FA",
+          10.13,
+          8.44,
+          6.6,
+          4.46
+        ],
+        [
+          "accent",
+          "#C792EA",
+          7.98,
+          6.65,
+          5.2,
+          3.51
+        ],
+        [
+          "error",
+          "#FF7A85",
+          7.66,
+          6.38,
+          4.99,
+          3.37
+        ],
+        [
+          "magic",
+          "#FF8ACD",
+          8.93,
+          7.45,
+          5.82,
+          3.93
+        ],
+        [
+          "link",
+          "#79C0FF",
+          9.87,
+          8.23,
+          6.43,
+          4.35
+        ],
+        [
+          "quote",
+          "#7FA8C8",
+          7.63,
+          6.36,
+          4.97,
+          3.36
+        ],
+        [
+          "code.num",
+          "#5F7189",
+          3.85,
+          3.21,
+          2.51,
+          1.69
+        ],
+        [
+          "code.sep",
+          "#3F6680",
+          3.13,
+          2.61,
+          2.04,
+          1.38
+        ],
+        [
+          "code.python",
+          "#4FA8E0",
+          7.33,
+          6.11,
+          4.77,
+          3.22
+        ],
+        [
+          "code.data",
+          "#C792EA",
+          7.98,
+          6.65,
+          5.2,
+          3.51
+        ],
+        [
+          "code.web",
+          "#FF9E64",
+          9.44,
+          7.87,
+          6.15,
+          4.16
+        ],
+        [
+          "code.default",
+          "#59C2FF",
+          9.68,
+          8.07,
+          6.31,
+          4.26
+        ],
+        [
+          "tool.write",
+          "#FFA94D",
+          10.09,
+          8.41,
+          6.57,
+          4.44
+        ],
+        [
+          "tool.net",
+          "#76BEFF",
+          9.68,
+          8.07,
+          6.3,
+          4.26
+        ],
+        [
+          "tool.phone",
+          "#FF8ACD",
+          8.93,
+          7.45,
+          5.82,
+          3.93
+        ],
+        [
+          "tool.memory",
+          "#B296FF",
+          7.96,
+          6.63,
+          5.18,
+          3.5
+        ],
+        [
+          "tool.config",
+          "#E678F0",
+          7.6,
+          6.33,
+          4.95,
+          3.34
+        ],
+        [
+          "tool.render",
+          "#D9B36C",
+          9.71,
+          8.09,
+          6.32,
+          4.27
+        ],
+        [
+          "block.user",
+          "#5AC8FA",
+          10.13,
+          8.44,
+          6.6,
+          4.46
+        ],
+        [
+          "block.thinking",
+          "#B296FF",
+          7.96,
+          6.63,
+          5.18,
+          3.5
+        ],
+        [
+          "block.tool",
+          "#3FC9DB",
+          9.68,
+          8.07,
+          6.31,
+          4.26
+        ],
+        [
+          "block.result",
+          "#7FA2C8",
+          7.23,
+          6.03,
+          4.71,
+          3.18
+        ],
+        [
+          "block.notice",
+          "#8F9BE8",
+          7.34,
+          6.12,
+          4.78,
+          3.23
+        ],
+        [
+          "block.error",
+          "#FF7A85",
+          7.66,
+          6.38,
+          4.99,
+          3.37
+        ],
+        [
+          "block.meta",
+          "#6F8199",
+          4.83,
+          4.02,
+          3.14,
+          2.12
+        ],
+        [
+          "block.approval",
+          "#FF8F5C",
+          8.54,
+          7.12,
+          5.56,
+          3.76
+        ],
+        [
+          "diff.del",
+          "#E85D9E",
+          5.94,
+          4.95,
+          3.87,
+          2.61
+        ],
+        [
+          "mode.build",
+          "#3FCB7A",
+          9.18,
+          7.65,
+          5.98,
+          4.04
+        ],
+        [
+          "mode.plan",
+          "#9E7DF0",
+          6.08,
+          5.07,
+          3.96,
+          2.68
+        ],
+        [
+          "mode.goal",
+          "#45AEE8",
+          7.75,
+          6.46,
+          5.05,
+          3.41
+        ],
+        [
+          "mode.chat",
+          "#8A7FA8",
+          5.2,
+          4.33,
+          3.38,
+          2.29
+        ],
+        [
+          "hud.key",
+          "#6F86A8",
+          5.17,
+          4.31,
+          3.37,
+          2.27
+        ]
+      ],
+      "non_text_decor": [
+        [
+          "hud.line",
+          "#3A4A5E",
+          2.12,
+          1.38,
+          1.07
+        ],
+        [
+          "table.border",
+          "#46566B",
+          2.56,
+          1.67,
+          1.13
+        ]
+      ],
+      "c6": {
+        "floor": 1.05,
+        "selection": 1.54,
+        "focus": 2.27,
+        "selection_pass": true,
+        "focus_pass": true
+      }
+    },
+    "bind1": {
+      "path": "bind1",
+      "roles": 64,
+      "judged": 62,
+      "distinct_rgb": 11,
+      "c1": [],
+      "c2": [],
+      "c3": [
+        [
+          "error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "code.sep",
+          "#5A6D85",
+          3.62,
+          3.02,
+          2.36,
+          1.59
+        ],
+        [
+          "block.error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "diff.del",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ]
+      ],
+      "c4": [
+        [
+          "text.dim",
+          "#9AA9BC",
+          8.03,
+          6.69,
+          5.23,
+          3.53
+        ],
+        [
+          "think.text",
+          "#9AA9BC",
+          8.03,
+          6.69,
+          5.23,
+          3.53
+        ],
+        [
+          "ok",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "inline.code",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "link",
+          "#79C0FF",
+          9.87,
+          8.23,
+          6.43,
+          4.35
+        ],
+        [
+          "quote",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "code.sep",
+          "#5A6D85",
+          3.62,
+          3.02,
+          2.36,
+          1.59
+        ],
+        [
+          "code.shell",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "tool.read",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "tool.env",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "block.assistant",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "block.error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "block.meta",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "block.plan",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "diff.add",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "diff.del",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "mode.build",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "mode.chat",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "hud.key",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ]
+      ],
+      "c4_raw": [
+        [
+          "text.dim",
+          "#9AA9BC",
+          8.03,
+          6.69,
+          5.23,
+          3.53
+        ],
+        [
+          "text.faint",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "rail",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "think.text",
+          "#9AA9BC",
+          8.03,
+          6.69,
+          5.23,
+          3.53
+        ],
+        [
+          "ok",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "inline.code",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "link",
+          "#79C0FF",
+          9.87,
+          8.23,
+          6.43,
+          4.35
+        ],
+        [
+          "quote",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "code.num",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "code.num.key",
+          "#9AA9BC",
+          8.03,
+          6.69,
+          5.23,
+          3.53
+        ],
+        [
+          "code.sep",
+          "#5A6D85",
+          3.62,
+          3.02,
+          2.36,
+          1.59
+        ],
+        [
+          "code.shell",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "tool.read",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "tool.env",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "block.assistant",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "block.error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "block.meta",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "block.plan",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "diff.add",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "diff.del",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "mode.build",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "mode.chat",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "hud.key",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ]
+      ],
+      "c5": [
+        [
+          "text.dim",
+          "#9AA9BC",
+          8.03,
+          6.69,
+          5.23,
+          3.53
+        ],
+        [
+          "think.text",
+          "#9AA9BC",
+          8.03,
+          6.69,
+          5.23,
+          3.53
+        ],
+        [
+          "ok",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "inline.code",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "link",
+          "#79C0FF",
+          9.87,
+          8.23,
+          6.43,
+          4.35
+        ],
+        [
+          "quote",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "code.sep",
+          "#5A6D85",
+          3.62,
+          3.02,
+          2.36,
+          1.59
+        ],
+        [
+          "code.shell",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "tool.read",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "tool.env",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "block.assistant",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "block.error",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "block.meta",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "block.plan",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "diff.add",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "diff.del",
+          "#FF5C6C",
+          6.4,
+          5.34,
+          4.17,
+          2.82
+        ],
+        [
+          "mode.build",
+          "#34D399",
+          9.99,
+          8.33,
+          6.51,
+          4.4
+        ],
+        [
+          "mode.chat",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ],
+        [
+          "hud.key",
+          "#8FA0B4",
+          7.18,
+          5.99,
+          4.68,
+          3.16
+        ]
+      ],
+      "non_text_decor": [
+        [
+          "hud.line",
+          "#5A6D85",
+          3.62,
+          2.36,
+          1.59
+        ],
+        [
+          "table.border",
+          "#5A6D85",
+          3.62,
+          2.36,
+          1.59
+        ]
+      ],
+      "c6": {
+        "floor": 1.05,
+        "selection": 1.54,
+        "focus": 2.27,
+        "selection_pass": true,
+        "focus_pass": true
+      }
+    }
+  },
+  "color_count_ledger": {
+    "bind0": {
+      "roles": 64,
+      "fg_roles": 64,
+      "literal": 56,
+      "resolved": 56,
+      "fg": 56,
+      "groups": 56,
+      "top": {
+        "n": 2,
+        "color": "#FFC46B",
+        "roles": [
+          "block.warn",
+          "warn"
+        ]
+      }
+    },
+    "bind1": {
+      "roles": 64,
+      "fg_roles": 64,
+      "literal": 56,
+      "resolved": 11,
+      "fg": 11,
+      "groups": 11,
+      "top": {
+        "n": 16,
+        "color": "#7CC4FF",
+        "roles": [
+          "block.notice",
+          "block.result",
+          "block.tool",
+          "block.user",
+          "bullet",
+          "code.default",
+          "code.python",
+          "heading1",
+          "heading2",
+          "info",
+          "mode.goal",
+          "table.header",
+          "think.edge",
+          "tool.cmd",
+          "tool.net",
+          "user"
+        ]
+      }
+    },
+    "retired": {
+      "fg_roles": 57,
+      "fg": 53,
+      "top": 12,
+      "reason": "7 个 block.* 被人工归为背景；调用点反查证明其当前景画字（§3.14）"
+    }
+  },
+  "fg_call_site_audit": {
+    "roles_total": 64,
+    "old_fg57": 57,
+    "diff": [
+      "block.user",
+      "block.thinking",
+      "block.tool",
+      "block.result",
+      "block.notice",
+      "block.warn",
+      "block.error"
+    ],
+    "diff_with_fg_calls": [
+      "block.user",
+      "block.thinking",
+      "block.tool",
+      "block.result",
+      "block.notice",
+      "block.warn",
+      "block.error"
+    ],
+    "diff_bg_only": [],
+    "evidence": {
+      "block.user": [
+        {
+          "file": "xlly_harness/cli/tui_footer_view.py",
+          "line": 357,
+          "code": "left = (_focus(_label, role=\"block.user\", bold=True) if _hover"
+        },
+        {
+          "file": "xlly_harness/cli/tui_footer_view.py",
+          "line": 358,
+          "code": "else _p(_label, \"block.user\", bg=\"surface\", bold=True))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 327,
+          "code": "\"user\": \"block.user\", \"thinking\": \"block.thinking\", \"tool\": \"block.tool\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 367,
+          "code": "\"user\": \"block.user\","
+        }
+      ],
+      "block.assistant": [
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 331,
+          "code": "segs = [(\" 正在连接后端… \", \"block.assistant\", None)]"
+        },
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 363,
+          "code": "segs.append((\" 生成中… \", \"block.assistant\", None))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_home.py",
+          "line": 33,
+          "code": "lines.append(_center(_p(\"XLLY\", \"block.assistant\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_home.py",
+          "line": 45,
+          "code": "lines.append(_center(_p(\"XLLY\", \"block.assistant\", bold=True), w))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_home.py",
+          "line": 47,
+          "code": "lines.append(_center(_p(\"XLLY\", \"block.assistant\", bold=True), w))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 173,
+          "code": "_head_role = \"block.assistant\""
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 368,
+          "code": "\"assistant\": \"block.assistant\","
+        }
+      ],
+      "block.thinking": [
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 351,
+          "code": "segs.append((\" 思考:\" + _eff_label + \" \", \"block.thinking\", \"effort\"))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 378,
+          "code": "segs.append((\" \" + _label + \" \", \"block.thinking\", None))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 74,
+          "code": "head = (\"   \" + _p(BI.BLOCK_ICONS[\"thinking\"], \"block.thinking\") + \" \""
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 75,
+          "code": "+ _p(mark, \"block.thinking\") + \" \""
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 76,
+          "code": "+ _p(\"Thought\", \"block.thinking\", bold=True))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 78,
+          "code": "head += _p(\": \" + title, \"block.thinking\")"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 176,
+          "code": "_head_role = \"block.thinking\""
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 179,
+          "code": "_head_role = \"block.thinking\""
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 327,
+          "code": "\"user\": \"block.user\", \"thinking\": \"block.thinking\", \"tool\": \"block.tool\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 369,
+          "code": "\"thinking\": \"block.thinking\","
+        }
+      ],
+      "block.tool": [
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 329,
+          "code": "segs = [(\" Shell \", \"block.tool\", \"mode\")]"
+        },
+        {
+          "file": "xlly_harness/cli/tui_monitor_render.py",
+          "line": 89,
+          "code": "\"tool_call\": \"block.tool\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 95,
+          "code": "head = \"   \" + _p(\"$ \", \"block.tool\") + _p("
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 167,
+          "code": "_head_role = \"block.tool\""
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 327,
+          "code": "\"user\": \"block.user\", \"thinking\": \"block.thinking\", \"tool\": \"block.tool\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 370,
+          "code": "\"tool\": \"block.tool\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_toolcard.py",
+          "line": 159,
+          "code": "return role if role.startswith(\"tool.\") else \"block.tool\""
+        }
+      ],
+      "block.result": [
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 103,
+          "code": "out.append(\"     \" + _p(sub, \"block.result\"))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 106,
+          "code": "\"block.result\"))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 328,
+          "code": "\"result\": \"block.result\", \"notice\": \"block.notice\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 371,
+          "code": "\"result\": \"block.result\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_toolcard.py",
+          "line": 459,
+          "code": "\"block.result\"))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_toolcard.py",
+          "line": 465,
+          "code": "\"text.dim\": \"block.result\"}.get(role, \"block.result\")"
+        },
+        {
+          "file": "xlly_harness/cli/tui_toolcard.py",
+          "line": 472,
+          "code": "out.append(\"       \" + _p(\"… · Ctrl+O 展开\", \"block.result\"))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_toolcard.py",
+          "line": 482,
+          "code": "\"block.result\"))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_toolcard.py",
+          "line": 484,
+          "code": "out.append(\"     \" + _p(\"… · Ctrl+O 展开\", \"block.result\"))"
+        }
+      ],
+      "block.notice": [
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 111,
+          "code": "role = {\"notice\": \"block.notice\", \"warn\": \"block.warn\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 112,
+          "code": "\"error\": \"block.error\"}.get(m.kind, \"block.notice\")"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 328,
+          "code": "\"result\": \"block.result\", \"notice\": \"block.notice\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 372,
+          "code": "\"notice\": \"block.notice\","
+        }
+      ],
+      "block.warn": [
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 357,
+          "code": "prole = {\"manual\": \"block.warn\", \"auto\": \"ok\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 387,
+          "code": "segs.append((\" \" + str(st.status_chip) + \" \", \"block.warn\", None))"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 111,
+          "code": "role = {\"notice\": \"block.notice\", \"warn\": \"block.warn\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 170,
+          "code": "_head_role = \"block.warn\""
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 329,
+          "code": "\"warn\": \"block.warn\", \"error\": \"block.error\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 373,
+          "code": "\"warn\": \"block.warn\","
+        }
+      ],
+      "block.error": [
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 333,
+          "code": "segs = [(\" 未连接后端 \", \"block.error\", None),"
+        },
+        {
+          "file": "xlly_harness/cli/tui_composer_view.py",
+          "line": 358,
+          "code": "\"full\": \"block.error\"}.get("
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 98,
+          "code": "head += _p(\" · 失败\", \"block.error\")"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 112,
+          "code": "\"error\": \"block.error\"}.get(m.kind, \"block.notice\")"
+        },
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 329,
+          "code": "\"warn\": \"block.warn\", \"error\": \"block.error\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 374,
+          "code": "\"error\": \"block.error\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_toolcard.py",
+          "line": 157,
+          "code": "return \"block.error\""
+        }
+      ],
+      "block.meta": [
+        {
+          "file": "xlly_harness/cli/tui_monitor_render.py",
+          "line": 91,
+          "code": "\"task_state\": \"block.meta\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_monitor_render.py",
+          "line": 92,
+          "code": "\"session_state\": \"block.meta\","
+        },
+        {
+          "file": "xlly_harness/cli/tui_monitor_render.py",
+          "line": 127,
+          "code": "return _KIND_ROLES.get(kind, \"block.meta\")"
+        },
+        {
+          "file": "xlly_harness/cli/tui_text.py",
+          "line": 375,
+          "code": "\"meta\": \"block.meta\","
+        }
+      ],
+      "block.plan": [],
+      "block.approval": []
+    },
+    "bg_evidence": {
+      "block.user": [
+        {
+          "file": "xlly_harness/cli/tui_msgview.py",
+          "line": 46,
+          "code": "+ _p(\" \" + pre + ln + pad, \"text.strong\", bg=\"block.user\"))"
+        }
+      ],
+      "block.assistant": [],
+      "block.thinking": [],
+      "block.tool": [],
+      "block.result": [],
+      "block.notice": [],
+      "block.warn": [],
+      "block.error": [],
+      "block.meta": [],
+      "block.plan": [],
+      "block.approval": []
+    },
+    "resolution_chain": [
+      [
+        "tui_text.py",
+        "def _p(s, role, **kw)",
+        196
+      ],
+      [
+        "ui_spec.py",
+        "def _sgr(",
+        687
+      ],
+      [
+        "ui_spec.py",
+        "def color_params(",
+        490
+      ],
+      [
+        "ui_spec.py",
+        "def role_spec(",
+        518
+      ]
+    ]
+  },
+  "text_strong_audit": {
+    "text_strong": "#F4F9FF",
+    "collision": [
+      "text.strong"
+    ],
+    "collision_n": 1,
+    "block_user_fg": "#5AC8FA",
+    "block_user_bg": "#0B0F15",
+    "canvas": "#0B0F15",
+    "bg_is_canvas": true,
+    "bg_group": [
+      "user",
+      "block.user"
+    ]
+  },
+  "group_quant_ledger": {
+    "x256": {
+      "n": 17,
+      "slot": "221",
+      "roles": [
+        "accent",
+        "block.approval",
+        "block.thinking",
+        "block.warn",
+        "code.data",
+        "code.js",
+        "code.web",
+        "heading3",
+        "magic",
+        "mode.plan",
+        "tool.agent",
+        "tool.config",
+        "tool.memory",
+        "tool.phone",
+        "tool.render",
+        "tool.write",
+        "warn"
+      ]
+    },
+    "x16": {
+      "n": 35,
+      "slot": "37",
+      "roles": [
+        "accent",
+        "block.meta",
+        "block.notice",
+        "block.result",
+        "block.thinking",
+        "block.tool",
+        "block.user",
+        "bullet",
+        "code.data",
+        "code.default",
+        "code.num",
+        "code.num.key",
+        "code.python",
+        "heading1",
+        "heading2",
+        "heading3",
+        "hud.key",
+        "info",
+        "link",
+        "magic",
+        "mode.chat",
+        "mode.goal",
+        "mode.plan",
+        "quote",
+        "table.header",
+        "text.dim",
+        "text.faint",
+        "think.edge",
+        "think.text",
+        "tool.cmd",
+        "tool.config",
+        "tool.memory",
+        "tool.net",
+        "tool.phone",
+        "user"
+      ]
+    }
+  },
+  "background_limits": {
+    "body": 55,
+    "decor": 7,
+    "sel": "#3B2A5E",
+    "focus": "#4D4D4D",
+    "canvas": "#0B0F15",
+    "lum": {
+      "sel": 0.03393887600044171,
+      "focus": 0.07421356838014961,
+      "canvas": 0.004669380746318046
+    },
+    "vis": {
+      "sel": 1.53539101512678,
+      "focus": 2.272086617489541
+    },
+    "body_cap": [
+      0.008622064213544035,
+      "block.meta"
+    ],
+    "body_gray": 23,
+    "body_next": [
+      [
+        0.012793011381779865,
+        "hud.key"
+      ],
+      [
+        0.013131490189065786,
+        "mode.chat"
+      ],
+      [
+        0.022118063779450636,
+        "diff.del"
+      ]
+    ],
+    "decor_cap": [
+      0.007060055870579861,
+      "code.sep"
+    ],
+    "decor_cap2": [
+      0.017321541945908778,
+      "text.faint"
+    ],
+    "vis_floor": 1.05,
+    "vis_floor_retired": 1.5,
+    "min_lum_for_vis": 0.007402849783633952,
+    "min_gray_for_vis": 21,
+    "min_vis_contrast": 1.0517593442303386,
+    "retired": {
+      "floor": 1.5,
+      "min_lum": 0.032004071119477076,
+      "min_gray": 51,
+      "min_vis": 1.5201336732990542,
+      "gap": 0.02338200690593304,
+      "feasible": false
+    },
+    "c6_feasible": true,
+    "c6_gap": -0.001219214429910083,
+    "candidates": [
+      {
+        "bg": "#4D4D4D",
+        "lum": 0.07421356838014961,
+        "body_pass": 24,
+        "body_total": 55,
+        "body_fail": [
+          "text.dim",
+          "user",
+          "accent",
+          "error",
+          "magic",
+          "link",
+          "quote",
+          "code.python",
+          "code.data",
+          "code.web",
+          "code.default",
+          "tool.write",
+          "tool.net",
+          "tool.phone",
+          "tool.memory",
+          "tool.config",
+          "tool.render",
+          "block.user",
+          "block.thinking",
+          "block.tool",
+          "block.result",
+          "block.notice",
+          "block.error",
+          "block.meta",
+          "block.approval",
+          "diff.del",
+          "mode.build",
+          "mode.plan",
+          "mode.goal",
+          "mode.chat",
+          "hud.key"
+        ],
+        "decor_pass": 4,
+        "decor_total": 7,
+        "vis": 2.272086617489541,
+        "vis_pass": true
+      },
+      {
+        "bg": "#3A3A3A",
+        "lum": 0.042311410620809675,
+        "body_pass": 46,
+        "body_total": 55,
+        "body_fail": [
+          "text.dim",
+          "code.python",
+          "block.result",
+          "block.notice",
+          "block.meta",
+          "diff.del",
+          "mode.plan",
+          "mode.chat",
+          "hud.key"
+        ],
+        "decor_pass": 4,
+        "decor_total": 7,
+        "vis": 1.6885395327443287,
+        "vis_pass": true
+      },
+      {
+        "bg": "#333333",
+        "lum": 0.033104766570885055,
+        "body_pass": 50,
+        "body_total": 55,
+        "body_fail": [
+          "block.meta",
+          "diff.del",
+          "mode.plan",
+          "mode.chat",
+          "hud.key"
+        ],
+        "decor_pass": 4,
+        "decor_total": 7,
+        "vis": 1.5201336732990542,
+        "vis_pass": true
+      },
+      {
+        "bg": "#2A2A2A",
+        "lum": 0.02315336617811041,
+        "body_pass": 51,
+        "body_total": 55,
+        "body_fail": [
+          "block.meta",
+          "diff.del",
+          "mode.chat",
+          "hud.key"
+        ],
+        "decor_pass": 4,
+        "decor_total": 7,
+        "vis": 1.338104898564033,
+        "vis_pass": true
+      },
+      {
+        "bg": "#1E1E1E",
+        "lum": 0.01298303234217301,
+        "body_pass": 53,
+        "body_total": 55,
+        "body_fail": [
+          "block.meta",
+          "hud.key"
+        ],
+        "decor_pass": 6,
+        "decor_total": 7,
+        "vis": 1.1520714425947631,
+        "vis_pass": true
+      },
+      {
+        "bg": "#171717",
+        "lum": 0.008568125618069307,
+        "body_pass": 55,
+        "body_total": 55,
+        "body_fail": [],
+        "decor_pass": 6,
+        "decor_total": 7,
+        "vis": 1.0713149631206282,
+        "vis_pass": true
+      },
+      {
+        "bg": "#121212",
+        "lum": 0.006048833022857054,
+        "body_pass": 55,
+        "body_total": 55,
+        "body_fail": [],
+        "decor_pass": 7,
+        "decor_total": 7,
+        "vis": 1.025232630362873,
+        "vis_pass": false
+      }
+    ],
+    "measured": {
+      "focus": "#4D4D4D",
+      "sel": "#3B2A5E"
+    }
+  },
+  "c4_clusters": {
+    "total": 34,
+    "total_raw": 37,
+    "denoms": {
+      "roles_all": 64,
+      "judged": 62,
+      "legacy_fg": 57,
+      "excluded": [
+        "hud.line",
+        "table.border"
+      ],
+      "legacy_excluded": [
+        "block.error",
+        "block.notice",
+        "block.result",
+        "block.thinking",
+        "block.tool",
+        "block.user",
+        "block.warn"
+      ]
+    },
+    "body_fail": 31,
+    "decor_fail": 3,
+    "groups": [
+      [
+        "#5AC8FA",
+        2,
+        [
+          "block.user",
+          "user"
+        ]
+      ],
+      [
+        "#B296FF",
+        2,
+        [
+          "block.thinking",
+          "tool.memory"
+        ]
+      ],
+      [
+        "#C792EA",
+        2,
+        [
+          "accent",
+          "code.data"
+        ]
+      ],
+      [
+        "#FF7A85",
+        2,
+        [
+          "block.error",
+          "error"
+        ]
+      ],
+      [
+        "#FF8ACD",
+        2,
+        [
+          "magic",
+          "tool.phone"
+        ]
+      ],
+      [
+        "#3F6680",
+        1,
+        [
+          "code.sep"
+        ]
+      ],
+      [
+        "#3FC9DB",
+        1,
+        [
+          "block.tool"
+        ]
+      ],
+      [
+        "#3FCB7A",
+        1,
+        [
+          "mode.build"
+        ]
+      ],
+      [
+        "#45AEE8",
+        1,
+        [
+          "mode.goal"
+        ]
+      ],
+      [
+        "#4FA8E0",
+        1,
+        [
+          "code.python"
+        ]
+      ],
+      [
+        "#59C2FF",
+        1,
+        [
+          "code.default"
+        ]
+      ],
+      [
+        "#5F6E82",
+        1,
+        [
+          "text.faint"
+        ]
+      ],
+      [
+        "#5F7189",
+        1,
+        [
+          "code.num"
+        ]
+      ],
+      [
+        "#6F8199",
+        1,
+        [
+          "block.meta"
+        ]
+      ],
+      [
+        "#6F86A8",
+        1,
+        [
+          "hud.key"
+        ]
+      ],
+      [
+        "#76BEFF",
+        1,
+        [
+          "tool.net"
+        ]
+      ],
+      [
+        "#79C0FF",
+        1,
+        [
+          "link"
+        ]
+      ],
+      [
+        "#7FA2C8",
+        1,
+        [
+          "block.result"
+        ]
+      ],
+      [
+        "#7FA8C8",
+        1,
+        [
+          "quote"
+        ]
+      ],
+      [
+        "#8A7FA8",
+        1,
+        [
+          "mode.chat"
+        ]
+      ],
+      [
+        "#8F9BE8",
+        1,
+        [
+          "block.notice"
+        ]
+      ],
+      [
+        "#93A1B5",
+        1,
+        [
+          "text.dim"
+        ]
+      ],
+      [
+        "#9E7DF0",
+        1,
+        [
+          "mode.plan"
+        ]
+      ],
+      [
+        "#D9B36C",
+        1,
+        [
+          "tool.render"
+        ]
+      ],
+      [
+        "#E678F0",
+        1,
+        [
+          "tool.config"
+        ]
+      ],
+      [
+        "#E85D9E",
+        1,
+        [
+          "diff.del"
+        ]
+      ],
+      [
+        "#FF8F5C",
+        1,
+        [
+          "block.approval"
+        ]
+      ],
+      [
+        "#FF9E64",
+        1,
+        [
+          "code.web"
+        ]
+      ],
+      [
+        "#FFA94D",
+        1,
+        [
+          "tool.write"
+        ]
+      ]
+    ],
+    "pairs": [
+      [
+        "#5AC8FA",
+        2,
+        [
+          "block.user",
+          "user"
+        ]
+      ],
+      [
+        "#B296FF",
+        2,
+        [
+          "block.thinking",
+          "tool.memory"
+        ]
+      ],
+      [
+        "#C792EA",
+        2,
+        [
+          "accent",
+          "code.data"
+        ]
+      ],
+      [
+        "#FF7A85",
+        2,
+        [
+          "block.error",
+          "error"
+        ]
+      ],
+      [
+        "#FF8ACD",
+        2,
+        [
+          "magic",
+          "tool.phone"
+        ]
+      ]
+    ],
+    "singletons": [
+      "code.sep",
+      "block.tool",
+      "mode.build",
+      "mode.goal",
+      "code.python",
+      "code.default",
+      "text.faint",
+      "code.num",
+      "block.meta",
+      "hud.key",
+      "tool.net",
+      "link",
+      "block.result",
+      "quote",
+      "mode.chat",
+      "block.notice",
+      "text.dim",
+      "mode.plan",
+      "tool.render",
+      "tool.config",
+      "diff.del",
+      "block.approval",
+      "code.web",
+      "tool.write"
+    ],
+    "all_pairs": 8,
+    "zero_groups": [
+      [
+        57,
+        217,
+        192
+      ],
+      [
+        58,
+        74,
+        94
+      ],
+      [
+        70,
+        86,
+        107
+      ],
+      [
+        80,
+        200,
+        230
+      ],
+      [
+        86,
+        226,
+        140
+      ],
+      [
+        92,
+        215,
+        238
+      ],
+      [
+        95,
+        198,
+        232
+      ],
+      [
+        95,
+        224,
+        176
+      ],
+      [
+        110,
+        231,
+        160
+      ],
+      [
+        124,
+        196,
+        255
+      ],
+      [
+        126,
+        217,
+        87
+      ],
+      [
+        126,
+        224,
+        255
+      ],
+      [
+        143,
+        213,
+        242
+      ],
+      [
+        143,
+        227,
+        208
+      ],
+      [
+        156,
+        200,
+        255
+      ],
+      [
+        157,
+        178,
+        204
+      ],
+      [
+        168,
+        224,
+        106
+      ],
+      [
+        196,
+        208,
+        222
+      ],
+      [
+        201,
+        184,
+        255
+      ],
+      [
+        216,
+        232,
+        242
+      ],
+      [
+        221,
+        228,
+        240
+      ],
+      [
+        230,
+        237,
+        245
+      ],
+      [
+        240,
+        210,
+        100
+      ],
+      [
+        242,
+        245,
+        249
+      ],
+      [
+        244,
+        249,
+        255
+      ],
+      [
+        255,
+        196,
+        107
+      ],
+      [
+        255,
+        209,
+        102
+      ]
+    ],
+    "groups_hit": 29,
+    "groups_all": 56,
+    "c5_total": 34,
+    "c5_roles": [
+      "text.dim",
+      "text.faint",
+      "user",
+      "accent",
+      "error",
+      "magic",
+      "link",
+      "quote",
+      "code.num",
+      "code.sep",
+      "code.python",
+      "code.data",
+      "code.web",
+      "code.default",
+      "tool.write",
+      "tool.net",
+      "tool.phone",
+      "tool.memory",
+      "tool.config",
+      "tool.render",
+      "block.user",
+      "block.thinking",
+      "block.tool",
+      "block.result",
+      "block.notice",
+      "block.error",
+      "block.meta",
+      "block.approval",
+      "diff.del",
+      "mode.build",
+      "mode.plan",
+      "mode.goal",
+      "mode.chat",
+      "hud.key"
+    ],
+    "floor_policy": {
+      "body": 4.5,
+      "decor": 3.0
+    },
+    "decor_lines_excluded": [
+      "hud.line",
+      "table.border"
+    ]
+  },
+  "alt_selection_bg": {
+    "rgb": "#241A3A",
+    "roles": {
+      "diff.del": 5.06,
+      "error": 6.52,
+      "table.border": 2.18
+    },
+    "visibility": 1.17
+  },
+  "floor_stats": [
+    {
+      "path": "selection",
+      "scenario": "body",
+      "new": 0,
+      "pre": 0
+    },
+    {
+      "path": "selection",
+      "scenario": "code_block",
+      "new": 6,
+      "pre": 0
+    },
+    {
+      "path": "selection",
+      "scenario": "diff_add_del",
+      "new": 20,
+      "pre": 0
+    },
+    {
+      "path": "selection",
+      "scenario": "tool_name",
+      "new": 0,
+      "pre": 0
+    },
+    {
+      "path": "selection",
+      "scenario": "error_notice",
+      "new": 0,
+      "pre": 0
+    },
+    {
+      "path": "selection",
+      "scenario": "link_path",
+      "new": 0,
+      "pre": 0
+    },
+    {
+      "path": "selection",
+      "scenario": "table_cell",
+      "new": 0,
+      "pre": 3
+    },
+    {
+      "path": "selection",
+      "scenario": "input_box",
+      "new": 0,
+      "pre": 0
+    },
+    {
+      "path": "focus",
+      "scenario": "body",
+      "new": 10,
+      "pre": 0
+    },
+    {
+      "path": "focus",
+      "scenario": "code_block",
+      "new": 6,
+      "pre": 0
+    },
+    {
+      "path": "focus",
+      "scenario": "diff_add_del",
+      "new": 20,
+      "pre": 0
+    },
+    {
+      "path": "focus",
+      "scenario": "tool_name",
+      "new": 0,
+      "pre": 0
+    },
+    {
+      "path": "focus",
+      "scenario": "error_notice",
+      "new": 27,
+      "pre": 0
+    },
+    {
+      "path": "focus",
+      "scenario": "link_path",
+      "new": 21,
+      "pre": 0
+    },
+    {
+      "path": "focus",
+      "scenario": "table_cell",
+      "new": 0,
+      "pre": 3
+    },
+    {
+      "path": "focus",
+      "scenario": "input_box",
+      "new": 0,
+      "pre": 0
+    }
+  ],
+  "icons": {
+    "registered": 604,
+    "explicit": 604,
+    "distinct_explicit_icons": 604,
+    "missing": [],
+    "extra": [],
+    "dup_explicit": [],
+    "dup_fallback": [],
+    "gbk_bad": [
+      "add_lesson",
+      "auto_learn_now",
+      "auto_learn_stats",
+      "db_query",
+      "episode_prune",
+      "episode_recall",
+      "episode_recent",
+      "episode_remember",
+      "find_skill",
+      "find_tools",
+      "forget",
+      "memory_audit",
+      "memory_graph",
+      "memory_hygiene",
+      "memory_layer_hint",
+      "memory_layers",
+      "memory_move",
+      "rag_clear",
+      "rag_index_dir",
+      "rag_index_file",
+      "rag_list",
+      "rag_remove",
+      "rag_search",
+      "recall",
+      "recall_semantic",
+      "reflect_now",
+      "remember",
+      "skill_delete",
+      "skill_list",
+      "skill_run",
+      "skill_save",
+      "skill_stats",
+      "skill_status",
+      "skill_upgrade",
+      "skill_view",
+      "zone_delete",
+      "zone_list",
+      "zone_load"
+    ],
+    "gbk_groups": [
+      {
+        "icon": "?",
+        "count": 38
+      }
+    ],
+    "legacy_entries": 17,
+    "legacy_distinct": 6,
+    "legacy_dups": [
+      {
+        "icon": "→",
+        "tools": [
+          "read_file",
+          "read",
+          "see_image",
+          "audio_transcribe"
+        ],
+        "count": 4
+      },
+      {
+        "icon": "←",
+        "tools": [
+          "write_file",
+          "write",
+          "edit_file",
+          "edit"
+        ],
+        "count": 4
+      },
+      {
+        "icon": "$",
+        "tools": [
+          "run_shell",
+          "safe_run",
+          "bash",
+          "shell"
+        ],
+        "count": 4
+      },
+      {
+        "icon": "✱",
+        "tools": [
+          "list_dir",
+          "glob",
+          "grep"
+        ],
+        "count": 3
+      }
+    ],
+    "synth_200_collision_groups": 48,
+    "synth_200_distinct": 140,
+    "domain_count": 10
+  },
+  "colors": {
+    "tool_roles": [
+      {
+        "role": "tool.phone",
+        "count": 245,
+        "rgb": "#FF8ACD"
+      },
+      {
+        "role": "tool.config",
+        "count": 110,
+        "rgb": "#E678F0"
+      },
+      {
+        "role": "tool.env",
+        "count": 103,
+        "rgb": "#39D9C0"
+      },
+      {
+        "role": "tool.memory",
+        "count": 38,
+        "rgb": "#B296FF"
+      },
+      {
+        "role": "tool.agent",
+        "count": 35,
+        "rgb": "#FFD166"
+      },
+      {
+        "role": "tool.net",
+        "count": 32,
+        "rgb": "#76BEFF"
+      },
+      {
+        "role": "tool.write",
+        "count": 19,
+        "rgb": "#FFA94D"
+      },
+      {
+        "role": "tool.read",
+        "count": 13,
+        "rgb": "#6EE7A0"
+      },
+      {
+        "role": "tool.cmd",
+        "count": 6,
+        "rgb": "#5CD7EE"
+      },
+      {
+        "role": "tool.render",
+        "count": 3,
+        "rgb": "#D9B36C"
+      }
+    ],
+    "distinct_tool_roles": 10,
+    "distinct_tool_rgb": 10,
+    "largest_role_share": 0.4056,
+    "dup_role_rgb_groups": [
+      {
+        "rgb": "#56E28C",
+        "roles": [
+          "rail",
+          "block.assistant"
+        ],
+        "count": 2
+      },
+      {
+        "rgb": "#5AC8FA",
+        "roles": [
+          "user",
+          "block.user"
+        ],
+        "count": 2
+      },
+      {
+        "rgb": "#C792EA",
+        "roles": [
+          "accent",
+          "code.data"
+        ],
+        "count": 2
+      },
+      {
+        "rgb": "#6EE7A0",
+        "roles": [
+          "ok",
+          "tool.read"
+        ],
+        "count": 2
+      },
+      {
+        "rgb": "#FFC46B",
+        "roles": [
+          "warn",
+          "block.warn"
+        ],
+        "count": 2
+      },
+      {
+        "rgb": "#FF7A85",
+        "roles": [
+          "error",
+          "block.error"
+        ],
+        "count": 2
+      },
+      {
+        "rgb": "#FF8ACD",
+        "roles": [
+          "magic",
+          "tool.phone"
+        ],
+        "count": 2
+      },
+      {
+        "rgb": "#B296FF",
+        "roles": [
+          "tool.memory",
+          "block.thinking"
+        ],
+        "count": 2
+      }
+    ],
+    "dup_role_rgb_group_count": 8
+  },
+  "summary": {
+    "violations": 0,
+    "fixed": 4,
+    "unknown": 2,
+    "line_drift": 0,
+    "contrast_regression_cells": 450,
+    "floor_new_cells": 110,
+    "floor_preexisting_cells": 6,
+    "explicit_icon_dup_groups": 0,
+    "gbk_bad_tools": 38
+  }
+}

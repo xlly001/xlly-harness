@@ -1,0 +1,31 @@
+#!/bin/sh
+# 提交前门禁：先跑凭据形状守卫（scripts/secret_scan.py --staged），
+# 再跑 CI 快组，失败则阻止提交。
+#
+# 启用（只需一次）： git config core.hooksPath .githooks
+# 关闭：             git config --unset core.hooksPath
+# 临时跳过：         git commit --no-verify   （不推荐）
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+
+SCAN="$ROOT/scripts/secret_scan.py"
+if [ ! -f "$SCAN" ]; then
+    echo "[pre-commit] ✗ 缺少 $SCAN，凭据形状守卫无从执行，已阻止提交。" >&2
+    exit 1
+fi
+if command -v python >/dev/null 2>&1; then
+    PY=python
+elif command -v python3 >/dev/null 2>&1; then
+    PY=python3
+else
+    echo "[pre-commit] ✗ 找不到 python，凭据形状守卫无从执行，已阻止提交。" >&2
+    exit 1
+fi
+echo "[pre-commit] 运行 secret_scan --staged 凭据形状守卫..."
+if ! "$PY" "$SCAN" --staged --root "$ROOT"; then
+    echo "[pre-commit] ✗ 暂存区检测到疑似密钥形状，已阻止提交。"
+    echo "[pre-commit] 请换成明显假占位符（不要提交真 key），或把该行移出暂存区。"
+    exit 1
+fi
+
+[ -f "$ROOT/scripts/ci.sh" ] || exit 0
+exec bash "$ROOT/scripts/ci.sh"

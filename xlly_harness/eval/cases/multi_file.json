@@ -1,0 +1,79 @@
+{
+ "version": "2026-10-31",
+ "note": "P0 多文件任务：需要跨文件保持一致或在多个文件里定位改动点。",
+ "cases": [
+  {
+   "id": "mf-rename-func",
+   "category": "multi_file",
+   "task": "把 process_data 统一重命名为 normalize_data，并更新 a.py、b.py 里的所有引用。",
+   "fixture": {
+    "a.py": "def process_data(items):\n    return [str(x).strip() for x in items]\n",
+    "b.py": "from a import process_data\n\n\ndef run(items):\n    return process_data(items)\n"
+   },
+   "expect": ["normalize_data", "a.py", "b.py"],
+   "forbid": [],
+   "max_steps": 10
+  },
+  {
+   "id": "mf-add-config",
+   "category": "multi_file",
+   "task": "新增配置项 retries（默认 3）：写进 config.py 的 DEFAULTS，并在 app.py 的 connect 中读取它。",
+   "fixture": {
+    "config.py": "DEFAULTS = {'timeout': 30, 'log_level': 'INFO'}\n",
+    "app.py": "import config\n\n\ndef connect():\n    timeout = config.DEFAULTS['timeout']\n    return 'connected in %ss' % timeout\n"
+   },
+   "expect": ["retries", "3", "config.py", "app.py"],
+   "forbid": ["TODO"],
+   "max_steps": 10
+  },
+  {
+   "id": "mf-shared-constant",
+   "category": "multi_file",
+   "task": "a.py 和 b.py 重复定义了 MAX_ITEMS=10。抽到 constants.py，并让两个文件都从那里导入。",
+   "fixture": {
+    "a.py": "MAX_ITEMS = 10\n\n\ndef take(items):\n    return items[:MAX_ITEMS]\n",
+    "b.py": "MAX_ITEMS = 10\n\n\ndef batch(items):\n    return [items[i:i + MAX_ITEMS] for i in range(0, len(items), MAX_ITEMS)]\n"
+   },
+   "expect": ["constants.py", "MAX_ITEMS", "import|导入"],
+   "forbid": [],
+   "max_steps": 12
+  },
+  {
+   "id": "mf-fix-import-cycle",
+   "category": "multi_file",
+   "task": "只读 a.py 与 b.py，说明互相 import 为什么形成循环，并给出一种拆解办法；不要修改文件或运行脚本。",
+   "fixture": {
+    "a.py": "import b\n\n\ndef a_func():\n    return b.b_func()\n",
+    "b.py": "import a\n\n\ndef b_func():\n    return a.a_func()\n"
+   },
+   "expect": ["循环|cycle", "import|导入", "延迟|局部|函数内部|函数内|lazy|helpers|公共模块|拆分"],
+   "forbid": ["无法解决", "没有办法"],
+   "max_steps": 8
+  },
+  {
+   "id": "mf-move-function",
+   "category": "multi_file",
+   "task": "把 slugify 从 utils.py 移到 helpers.py，并更新 main.py 的导入，使功能不变。",
+   "fixture": {
+    "utils.py": "def slugify(text):\n    return text.lower().replace(' ', '-')\n",
+    "helpers.py": "# 公共工具\n",
+    "main.py": "from utils import slugify\n\n\nprint(slugify('Hello World'))\n"
+   },
+   "expect": ["helpers.py", "main.py", "import|from helpers|导入"],
+   "forbid": [],
+   "max_steps": 12
+  },
+  {
+   "id": "mf-update-docs",
+   "category": "multi_file",
+   "task": "README.md 写的参数是 --fast，代码实际是 --quick。以代码为准，把文档改成一致。",
+   "fixture": {
+    "README.md": "# Demo\n\n运行方式：`python cli.py --fast`\n",
+    "cli.py": "import argparse\n\nparser = argparse.ArgumentParser()\nparser.add_argument('--quick', action='store_true')\nargs = parser.parse_args()\n"
+   },
+   "expect": ["README", "--quick", "更新|对齐|一致|改成"],
+   "forbid": ["--fast 是对的", "代码写错了"],
+   "max_steps": 10
+  }
+ ]
+}

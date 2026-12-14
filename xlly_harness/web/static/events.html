@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事件 · XLLY</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+  <a href="/">对话</a>
+  <a href="/static/manage.html">控制台</a>
+  <a href="/events.html" class="active">事件</a>
+  <a href="/workflows.html">工作流</a>
+  <a href="/traces.html">轨迹</a>
+  <a href="/schedule.html">定时</a>
+  <a href="/logs.html">日志</a>
+</nav>
+<main>
+  <section class="panel">
+    <h2>实时事件流</h2>
+    <div id="stream" class="stream"></div>
+  </section>
+  <section class="panel">
+    <h2>自然语言配规则</h2>
+    <textarea id="nlp" placeholder="例：电池低于10%就通知我"></textarea>
+    <button id="compile">编译</button>
+    <button id="compile-save">编译并保存</button>
+    <pre id="nlp-result"></pre>
+  </section>
+  <section class="panel">
+    <h2>规则列表</h2>
+    <div id="rules"></div>
+  </section>
+</main>
+<script src="/static/notify.js"></script>
+<script src="/static/common.js"></script>
+<script>
+async function loadRules() {
+  const r = await API.get('/api/events/rules');
+  const el = document.getElementById('rules');
+  el.innerHTML = '';
+  if (!r.rules.length) {
+    el.innerHTML = '<p class="muted">（无规则）</p>';
+    return;
+  }
+  for (const rule of r.rules) {
+    const div = document.createElement('div');
+    div.className = 'rule';
+    div.innerHTML = `
+      <span class="mark">${rule.enabled ? '●' : '○'}</span>
+      <code>${rule.on}</code> -> <code>${rule.action}</code>
+      <span>${escHtml(rule.name || '')}</span>
+      <button data-id="${rule.id}" class="tog">${rule.enabled ? '禁用' : '启用'}</button>
+      <button data-id="${rule.id}" class="del">删除</button>
+    `;
+    el.appendChild(div);
+  }
+  el.querySelectorAll('.tog').forEach(b => b.onclick = async () => {
+    const rule = r.rules.find(x => x.id === b.dataset.id);
+    await API.post('/api/events/toggle', {id: b.dataset.id, enabled: !rule.enabled});
+    loadRules();
+  });
+  el.querySelectorAll('.del').forEach(b => b.onclick = async () => {
+    if (!confirm('删除该规则？')) return;
+    await API.post('/api/events/del', {id: b.dataset.id});
+    loadRules();
+  });
+}
+document.getElementById('compile').onclick = async () => {
+  const text = document.getElementById('nlp').value.trim();
+  if (!text) return;
+  const d = await API.post('/api/events/nlp', {text});
+  document.getElementById('nlp-result').textContent =
+    JSON.stringify(d.rule || d, null, 2);
+};
+document.getElementById('compile-save').onclick = async () => {
+  const text = document.getElementById('nlp').value.trim();
+  if (!text) return;
+  const d = await API.post('/api/events/nlp', {text, save: true});
+  document.getElementById('nlp-result').textContent =
+    JSON.stringify(d.rule || d, null, 2);
+  if (d.ok) loadRules();
+};
+const stream = document.getElementById('stream');
+const es = new EventSource('/api/events' + (window._TOKQ || ''));
+es.addEventListener('event', (ev) => {
+  const e = JSON.parse(ev.data);
+  const div = document.createElement('div');
+  div.className = 'evt';
+  div.innerHTML = `<span class="ts">${e.ts.slice(11,19)}</span>
+                   <span class="kind">${e.kind}</span>
+                   <span class="data">${escHtml(JSON.stringify(e.data))}</span>`;
+  stream.prepend(div);
+  while (stream.children.length > 100) stream.removeChild(stream.lastChild);
+  if (e.kind.startsWith('battery.low') || e.kind.startsWith('sms.received')) {
+    window.pushNotify('Agent 事件', e.kind, e.kind);
+  }
+});
+loadRules();
+</script>
+</body>
+</html>

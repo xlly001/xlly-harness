@@ -1,0 +1,84 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+*.log
+
+# [2026-09-28] 自我编辑产生的临时备份/停用文件
+*.bak_*
+*.disabled
+*.orig
+
+# [2026-10-01] 打包产物与临时探针（P0 基线整理）
+ops/*.tar.gz
+.selftest/
+*.bak
+
+# Windows 绿色版产物（构建生成，不入库）
+dist_win/
+
+# 便携运行时（下载产物，约 250MB，不入库）
+runtime/
+
+# [2026-10-02] 平台重构前基线整理：历史备份副本与打包产物不入库（磁盘文件保留，仅不进版本库）
+xlly_agent.bak-*/
+_bak/
+*.zip
+
+# [2026-10-04] 项目惯例的回滚备份命名（*.bak-<月日>-<时分秒>）。
+# 上面的 *.bak 只匹配以 .bak 结尾的名字，匹配不到这类，需单独列。
+*.bak-*
+
+# [2026-10-18] 回归沙箱根（run_tests.* 用）
+.testroot/
+
+# [2026-10-20 0.34 P0] 仓库只放代码/文档/测试；以下全部留在工作区但不进版本库。
+data/
+mode_jobs/
+bugscan/
+.selftest/
+*.db
+*.db-shm
+*.db-wal
+secrets.toml
+.env
+
+# [2026-10-21] 本地 agent 工作记忆，只留在本机
+.workbuddy/
+
+exports/
+
+# [2026-10-29 仓库卫生] 版本切换前的快照与依赖基线副本
+# 命名形如 `pyproject.toml.pre-0284`、`requirements-before-uia.txt`。
+# 它们是回滚用的临时副本，磁盘保留但不进版本库。
+*.pre-*
+requirements-before-*.txt
+
+# [2026-10-29 仓库卫生] 本仓归档区（当前只放 note.md 占位）
+# 归档内容按 `_attic/README.md` 的「只进不出」策略处理，不作为事实源。
+archive/*
+!archive/note.md
+
+# [2026-11-07 卫生收口] 回归临时根与一次性输出采集
+# 已归档件见 `_attic/cleanup-2026-11-07/MOVED.tsv`；此处只防新增堆积。
+_attic/
+_t_*.txt
+# [2026-11-10 卫生收口] 测试临时根：忽略「名字形态」，不再按已知族名逐个补丁。
+# 形态 A：xlly-<族>-<随机后缀>（短横线，至少两段）→ xlly-cov-* / xlly-sr-* / xlly-fav-* / 未来 xlly-xxx-*
+# 形态 B：xlly_<族>_<随机后缀>（下划线，至少两段）→ xlly_anchor_* / xlly_sec_test_* / 未来 xlly_xxx_*
+# 形态 C：xllysmoke-<后缀>（历史异形：xlly 与族名之间无分隔符）
+# 为什么不写 `xlly*/` 或 `xlly-*/`：前者会吃掉包目录 `xlly_harness/`，后者会吃掉 `xlly-harness/`。
+# 下面两条通配都要求「至少两个分隔符」，故 `xlly_harness/`（一个下划线）与 `xlly-harness/`（一个短横线）天然不命中。
+xlly-*-*/
+xlly_*_*/
+xllysmoke-*/
+
+# [2026-12-14 仓库卫生] 运行态锁、临时探针目录与备份副本不入库
+engine.lock
+engine.lock.*
+scripts/tmp-*/
+*.orig-*

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作流 · XLLY</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+  <a href="/">对话</a>
+  <a href="/static/manage.html">控制台</a>
+  <a href="/events.html">事件</a>
+  <a href="/workflows.html" class="active">工作流</a>
+  <a href="/traces.html">轨迹</a>
+  <a href="/schedule.html">定时</a>
+  <a href="/logs.html">日志</a>
+</nav>
+<main>
+  <section class="panel">
+    <h2>新建工作流（自然语言）</h2>
+    <textarea id="nlp" placeholder="例：早上8点检查电池和天气，总结后通知我"></textarea>
+    <button id="compile">编译预览</button>
+    <button id="save">保存</button>
+    <pre id="preview"></pre>
+  </section>
+  <section class="panel">
+    <h2>工作流列表</h2>
+    <div id="list"></div>
+  </section>
+  <section class="panel">
+    <h2>最近执行</h2>
+    <div id="runs"></div>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+async function loadList() {
+  const d = await API.get('/api/workflows');
+  const el = document.getElementById('list');
+  el.innerHTML = '';
+  if (!d.workflows.length) {
+    el.innerHTML = '<p class="muted">（无工作流）</p>';
+    return;
+  }
+  for (const w of d.workflows) {
+    const div = document.createElement('div');
+    div.className = 'rule';
+    div.innerHTML = `
+      <span class="mark">${w.enabled ? '●' : '○'}</span>
+      <code>${w.id}</code>
+      <span>${escHtml(w.name)}</span>
+      <span class="muted">${(w.steps || []).length} 步</span>
+      <button data-id="${w.id}" class="run">运行</button>
+      <button data-id="${w.id}" class="del">删除</button>
+    `;
+    el.appendChild(div);
+  }
+  el.querySelectorAll('.run').forEach(b => b.onclick = async () => {
+    const r = await API.post('/api/workflows/run', {id: b.dataset.id});
+    alert('运行结果：' + JSON.stringify(r.run, null, 2).slice(0, 500));
+    loadRuns();
+  });
+  el.querySelectorAll('.del').forEach(b => b.onclick = async () => {
+    if (!confirm('删除？')) return;
+    await API.post('/api/workflows/del', {id: b.dataset.id});
+    loadList();
+  });
+}
+async function loadRuns() {
+  const d = await API.get('/api/workflows/runs');
+  const el = document.getElementById('runs');
+  el.innerHTML = '';
+  for (const r of d.runs.slice(0, 10)) {
+    const div = document.createElement('div');
+    div.className = 'rule';
+    div.innerHTML = `
+      <code>${r.run_id}</code>
+      <span class="muted">${(r.started || '').slice(11, 19)}</span>
+      <span class="${r.status === 'ok' ? 'ok' : 'err'}">${r.status}</span>
+      <span>${(r.results || []).length} 步</span>
+    `;
+    el.appendChild(div);
+  }
+}
+document.getElementById('compile').onclick = async () => {
+  const text = document.getElementById('nlp').value.trim();
+  if (!text) return;
+  const d = await API.post('/api/workflows/nlp', {text});
+  document.getElementById('preview').textContent =
+    JSON.stringify(d.workflow || d, null, 2);
+};
+document.getElementById('save').onclick = async () => {
+  const text = document.getElementById('nlp').value.trim();
+  if (!text) return;
+  const d = await API.post('/api/workflows/nlp', {text, save: true});
+  document.getElementById('preview').textContent =
+    JSON.stringify(d.workflow || d, null, 2);
+  if (d.ok) loadList();
+};
+loadList();
+loadRuns();
+setInterval(loadRuns, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,2329 @@
+### badges @ 40
+[ 这是一句故意写得很长的中文说明文字，[0m
+ 用来把窄终端撑爆，看看会不会溢出 ]   [[0m
+  /data/data/com.termux/files/home/xlly[0m
+ -harness/xlly_harness/cli/rich_advance[0m
+ d.py ] 
+### banner @ 40
+██████████████████████████████████████[0m
+  ████████████████████████████████████[0m
+  ██
+█                                     [0m
+                                      [0m
+   █
+█   这是一句故意写得很长的中文说明文字[0m
+  ，用来把窄终端撑爆，看看会不会溢出  [0m
+   █
+█                                     [0m
+                                      [0m
+   █
+██████████████████████████████████████[0m
+  ████████████████████████████████████[0m
+  ██
+/data/data/com.termux/files/home/xlly-[0m
+  harness/xlly_harness/cli/rich_advanc[0m
+  ed.py
+### bar_chart @ 40
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出 █████[0m
+   10
+/data/data/com.termux/files/home/xlly-[0m
+  harness/xlly_harness/cli/rich_advanc[0m
+  ed.py ████████████████████ 40
+### box @ 40
+╭─ 这是一句故意写得很长的中文说明文字[0m
+  ，用来把窄终端撑爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字 │
+  │ /data/data/com.termux/files/home/x │
+  ╰────────────────────────────────────╯
+### callout @ 40
+╭─ [!] 这是一句故意写得很长的中文说明[0m
+  文字，用来把窄终端撑爆，看看会不会溢[0m
+  出 ╮
+  │ 这是一句故意写得很长的中文说明文 │
+  │ 字，用来把窄终端撑爆，看看会不会 │
+  │ 溢出                             │
+  ╰──────────────────────────────────╯
+### card @ 40
+  ╭──────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文 │
+  │ 字，用来把窄终端撑爆，看看会不会 │
+  │ 溢出                             │
+  │                                  │
+  │ 这是一句故意写得很长的中文说明文 │
+  │ 字，用来把窄终端撑爆，看看会不会 │
+  │ 溢出                             │
+  │                                  │
+  │ /data/data/com.termux/files/home │
+  │ /xlly-harness/xlly_harness/cli/  │
+  │ rich_advanced.py                 │
+  ╰──────────────────────────────────╯
+### code @ 40
+[2m┌──────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  def [38;5;228mf[0m[38;5;246m([0m[38;5;246m)[0m[38;5;252m:[0m                     [2m│[0m
+[2m│[0m [2m 2[0m      return [38;5;120m'https://example.c[0m[2m│[0m
+[2m└──────────────────────────────────┘[0m
+### colored @ 40
+[38;5;203m这是一句故意写得很长的中文说明文字，用来[0m
+[38;5;203m把窄终端撑爆，看看会不会溢出[0m
+### columns @ 40
+  ────────────────┼────────────────
+  这是一句故意写  │ /data/data/com.
+  得很长的中文说  │ termux/files/  
+  明文字，用来把  │ home/xlly-harne
+  窄终端撑爆，    │ ss/xlly_harness
+  看看会不会溢出  │ /cli/rich_advan
+                  │ ced.py         
+  短              │ 也短           
+  ────────────────┼────────────────
+### compare @ 40
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出 │ 短 [0m
+               
+  ─────────────────┼─────────────────
+  这是一句故意写得 │ 短              
+  很长的中文说明文 │                 
+  字，用来把窄终端 │                 
+  撑爆，看看会不会 │                 
+  溢出             │                 
+  /data/data/com.  │ /data/data/com. 
+  termux/files/hom │ termux/files/hom
+  e/xlly-harness/  │ e/xlly-harness/ 
+  xlly_harness/cli │ xlly_harness/cli
+  /rich_advanced.  │ /rich_advanced. 
+  py               │ py              
+### data_table @ 40
+▐ 这是一句故意写得很长的中文说明文
+▐ 字，用来把窄终端撑爆，看看会不会
+▐ 溢出
+  列1 : /data/data/com.termux/files/home
+   : /xlly-harness/xlly_harness/cli/
+   : rich_advanced.py
+### diff @ 40
+- /data/data/com.termux/files/home/xll[0m
+  y-harness/xlly_harness/cli/rich_adva[0m
+  nced.py
++ /data/data/com.termux/files/home/xll[0m
+  y-harness/xlly_harness/cli/rich_adva[0m
+  nced.py
+### donut @ 40
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出
+### error @ 40
+[!!] 这是一句故意写得很长的中文说明文字[0m
+，用来把窄终端撑爆，看看会不会溢出
+### gantt @ 40
+  这是一句故 [38;5;80m█████████          0→5
+  意写得很长
+  的中文说明
+  文字，    
+  用来把窄终
+  端撑爆，  
+  看看会不会
+  溢出      
+             ┬──┬──┬──┬──┬──┬──
+             0                10
+### gauge @ 40
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出  [38;5;215m72%
+  ┼──────┼──────┼─────┼──────┼
+  [38;5;215m━━━━━━━━━━━━━━━━━━━◆        
+  0            50          100
+### heatmap @ 40
+                这 b  c 
+  这是一句故意  ░░░░ ░░░░ ▒▒▒▒
+  写得很长的中                
+  文说明文字，                
+  用来把窄终端                
+  撑爆，看看会                
+  不会溢出                    
+  /data/data/   ▓▓▓▓ ▓▓▓▓ ████
+  com.termux/                 
+  files/home/                 
+  xlly-harness/               
+  xlly_harness/               
+  cli/rich_adva               
+  nced.py                     
+  低     ░░░░▒▒▒▒▓▓▓▓████ 高
+### hr @ 40
+────────────────────────────────────
+### icon_list @ 40
+[ok] 这是一句故意写得很长的中文说明文[0m
+  字，用来把窄终端撑爆，看看会不会溢出[0m
+    /data/data/com.termux/files/home/x[0m
+  lly-harness/xlly_harness/cli/rich_ad[0m
+  vanced.py
+### kv @ 40
+很长的键名  这是一句故意写得很长的中文[0m
+  说明文字，用来把窄终端撑爆，看看会不[0m
+  会溢出
+路径        /data/data/com.termux/file[0m
+  s/home/xlly-harness/xlly_harness/cli[0m
+  /rich_advanced.py
+### kv_grid @ 40
+a 这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出 b [0m
+  这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出
+c /data/data/com.termux/files/home/xll[0m
+  y-harness/xlly_harness/cli/rich_adva[0m
+  nced.py d https://example.com/a/very[0m
+  /long/path/that/keeps/going/and/goin[0m
+  g/until/it/is/too/wide
+### line_chart @ 40
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出
+        9 │                  ●●●●      
+          │          ●●●●    ▒▒▒▒    ●●
+      5.8 │  ●●●●    ▒▒▒▒    ▒▒▒▒    ▒▒
+          │  ▒▒▒▒    ▒▒▒▒    ▒▒▒▒●●●●▒▒
+      2.6 │  ▒▒▒▒●●●●▒▒▒▒●●●●▒▒▒▒▒▒▒▒▒▒
+          │●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          └────────────────────────────
+  最低 1   最高 9
+### list @ 40
+  - 这是一句故意写得很长的中文说明文字
+    ，用来把窄终端撑爆，看看会不会溢出
+  - /data/data/com.termux/files/home/
+    xlly-harness/xlly_harness/cli/rich_
+    advanced.py
+### log @ 40
+12:24 [INFO] 这是一句故意写得很长的中[0m
+  文说明文字，用来把窄终端撑爆，看看会[0m
+  不会溢出
+### metric @ 40
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出  89个[0m
+   ↑ 1.0
+### next_steps @ 40
+  可以继续：
+· 这是一句故意写得很长的中文说明文字[0m
+    ，用来把窄终端撑爆，看看会不会溢[0m
+    出
+· /data/data/com.termux/files/home/x[0m
+    lly-harness/xlly_harness/cli/ric[0m
+    h_advanced.py
+### note @ 40
+◦ 这是一句故意写得很长的中文说明文字，用[0m
+来把窄终端撑爆，看看会不会溢出
+### numbered @ 40
+  1. 这是一句故意写得很长的中文说明文
+    字，用来把窄终端撑爆，看看会不会
+    溢出
+  2. /data/data/com.termux/files/home/
+    xlly-harness/xlly_harness/cli/ric
+    h_advanced.py
+### panel_grid @ 40
+╭─ 这是一句故意写得很长的中文说明文字[0m
+  ，用来把窄终端撑爆，看看会不会溢出 ╮[0m
+    ╭─ 短 ──────────╮
+  │ 这是一句故意写│  │ 短            │
+  │ 得很长的中文说│  │               │
+  │ 明文字，用来把│  │               │
+  │ 窄终端撑爆，  │  │               │
+  │ 看看会不会溢出│  │               │
+  │ /data/data/com│  │               │
+  │ .termux/files/│  │               │
+  │ home/xlly-harn│  │               │
+  │ ess/xlly_harne│  │               │
+  │ ss/cli/rich_ad│  │               │
+  │ vanced.py     │  │               │
+  ╰───────────────╯  ╰───────────────╯
+### progress @ 40
+这是一句故意写得很长的中文说明文字，用来[0m
+把窄终端撑爆，看看会不会溢出 ███████████[0m
+██░░░░░░░  67.0% -
+### quote @ 40
+| 这是一句故意写得很长的中文说明文字，用[0m
+来把窄终端撑爆，看看会不会溢出
+### quote_box @ 40
+▌ 这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出
+▌ — /data/data/com.termux/files/home/x[0m
+  lly-harness/xlly_harness/cli/rich_ad[0m
+  vanced.py
+### refs @ 40
+  来源：
+[1] 这是一句故意写得很长的中文说明文[0m
+    字，用来把窄终端撑爆，看看会不会[0m
+    溢出  https://example.com/a/very[0m
+    /long/path/that/keeps/going/and/[0m
+    going/until/it/is/too/wide
+[2] /data/data/com.termux/files/home[0m
+    /xlly-harness/xlly_harness/cli/r[0m
+    ich_advanced.py  /data/data/com.[0m
+    termux/files/home/xlly-harness/x[0m
+    lly_harness/cli/rich_advanced.py
+### ring @ 40
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出
+### section @ 40
+这是一句故意写得很长的中文说明文字，[0m
+   用来把窄终端撑爆，看看会不会溢出 [0m
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出
+### spacer @ 40
+
+### sparkline @ 40
+这是一句故意写得很长的中文说明文字，用[0m
+  来把窄终端撑爆，看看会不会溢出 ▁▄▂▇▁[0m
+  █▃▆▅▂ 9
+### stacked_bar @ 40
+  ██████████████████████████████████
+█ 这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出 3 ([0m
+  30%)  █ /data/data/com.termux/files/[0m
+  home/xlly-harness/xlly_harness/cli/r[0m
+  ich_advanced.py 7 (70%)
+### stat_group @ 40
+* 这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出 36G
+### steps @ 40
+[ok] 1. 这是一句故意写得很长的中文说明[0m
+  文字，用来把窄终端撑爆，看看会不会溢[0m
+  出
+/data/data/com.termux/files/home/[0m
+       xlly-harness/xlly_harness/[0m
+       cli/rich_advanced.py
+[..] 2. 这是一句故意写得很长的中文说明[0m
+  文字，用来把窄终端撑爆，看看会不会溢[0m
+  出
+### subtitle @ 40
+❯ 这是一句故意写得很长的中文说明文字，用[0m
+来把窄终端撑爆，看看会不会溢出
+### success @ 40
+[ok] 这是一句故意写得很长的中文说明文字[0m
+，用来把窄终端撑爆，看看会不会溢出
+### table @ 40
+▐ 这是一句故意写得很长的中文说明文
+▐ 字，用来把窄终端撑爆，看看会不会
+▐ 溢出
+  原来的毛病 : /data/data/com.termux/fil
+   : es/home/xlly-harness/xlly
+   : _harness/cli/rich_advance
+   : d.py
+  现在 : https://example.com/a/very/long
+   : /path/that/keeps/going/and/goin
+   : g/until/it/is/too/wide
+▐ 短
+  原来的毛病 : 短
+  现在 : 短
+### text @ 40
+这是一句故意写得很长的中文说明文字，
+用来把窄终端撑爆，看看会不会溢出
+### timeline @ 40
+o 这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出 12:[0m
+  24:58
+/data/data/com.termux/files/home/xll[0m
+    y-harness/xlly_harness/cli/rich_[0m
+    advanced.py
+### title @ 40
+
+▐▌ 这是一句故意写得很长的中文说明文字，[0m
+用来把窄终端撑爆，看看会不会溢出 [0m
+### tree @ 40
+根目录/
+└── 很长的子目录名字
+    └── 再一层也很长的名字
+### uncertain @ 40
+? 这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出
+不确定原因：/data/data/com.termux/fi[0m
+    les/home/xlly-harness/xlly_harne[0m
+    ss/cli/rich_advanced.py
+### warn @ 40
+▲ 这是一句故意写得很长的中文说明文字，用[0m
+来把窄终端撑爆，看看会不会溢出
+### badges @ 50
+[ 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+ 端撑爆，看看会不会溢出 ]   [ /data/data/com.term[0m
+ ux/files/home/xlly-harness/xlly_harness/cli/rich[0m
+ _advanced.py ] 
+### banner @ 50
+████████████████████████████████████████████████[0m
+  ████████████████████████████
+█                                               [0m
+                             █
+█   这是一句故意写得很长的中文说明文字，用来把窄[0m
+  终端撑爆，看看会不会溢出   █
+█                                               [0m
+                             █
+████████████████████████████████████████████████[0m
+  ████████████████████████████
+/data/data/com.termux/files/home/xlly-harness/xl[0m
+  ly_harness/cli/rich_advanced.py
+### bar_chart @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出 █████ 10
+/data/data/com.termux/files/home/xlly-harness/xl[0m
+  ly_harness/cli/rich_advanced.py ██████████████[0m
+  ██████ 40
+### box @ 50
+╭─ 这是一句故意写得很长的中文说明文字，用来把窄[0m
+  终端撑爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄 │
+  │ /data/data/com.termux/files/home/xlly-harnes │
+  ╰──────────────────────────────────────────────╯
+### callout @ 50
+╭─ [!] 这是一句故意写得很长的中文说明文字，用来[0m
+  把窄终端撑爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把 │
+  │ 窄终端撑爆，看看会不会溢出                 │
+  ╰────────────────────────────────────────────╯
+### card @ 50
+  ╭────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把 │
+  │ 窄终端撑爆，看看会不会溢出                 │
+  │                                            │
+  │ 这是一句故意写得很长的中文说明文字，用来把 │
+  │ 窄终端撑爆，看看会不会溢出                 │
+  │                                            │
+  │ /data/data/com.termux/files/home/xlly-harn │
+  │ ess/xlly_harness/cli/rich_advanced.py      │
+  ╰────────────────────────────────────────────╯
+### code @ 50
+[2m┌────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  def [38;5;228mf[0m[38;5;246m([0m[38;5;246m)[0m[38;5;252m:[0m                               [2m│[0m
+[2m│[0m [2m 2[0m      return [38;5;120m'https://example.com/a/very/[0m[2m│[0m
+[2m└────────────────────────────────────────────┘[0m
+### colored @ 50
+[38;5;203m这是一句故意写得很长的中文说明文字，用来把窄终端撑[0m
+[38;5;203m爆，看看会不会溢出[0m
+### columns @ 50
+  ─────────────────────┼─────────────────────
+  这是一句故意写得很长 │ /data/data/com.termu
+  的中文说明文字，     │ x/files/home/xlly-  
+  用来把窄终端撑爆，   │ harness/xlly_harness
+  看看会不会溢出       │ /cli/rich_advanced. 
+                       │ py                  
+  短                   │ 也短                
+  ─────────────────────┼─────────────────────
+### compare @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出 │ 短                   
+  ──────────────────────┼──────────────────────
+  这是一句故意写得很长  │ 短                   
+  的中文说明文字，      │                      
+  用来把窄终端撑爆，    │                      
+  看看会不会溢出        │                      
+  /data/data/com.termux │ /data/data/com.termux
+  /files/home/xlly-harn │ /files/home/xlly-harn
+  ess/xlly_harness/cli/ │ ess/xlly_harness/cli/
+  rich_advanced.py      │ rich_advanced.py     
+### data_table @ 50
+▐ 这是一句故意写得很长的中文说明文字，用来把
+▐ 窄终端撑爆，看看会不会溢出
+  列1 : /data/data/com.termux/files/home/xlly-harn
+   : ess/xlly_harness/cli/rich_advanced.py
+### diff @ 50
+- /data/data/com.termux/files/home/xlly-harness/[0m
+  xlly_harness/cli/rich_advanced.py
++ /data/data/com.termux/files/home/xlly-harness/[0m
+  xlly_harness/cli/rich_advanced.py
+### donut @ 50
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出
+### error @ 50
+[!!] 这是一句故意写得很长的中文说明文字，用来把窄[0m
+终端撑爆，看看会不会溢出
+### gantt @ 50
+  这是一句故意写  [38;5;80m████████████            0→5
+  得很长的中文说 
+  明文字，用来把 
+  窄终端撑爆，   
+  看看会不会溢出 
+                  ┬───┬───┬───┬───┬───┬──
+                  0                     10
+### gauge @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出  [38;5;215m72%
+  ┼────────┼────────┼─────────┼────────┼
+  [38;5;215m━━━━━━━━━━━━━━━━━━━━━━━━━━━◆          
+  0                50                100
+### heatmap @ 50
+                   这 b  c 
+  这是一句故意写得 ░░░░░░░░ ░░░░░░░░ ▒▒▒▒▒▒▒▒
+  很长的中文说明文                           
+  字，用来把窄终端                           
+  撑爆，看看会不会                           
+  溢出                                       
+  /data/data/com.  ▓▓▓▓▓▓▓▓ ▓▓▓▓▓▓▓▓ ████████
+  termux/files/hom                           
+  e/xlly-harness/                            
+  xlly_harness/cli                           
+  /rich_advanced.                            
+  py                                         
+  低         ░░░░░░░░▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓████████ 高
+### hr @ 50
+──────────────────────────────────────────────
+### icon_list @ 50
+[ok] 这是一句故意写得很长的中文说明文字，用来把[0m
+  窄终端撑爆，看看会不会溢出  /data/data/com.ter[0m
+  mux/files/home/xlly-harness/xlly_harness/cli/r[0m
+  ich_advanced.py
+### kv @ 50
+很长的键名  这是一句故意写得很长的中文说明文字，[0m
+  用来把窄终端撑爆，看看会不会溢出
+路径        /data/data/com.termux/files/home/xll[0m
+  y-harness/xlly_harness/cli/rich_advanced.py
+### kv_grid @ 50
+a 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+  端撑爆，看看会不会溢出 b 这是一句故意写得很长[0m
+  的中文说明文字，用来把窄终端撑爆，看看会不会溢[0m
+  出
+c /data/data/com.termux/files/home/xlly-harness/[0m
+  xlly_harness/cli/rich_advanced.py d https://ex[0m
+  ample.com/a/very/long/path/that/keeps/going/an[0m
+  d/going/until/it/is/too/wide
+### line_chart @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出
+        9 │                        ●●●●●●        
+          │              ●●●●●     ▒▒▒▒▒▒     ●●●
+      5.8 │   ●●●●●      ▒▒▒▒▒     ▒▒▒▒▒▒     ▒▒▒
+          │   ▒▒▒▒▒      ▒▒▒▒▒     ▒▒▒▒▒▒●●●●●▒▒▒
+      2.6 │   ▒▒▒▒▒●●●●●●▒▒▒▒▒●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          │●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          └──────────────────────────────────────
+  最低 1   最高 9
+### list @ 50
+  - 这是一句故意写得很长的中文说明文字，用来把窄
+    终端撑爆，看看会不会溢出
+  - /data/data/com.termux/files/home/xlly-harness
+    /xlly_harness/cli/rich_advanced.py
+### log @ 50
+12:24 [INFO] 这是一句故意写得很长的中文说明文字[0m
+  ，用来把窄终端撑爆，看看会不会溢出
+### metric @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出  89个 ↑ 1.0
+### next_steps @ 50
+  可以继续：
+· 这是一句故意写得很长的中文说明文字，用来把窄[0m
+    终端撑爆，看看会不会溢出
+· /data/data/com.termux/files/home/xlly-harnes[0m
+    s/xlly_harness/cli/rich_advanced.py
+### note @ 50
+◦ 这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+撑爆，看看会不会溢出
+### numbered @ 50
+  1. 这是一句故意写得很长的中文说明文字，用来把
+    窄终端撑爆，看看会不会溢出
+  2. /data/data/com.termux/files/home/xlly-harne
+    ss/xlly_harness/cli/rich_advanced.py
+### panel_grid @ 50
+╭─ 这是一句故意写得很长的中文说明文字，用来把窄[0m
+  终端撑爆，看看会不会溢出 ╮  ╭─ 短 ────────────[0m
+  ───╮
+  │ 这是一句故意写得很 │  │ 短                 │
+  │ 长的中文说明文字， │  │                    │
+  │ 用来把窄终端撑爆， │  │                    │
+  │ 看看会不会溢出     │  │                    │
+  │ /data/data/com.term│  │                    │
+  │ ux/files/home/xlly-│  │                    │
+  │ harness/xlly_harnes│  │                    │
+  │ s/cli/rich_advanced│  │                    │
+  │ .py                │  │                    │
+  ╰────────────────────╯  ╰────────────────────╯
+### progress @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终端撑[0m
+爆，看看会不会溢出 █████████████░░░░░░░  67.0% -
+### quote @ 50
+| 这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+撑爆，看看会不会溢出
+### quote_box @ 50
+▌ 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+  端撑爆，看看会不会溢出
+▌ — /data/data/com.termux/files/home/xlly-harnes[0m
+  s/xlly_harness/cli/rich_advanced.py
+### refs @ 50
+  来源：
+[1] 这是一句故意写得很长的中文说明文字，用来把[0m
+    窄终端撑爆，看看会不会溢出  https://exampl[0m
+    e.com/a/very/long/path/that/keeps/going/an[0m
+    d/going/until/it/is/too/wide
+[2] /data/data/com.termux/files/home/xlly-harn[0m
+    ess/xlly_harness/cli/rich_advanced.py  /da[0m
+    ta/data/com.termux/files/home/xlly-harness[0m
+    /xlly_harness/cli/rich_advanced.py
+### ring @ 50
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出
+### section @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终[0m
+   端撑爆，看看会不会溢出 [0m
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出
+### spacer @ 50
+
+### sparkline @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+  撑爆，看看会不会溢出 ▁▄▂▇▁█▃▆▅▂ 9
+### stacked_bar @ 50
+  ████████████████████████████████████████████
+█ 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+  端撑爆，看看会不会溢出 3 (30%)  █ /data/data/c[0m
+  om.termux/files/home/xlly-harness/xlly_harness[0m
+  /cli/rich_advanced.py 7 (70%)
+### stat_group @ 50
+* 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+  端撑爆，看看会不会溢出 36G
+### steps @ 50
+[ok] 1. 这是一句故意写得很长的中文说明文字，用来[0m
+  把窄终端撑爆，看看会不会溢出
+/data/data/com.termux/files/home/xlly-harne[0m
+       ss/xlly_harness/cli/rich_advanced.py
+[..] 2. 这是一句故意写得很长的中文说明文字，用来[0m
+  把窄终端撑爆，看看会不会溢出
+### subtitle @ 50
+❯ 这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+撑爆，看看会不会溢出
+### success @ 50
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄[0m
+终端撑爆，看看会不会溢出
+### table @ 50
+▐ 这是一句故意写得很长的中文说明文字，用来把
+▐ 窄终端撑爆，看看会不会溢出
+  原来的毛病 : /data/data/com.termux/files/home/
+   : xlly-harness/xlly_harness/cli/rich_
+   : advanced.py
+  现在 : https://example.com/a/very/long/path/that
+   : /keeps/going/and/going/until/it/is/too/
+   : wide
+▐ 短
+  原来的毛病 : 短
+  现在 : 短
+### text @ 50
+这是一句故意写得很长的中文说明文字，用来把窄终
+端撑爆，看看会不会溢出
+### timeline @ 50
+o 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+  端撑爆，看看会不会溢出 12:24:58
+/data/data/com.termux/files/home/xlly-harness/[0m
+    xlly_harness/cli/rich_advanced.py
+### title @ 50
+
+▐▌ 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+端撑爆，看看会不会溢出 [0m
+### tree @ 50
+根目录/
+└── 很长的子目录名字
+    └── 再一层也很长的名字
+### uncertain @ 50
+? 这是一句故意写得很长的中文说明文字，用来把窄终[0m
+  端撑爆，看看会不会溢出
+不确定原因：/data/data/com.termux/files/home/x[0m
+    lly-harness/xlly_harness/cli/rich_advanced[0m
+    .py
+### warn @ 50
+▲ 这是一句故意写得很长的中文说明文字，用来把窄终端[0m
+撑爆，看看会不会溢出
+### badges @ 60
+[ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+ 看会不会溢出 ]   [ /data/data/com.termux/files/home/xlly-h[0m
+ arness/xlly_harness/cli/rich_advanced.py ] 
+### banner @ 60
+██████████████████████████████████████████████████████████[0m
+  ██████████████████
+█                                                         [0m
+                   █
+█   这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，[0m
+  看看会不会溢出   █
+█                                                         [0m
+                   █
+██████████████████████████████████████████████████████████[0m
+  ██████████████████
+/data/data/com.termux/files/home/xlly-harness/xlly_harness[0m
+  /cli/rich_advanced.py
+### bar_chart @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出 █████ 10
+/data/data/com.termux/files/home/xlly-harness/xlly_harness[0m
+  /cli/rich_advanced.py ████████████████████ 40
+### box @ 60
+╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，[0m
+  看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆， │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_har │
+  ╰────────────────────────────────────────────────────────╯
+### callout @ 60
+╭─ [!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑[0m
+  爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆 │
+  │ ，看看会不会溢出                                     │
+  ╰──────────────────────────────────────────────────────╯
+### card @ 60
+  ╭──────────────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆 │
+  │ ，看看会不会溢出                                     │
+  │                                                      │
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆 │
+  │ ，看看会不会溢出                                     │
+  │                                                      │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_h │
+  │ arness/cli/rich_advanced.py                          │
+  ╰──────────────────────────────────────────────────────╯
+### code @ 60
+[2m┌──────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  def [38;5;228mf[0m[38;5;246m([0m[38;5;246m)[0m[38;5;252m:[0m                                         [2m│[0m
+[2m│[0m [2m 2[0m      return [38;5;120m'https://example.com/a/very/long/path/[0m[2m│[0m
+[2m└──────────────────────────────────────────────────────┘[0m
+### colored @ 60
+[38;5;203m这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会[0m
+[38;5;203m不会溢出[0m
+### columns @ 60
+  ──────────────────────────┼──────────────────────────
+  这是一句故意写得很长的中  │ /data/data/com.termux/fil
+  文说明文字，用来把窄终端  │ es/home/xlly-harness/xlly
+  撑爆，看看会不会溢出      │ _harness/cli/rich_advance
+                            │ d.py                     
+  短                        │ 也短                     
+  ──────────────────────────┼──────────────────────────
+### compare @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出 │ 短                        
+  ───────────────────────────┼───────────────────────────
+  这是一句故意写得很长的中文 │ 短                        
+  说明文字，用来把窄终端撑爆 │                           
+  ，看看会不会溢出           │                           
+  /data/data/com.termux/file │ /data/data/com.termux/file
+  s/home/xlly-harness/xlly_h │ s/home/xlly-harness/xlly_h
+  arness/cli/rich_advanced.  │ arness/cli/rich_advanced. 
+  py                         │ py                        
+### data_table @ 60
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆
+▐ ，看看会不会溢出
+  列1 : /data/data/com.termux/files/home/xlly-harness/xlly_h
+   : arness/cli/rich_advanced.py
+### diff @ 60
+- /data/data/com.termux/files/home/xlly-harness/xlly_harne[0m
+  ss/cli/rich_advanced.py
++ /data/data/com.termux/files/home/xlly-harness/xlly_harne[0m
+  ss/cli/rich_advanced.py
+### donut @ 60
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出
+### error @ 60
+[!!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，[0m
+看看会不会溢出
+### gantt @ 60
+  这是一句故意写得很长 [38;5;80m██████████████               0→5
+  的中文说明文字，    
+  用来把窄终端撑爆，  
+  看看会不会溢出      
+                       ┬────┬────┬────┬────┬────┬──
+                       0                          10
+### gauge @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出  [38;5;215m72%
+  ┼───────────┼───────────┼──────────┼───────────┼
+  [38;5;215m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆             
+  0                      50                    100
+### heatmap @ 60
+                       这 b  c 
+  这是一句故意写得很长 ░░░░░░░░░░░ ░░░░░░░░░░░ ▒▒▒▒▒▒▒▒▒▒▒
+  的中文说明文字，                                        
+  用来把窄终端撑爆，                                      
+  看看会不会溢出                                          
+  /data/data/com.termu ▓▓▓▓▓▓▓▓▓▓▓ ▓▓▓▓▓▓▓▓▓▓▓ ███████████
+  x/files/home/xlly-                                      
+  harness/xlly_harness                                    
+  /cli/rich_advanced.                                     
+  py                                                      
+低            ░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓███████████[0m
+   高
+### hr @ 60
+────────────────────────────────────────────────────────
+### icon_list @ 60
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆[0m
+  ，看看会不会溢出  /data/data/com.termux/files/home/xlly-[0m
+  harness/xlly_harness/cli/rich_advanced.py
+### kv @ 60
+很长的键名  这是一句故意写得很长的中文说明文字，用来把窄终[0m
+  端撑爆，看看会不会溢出
+路径        /data/data/com.termux/files/home/xlly-harness/[0m
+  xlly_harness/cli/rich_advanced.py
+### kv_grid @ 60
+a 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+  看会不会溢出 b 这是一句故意写得很长的中文说明文字，用来[0m
+  把窄终端撑爆，看看会不会溢出
+c /data/data/com.termux/files/home/xlly-harness/xlly_harne[0m
+  ss/cli/rich_advanced.py d https://example.com/a/very/lon[0m
+  g/path/that/keeps/going/and/going/until/it/is/too/wide
+### line_chart @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出
+        9 │                               ●●●●●●           
+          │                 ●●●●●●●       ▒▒▒▒▒▒       ●●●●
+      5.8 │    ●●●●●●●      ▒▒▒▒▒▒▒       ▒▒▒▒▒▒       ▒▒▒▒
+          │    ▒▒▒▒▒▒▒      ▒▒▒▒▒▒▒       ▒▒▒▒▒▒●●●●●●●▒▒▒▒
+      2.6 │    ▒▒▒▒▒▒▒●●●●●●▒▒▒▒▒▒▒●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          │●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          └────────────────────────────────────────────────
+  最低 1   最高 9
+### list @ 60
+  - 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，
+    看看会不会溢出
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harn
+    ess/cli/rich_advanced.py
+### log @ 60
+12:24 [INFO] 这是一句故意写得很长的中文说明文字，用来把窄[0m
+  终端撑爆，看看会不会溢出
+### metric @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出  89个 ↑ 1.0
+### next_steps @ 60
+  可以继续：
+· 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，[0m
+    看看会不会溢出
+· /data/data/com.termux/files/home/xlly-harness/xlly_har[0m
+    ness/cli/rich_advanced.py
+### note @ 60
+◦ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+会不会溢出
+### numbered @ 60
+  1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆
+    ，看看会不会溢出
+  2. /data/data/com.termux/files/home/xlly-harness/xlly_ha
+    rness/cli/rich_advanced.py
+### panel_grid @ 60
+╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，[0m
+  看看会不会溢出 ╮  ╭─ 短 ────────────────────╮
+  │ 这是一句故意写得很长的中│  │ 短                      │
+  │ 文说明文字，用来把窄终端│  │                         │
+  │ 撑爆，看看会不会溢出    │  │                         │
+  │ /data/data/com.termux/  │  │                         │
+  │ files/home/xlly-harness/│  │                         │
+  │ xlly_harness/cli/rich_ad│  │                         │
+  │ vanced.py               │  │                         │
+  ╰─────────────────────────╯  ╰─────────────────────────╯
+### progress @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会[0m
+不会溢出 █████████████░░░░░░░  67.0% -
+### quote @ 60
+| 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+会不会溢出
+### quote_box @ 60
+▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+  看会不会溢出
+▌ — /data/data/com.termux/files/home/xlly-harness/xlly_har[0m
+  ness/cli/rich_advanced.py
+### refs @ 60
+  来源：
+[1] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆[0m
+    ，看看会不会溢出  https://example.com/a/very/long/pa[0m
+    th/that/keeps/going/and/going/until/it/is/too/wide
+[2] /data/data/com.termux/files/home/xlly-harness/xlly_h[0m
+    arness/cli/rich_advanced.py  /data/data/com.termux/f[0m
+    iles/home/xlly-harness/xlly_harness/cli/rich_advance[0m
+    d.py
+### ring @ 60
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出
+### section @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+   看会不会溢出 [0m
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出
+### spacer @ 60
+
+### sparkline @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+  会不会溢出 ▁▄▂▇▁█▃▆▅▂ 9
+### stacked_bar @ 60
+  ██████████████████████████████████████████████████████
+█ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+  看会不会溢出 3 (30%)  █ /data/data/com.termux/files/home[0m
+  /xlly-harness/xlly_harness/cli/rich_advanced.py 7 (70%)
+### stat_group @ 60
+* 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+  看会不会溢出 36G
+### steps @ 60
+[ok] 1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑[0m
+  爆，看看会不会溢出
+/data/data/com.termux/files/home/xlly-harness/xlly_ha[0m
+       rness/cli/rich_advanced.py
+[..] 2. 这是一句故意写得很长的中文说明文字，用来把窄终端撑[0m
+  爆，看看会不会溢出
+### subtitle @ 60
+❯ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+会不会溢出
+### success @ 60
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，[0m
+看看会不会溢出
+### table @ 60
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆
+▐ ，看看会不会溢出
+  原来的毛病 : /data/data/com.termux/files/home/xlly-harness
+   : /xlly_harness/cli/rich_advanced.py
+  现在 : https://example.com/a/very/long/path/that/keeps/goi
+   : ng/and/going/until/it/is/too/wide
+▐ 短
+  原来的毛病 : 短
+  现在 : 短
+### text @ 60
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看
+看会不会溢出
+### timeline @ 60
+o 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+  看会不会溢出 12:24:58
+/data/data/com.termux/files/home/xlly-harness/xlly_harne[0m
+    ss/cli/rich_advanced.py
+### title @ 60
+
+▐▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+看会不会溢出 [0m
+### tree @ 60
+根目录/
+└── 很长的子目录名字
+    └── 再一层也很长的名字
+### uncertain @ 60
+? 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看[0m
+  看会不会溢出
+不确定原因：/data/data/com.termux/files/home/xlly-harnes[0m
+    s/xlly_harness/cli/rich_advanced.py
+### warn @ 60
+▲ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看[0m
+会不会溢出
+### badges @ 80
+[ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ]   [ /d[0m
+ ata/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py [0m
+ ] 
+### banner @ 80
+  ████████████████████████████████████████████████████████████████████████████
+  █                                                                          █
+  █   这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出   █
+  █                                                                          █
+  ████████████████████████████████████████████████████████████████████████████
+/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.p[0m
+  y
+### bar_chart @ 80
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 █████████[0m
+  █ 10
+/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.p[0m
+  y ████████████████████████████████████████ 40
+### box @ 80
+  ╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ─────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出       │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanc │
+  ╰────────────────────────────────────────────────────────────────────────────╯
+### callout @ 80
+  ╭─ [!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，     │
+  │ 看看会不会溢出                                             │
+  ╰────────────────────────────────────────────────────────────╯
+### card @ 80
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出     │
+  │                                                                          │
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出     │
+  │                                                                          │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_adva │
+  │ nced.py                                                                  │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+### code @ 80
+[2m┌────────────────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  def [38;5;228mf[0m[38;5;246m([0m[38;5;246m)[0m[38;5;252m:[0m                                                       [2m│[0m
+[2m│[0m [2m 2[0m      return [38;5;120m'https://example.com/a/very/long/path/that/keeps/goi[0m[2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### colored @ 80
+[38;5;203m这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出[0m
+### columns @ 80
+  ────────────────────────────────────┼────────────────────────────────────
+  这是一句故意写得很长的中文说明文字  │ /data/data/com.termux/files/home/  
+  ，用来把窄终端撑爆，看看会不会溢出  │ xlly-harness/xlly_harness/cli/rich_
+                                      │ advanced.py                        
+  短                                  │ 也短                               
+  ────────────────────────────────────┼────────────────────────────────────
+### compare @ 80
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 │ 短     [0m
+                               
+  ─────────────────────────────────────┼─────────────────────────────────────
+  这是一句故意写得很长的中文说明文字， │ 短                                  
+  用来把窄终端撑爆，看看会不会溢出     │                                     
+  /data/data/com.termux/files/home/xll │ /data/data/com.termux/files/home/xll
+  y-harness/xlly_harness/cli/rich_adva │ y-harness/xlly_harness/cli/rich_adva
+  nced.py                              │ nced.py                             
+### data_table @ 80
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  列1 : /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_adva
+   : nced.py
+### diff @ 80
+- /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced[0m
+  .py
++ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced[0m
+  .py
+### donut @ 80
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### error @ 80
+[!!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### gantt @ 80
+  这是一句故意写得很长的中文说明 [38;5;80m███████████████████                    0→5
+  文字，用来把窄终端撑爆，看看会
+  不会溢出                      
+                                 ┬──────┬──────┬──────┬──────┬──────┬──
+                                 0                                    10
+### gauge @ 80
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  [38;5;215m72%
+  ┼────────────────┼────────────────┼───────────────┼────────────────┼
+  [38;5;215m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆                   
+  0                                50                              100
+### heatmap @ 80
+                        这 b  c 
+  这是一句故意写得很长  ░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+  的中文说明文字，                                                              
+  用来把窄终端撑爆，                                                            
+  看看会不会溢出                                                                
+  /data/data/com.termux ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ██████████████████
+  /files/home/xlly-harn                                                         
+  ess/xlly_harness/cli/                                                         
+  rich_advanced.py                                                              
+低                   ░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓███[0m
+  ███████████████ 高
+### hr @ 80
+────────────────────────────────────────────────────────────────────────────
+### icon_list @ 80
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  /da[0m
+  ta/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### kv @ 80
+很长的键名  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢[0m
+  出
+路径        /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/ric[0m
+  h_advanced.py
+### kv_grid @ 80
+a 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 b 这是[0m
+  一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+c /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced[0m
+  .py d https://example.com/a/very/long/path/that/keeps/going/and/going/until/[0m
+  it/is/too/wide
+### line_chart @ 80
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+        9 │                                            ●●●●●●●●●               
+          │                        ●●●●●●●●●●          ▒▒▒▒▒▒▒▒▒          ●●●●●
+      5.8 │     ●●●●●●●●●●         ▒▒▒▒▒▒▒▒▒▒          ▒▒▒▒▒▒▒▒▒          ▒▒▒▒▒
+          │     ▒▒▒▒▒▒▒▒▒▒         ▒▒▒▒▒▒▒▒▒▒          ▒▒▒▒▒▒▒▒▒●●●●●●●●●●▒▒▒▒▒
+      2.6 │     ▒▒▒▒▒▒▒▒▒▒●●●●●●●●●▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          │●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          └────────────────────────────────────────────────────────────────────
+  最低 1   最高 9
+### list @ 80
+  - 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advance
+    d.py
+### log @ 80
+12:24 [INFO] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会[0m
+  溢出
+### metric @ 80
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  89个 ↑ 1[0m
+  .0
+### next_steps @ 80
+  可以继续：
+    · 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+· /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanc[0m
+    ed.py
+### note @ 80
+◦ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### numbered @ 80
+  1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  2. /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advan
+    ced.py
+### panel_grid @ 80
+╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ╮  ╭─ [0m
+  短 ──────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字│  │ 短                                │
+  │ ，用来把窄终端撑爆，看看会不会溢出│  │                                   │
+  │ /data/data/com.termux/files/home/ │  │                                   │
+  │ xlly-harness/xlly_harness/cli/rich│  │                                   │
+  │ _advanced.py                      │  │                                   │
+  ╰───────────────────────────────────╯  ╰───────────────────────────────────╯
+### progress @ 80
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ███████████[0m
+█████████████░░░░░░░░░░░░  67.0% -
+### quote @ 80
+| 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### quote_box @ 80
+  ▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+▌ — /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanc[0m
+  ed.py
+### refs @ 80
+  来源：
+[1] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  ht[0m
+    tps://example.com/a/very/long/path/that/keeps/going/and/going/until/it/i[0m
+    s/too/wide
+[2] /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_adva[0m
+    nced.py  /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/[0m
+    rich_advanced.py
+### ring @ 80
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### section @ 80
+  ── 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ──[0m
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### spacer @ 80
+
+### sparkline @ 80
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ▁▄▂▇▁█▃▆▅[0m
+  ▂ 9
+### stacked_bar @ 80
+  ██████████████████████████████████████████████████████████████████████████
+█ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 3 (30%)[0m
+    █ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_adva[0m
+  nced.py 7 (70%)
+### stat_group @ 80
+  * 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 36G
+### steps @ 80
+  [ok] 1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advan[0m
+       ced.py
+  [..] 2. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### subtitle @ 80
+❯ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### success @ 80
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### table @ 80
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  原来的毛病 : /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/
+   : rich_advanced.py
+  现在 : https://example.com/a/very/long/path/that/keeps/going/and/going/until/
+   : it/is/too/wide
+▐ 短
+  原来的毛病 : 短
+  现在 : 短
+### text @ 80
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### timeline @ 80
+o 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 12:24:5[0m
+  8
+/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced[0m
+    .py
+### title @ 80
+
+▐▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ────[0m
+### tree @ 80
+根目录/
+└── 很长的子目录名字
+    └── 再一层也很长的名字
+### uncertain @ 80
+  ? 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+不确定原因：/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/r[0m
+    ich_advanced.py
+### warn @ 80
+▲ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### badges @ 100
+[ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ]   [ /data/data/com.termux/[0m
+ files/home/xlly-harness/xlly_harness/cli/rich_advanced.py ] 
+### banner @ 100
+  ████████████████████████████████████████████████████████████████████████████████████████████████
+  █                                                                                              █
+  █             这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出             █
+  █                                                                                              █
+  ████████████████████████████████████████████████████████████████████████████████████████████████
+  /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### bar_chart @ 100
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ███████████████ 10
+/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py ██████████████████[0m
+  ██████████████████████████████████████████ 40
+### box @ 100
+  ╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ─────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                           │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py                │
+  ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+### callout @ 100
+  ╭─ [!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，     │
+  │ 看看会不会溢出                                             │
+  ╰────────────────────────────────────────────────────────────╯
+### card @ 100
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                         │
+  │                                                                                              │
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                         │
+  │                                                                                              │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py              │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+### code @ 100
+[2m┌────────────────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  def [38;5;228mf[0m[38;5;246m([0m[38;5;246m)[0m[38;5;252m:[0m                                                       [2m│[0m
+[2m│[0m [2m 2[0m      return [38;5;120m'https://example.com/a/very/long/path/that/keeps/goi[0m[2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### colored @ 100
+[38;5;203m这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出[0m
+### columns @ 100
+  ──────────────────────────────────────────────┼──────────────────────────────────────────────
+  这是一句故意写得很长的中文说明文字，用来把窄  │ /data/data/com.termux/files/home/xlly-harness
+  终端撑爆，看看会不会溢出                      │ /xlly_harness/cli/rich_advanced.py           
+  短                                            │ 也短                                         
+  ──────────────────────────────────────────────┼──────────────────────────────────────────────
+### compare @ 100
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 │ 短                         [0m
+                     
+  ───────────────────────────────────────────────┼───────────────────────────────────────────────
+  这是一句故意写得很长的中文说明文字，用来把窄终 │ 短                                            
+  端撑爆，看看会不会溢出                         │                                               
+  /data/data/com.termux/files/home/xlly-harness/ │ /data/data/com.termux/files/home/xlly-harness/
+  xlly_harness/cli/rich_advanced.py              │ xlly_harness/cli/rich_advanced.py             
+### data_table @ 100
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  列1 : /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### diff @ 100
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  + /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### donut @ 100
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### error @ 100
+[!!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### gantt @ 100
+  这是一句故意写得很长的中文说明文字，     [38;5;80m████████████████████████                         0→5
+  用来把窄终端撑爆，看看会不会溢出        
+                                           ┬────────┬────────┬────────┬────────┬────────┬──
+                                           0                                              10
+### gauge @ 100
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  [38;5;215m72%
+  ┼─────────────────────┼─────────────────────┼────────────────────┼─────────────────────┼
+  [38;5;215m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆                        
+  0                                          50                                        100
+### heatmap @ 100
+                          这 b  c 
+  这是一句故意写得很长的  ░░░░░░░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░░░░ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+  中文说明文字，用来把窄                                                                            
+  终端撑爆，看看会不会溢                                                                            
+  出                                                                                                
+  /data/data/com.termux/  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ████████████████████████
+  files/home/xlly-harness                                                                           
+  /xlly_harness/cli/rich_                                                                           
+  advanced.py                                                                                       
+低                         ░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓[0m
+  ▓████████████████████████ 高
+### hr @ 100
+────────────────────────────────────────────────────────────────────────────────────────────────
+### icon_list @ 100
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  /data/data/com.termux/f[0m
+  iles/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### kv @ 100
+  很长的键名  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  路径        /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### kv_grid @ 100
+a 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 b 这是一句故意写得很长的中[0m
+  文说明文字，用来把窄终端撑爆，看看会不会溢出
+c /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py d https://exampl[0m
+  e.com/a/very/long/path/that/keeps/going/and/going/until/it/is/too/wide
+### line_chart @ 100
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+        9 │                                                        ●●●●●●●●●●●●●                   
+          │                                ●●●●●●●●●●●●            ▒▒▒▒▒▒▒▒▒▒▒▒▒            ●●●●●●●
+      5.8 │       ●●●●●●●●●●●●             ▒▒▒▒▒▒▒▒▒▒▒▒            ▒▒▒▒▒▒▒▒▒▒▒▒▒            ▒▒▒▒▒▒▒
+          │       ▒▒▒▒▒▒▒▒▒▒▒▒             ▒▒▒▒▒▒▒▒▒▒▒▒            ▒▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●▒▒▒▒▒▒▒
+      2.6 │       ▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          │●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          └────────────────────────────────────────────────────────────────────────────────────────
+  最低 1   最高 9
+### list @ 100
+  - 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### log @ 100
+  12:24 [INFO] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### metric @ 100
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  89个 ↑ 1.0
+### next_steps @ 100
+  可以继续：
+    · 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+    · /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### note @ 100
+◦ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### numbered @ 100
+  1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  2. /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### panel_grid @ 100
+╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ╮  ╭─ 短 ─────────────────[0m
+  ───────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄│  │ 短                                          │
+  │ 终端撑爆，看看会不会溢出                    │  │                                             │
+  │ /data/data/com.termux/files/home/xlly-harnes│  │                                             │
+  │ s/xlly_harness/cli/rich_advanced.py         │  │                                             │
+  ╰─────────────────────────────────────────────╯  ╰─────────────────────────────────────────────╯
+### progress @ 100
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ███████████████████████████████[0m
+███████░░░░░░░░░░░░░░░░░░  67.0% -
+### quote @ 100
+| 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### quote_box @ 100
+  ▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  ▌ — /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### refs @ 100
+  来源：
+[1] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  https://example.com/a/[0m
+    very/long/path/that/keeps/going/and/going/until/it/is/too/wide
+[2] /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py  /data/data/[0m
+    com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### ring @ 100
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### section @ 100
+  ──────────── 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ────────────[0m
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### spacer @ 100
+
+### sparkline @ 100
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ▁▁▄▄▂▂▂▇▇▁▁▁███▃▃▆▆▆▅▅▂▂ 9
+### stacked_bar @ 100
+  ██████████████████████████████████████████████████████████████████████████████████████████████
+█ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 3 (30%)  █ /data/data/com.t[0m
+  ermux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py 7 (70%)
+### stat_group @ 100
+  * 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 36G
+### steps @ 100
+  [ok] 1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+       /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  [..] 2. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### subtitle @ 100
+❯ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### success @ 100
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### table @ 100
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  原来的毛病 : /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  现在 : https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/is/too/wide
+▐ 短
+  原来的毛病 : 短
+  现在 : 短
+### text @ 100
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### timeline @ 100
+  o 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 12:24:58
+    /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### title @ 100
+
+▐▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ────────────────────────[0m
+### tree @ 100
+根目录/
+└── 很长的子目录名字
+    └── 再一层也很长的名字
+### uncertain @ 100
+  ? 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+    不确定原因：/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### warn @ 100
+▲ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### badges @ 120
+[ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ]   [ /data/data/com.termux/files/home/xlly-harn[0m
+ ess/xlly_harness/cli/rich_advanced.py ] 
+### banner @ 120
+  ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+  █                                                                                                                  █
+  █                       这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                       █
+  █                                                                                                                  █
+  ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+  /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### bar_chart @ 120
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ████████████████████ 10
+/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py ██████████████████████████████████████[0m
+  ██████████████████████████████████████████ 40
+### box @ 120
+  ╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ─────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                                               │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py                                    │
+  ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+### callout @ 120
+  ╭─ [!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，     │
+  │ 看看会不会溢出                                             │
+  ╰────────────────────────────────────────────────────────────╯
+### card @ 120
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                                             │
+  │                                                                                                                  │
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                                             │
+  │                                                                                                                  │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py                                  │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+### code @ 120
+[2m┌────────────────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  def [38;5;228mf[0m[38;5;246m([0m[38;5;246m)[0m[38;5;252m:[0m                                                       [2m│[0m
+[2m│[0m [2m 2[0m      return [38;5;120m'https://example.com/a/very/long/path/that/keeps/goi[0m[2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### colored @ 120
+[38;5;203m这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出[0m
+### columns @ 120
+  ────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，  │ /data/data/com.termux/files/home/xlly-harness/xlly_harn
+  看看会不会溢出                                          │ ess/cli/rich_advanced.py                               
+  短                                                      │ 也短                                                   
+  ────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────
+### compare @ 120
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 │ 短                                             [0m
+           
+  ─────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，   │ 短                                                      
+  看看会不会溢出                                           │                                                         
+  /data/data/com.termux/files/home/xlly-harness/xlly_harne │ /data/data/com.termux/files/home/xlly-harness/xlly_harne
+  ss/cli/rich_advanced.py                                  │ ss/cli/rich_advanced.py                                 
+### data_table @ 120
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  列1 : /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### diff @ 120
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  + /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### donut @ 120
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### error @ 120
+[!!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### gantt @ 120
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑 [38;5;80m█████████████████████████████                              0→5
+  爆，看看会不会溢出                                
+                                                     ┬──────────┬──────────┬──────────┬──────────┬──────────┬──
+                                                     0                                                        10
+### gauge @ 120
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  [38;5;215m72%
+  ┼──────────────────────────┼──────────────────────────┼─────────────────────────┼──────────────────────────┼
+  [38;5;215m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆                              
+  0                                                    50                                                  100
+### heatmap @ 120
+                         这 b  c 
+  这是一句故意写得很长的 ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+  中文说明文字，用来把窄                                                                                                
+  终端撑爆，看看会不会溢                                                                                                
+  出                                                                                                                    
+  /data/data/com.termux/ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ███████████████████████████████
+  files/home/xlly-harnes                                                                                                
+  s/xlly_harness/cli/ric                                                                                                
+  h_advanced.py                                                                                                         
+低                                ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓[0m
+  ▓▓▓▓▓▓▓▓▓███████████████████████████████ 高
+### hr @ 120
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+### icon_list @ 120
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  /data/data/com.termux/files/home/xlly-harne[0m
+  ss/xlly_harness/cli/rich_advanced.py
+### kv @ 120
+  很长的键名  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  路径        /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### kv_grid @ 120
+a 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 b 这是一句故意写得很长的中文说明文字，用来把窄[0m
+  终端撑爆，看看会不会溢出
+c /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py d https://example.com/a/very/long/pa[0m
+  th/that/keeps/going/and/going/until/it/is/too/wide
+### line_chart @ 120
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+        9 │                                                                     ●●●●●●●●●●●●●●●●                       
+          │                                       ●●●●●●●●●●●●●●●               ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒               ●●●●●●●●
+      5.8 │        ●●●●●●●●●●●●●●●                ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒               ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒               ▒▒▒▒▒▒▒▒
+          │        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒               ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●●●●▒▒▒▒▒▒▒▒
+      2.6 │        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          │●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          └────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  最低 1   最高 9
+### list @ 120
+  - 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### log @ 120
+  12:24 [INFO] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### metric @ 120
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  89个 ↑ 1.0
+### next_steps @ 120
+  可以继续：
+    · 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+    · /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### note @ 120
+◦ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### numbered @ 120
+  1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  2. /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### panel_grid @ 120
+╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ╮  ╭─ 短 ─────────────────────────────────────[0m
+  ─────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，│  │ 短                                                    │
+  │ 看看会不会溢出                                        │  │                                                       │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_har│  │                                                       │
+  │ ness/cli/rich_advanced.py                             │  │                                                       │
+  ╰───────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────────────────╯
+### progress @ 120
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ███████████████████████████████████████████████████[0m
+░░░░░░░░░░░░░░░░░░░░░░░░░  67.0% -
+### quote @ 120
+| 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### quote_box @ 120
+  ▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  ▌ — /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### refs @ 120
+  来源：
+[1] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  https://example.com/a/very/long/path/that/[0m
+    keeps/going/and/going/until/it/is/too/wide
+[2] /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py  /data/data/com.termux/files/hom[0m
+    e/xlly-harness/xlly_harness/cli/rich_advanced.py
+### ring @ 120
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### section @ 120
+  ────────────────────── 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ──────────────────────[0m
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### spacer @ 120
+
+### sparkline @ 120
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ▁▁▁▄▄▄▄▄▂▂▂▂▇▇▇▇▇▁▁▁▁▁█████▃▃▃▃▃▆▆▆▆▅▅▅▅▅▂▂▂ 9
+### stacked_bar @ 120
+  ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+█ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 3 (30%)  █ /data/data/com.termux/files/home/xll[0m
+  y-harness/xlly_harness/cli/rich_advanced.py 7 (70%)
+### stat_group @ 120
+  * 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 36G
+### steps @ 120
+  [ok] 1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+       /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  [..] 2. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### subtitle @ 120
+❯ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### success @ 120
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### table @ 120
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  原来的毛病 : /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  现在 : https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/is/too/wide
+▐ 短
+  原来的毛病 : 短
+  现在 : 短
+### text @ 120
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### timeline @ 120
+  o 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 12:24:58
+    /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### title @ 120
+
+▐▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ────────────────────────────────────────────[0m
+### tree @ 120
+根目录/
+└── 很长的子目录名字
+    └── 再一层也很长的名字
+### uncertain @ 120
+  ? 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+    不确定原因：/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### warn @ 120
+▲ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### badges @ 160
+ [ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ]   [ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py ] 
+### banner @ 160
+  ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+  █                                                                                                                                                          █
+  █         这  是  一  句  故  意  写  得  很  长  的  中  文  说  明  文  字  ，  用  来  把  窄  终  端  撑  爆  ，  看  看  会  不  会  溢  出           █
+  █                                                                                                                                                          █
+  ████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+  /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### bar_chart @ 160
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ██████████████████████████████ 10
+/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py ██████████████████████████████████████████████████████████████████████████████[0m
+  ██████████████████████████████████████████ 40
+### box @ 160
+  ╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ─────────────────────────────────────────────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                                                                                       │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py                                                                            │
+  ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+### callout @ 160
+  ╭─ [!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，     │
+  │ 看看会不会溢出                                             │
+  ╰────────────────────────────────────────────────────────────╯
+### card @ 160
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                                                                                     │
+  │                                                                                                                                                          │
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出                                                                                     │
+  │                                                                                                                                                          │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py                                                                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+### code @ 160
+[2m┌────────────────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  def [38;5;228mf[0m[38;5;246m([0m[38;5;246m)[0m[38;5;252m:[0m                                                       [2m│[0m
+[2m│[0m [2m 2[0m      return [38;5;120m'https://example.com/a/very/long/path/that/keeps/goi[0m[2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### colored @ 160
+[38;5;203m这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出[0m
+### columns @ 160
+  ────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出        │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advance
+                                                                              │ d.py                                                                       
+  短                                                                          │ 也短                                                                       
+  ────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────
+### compare @ 160
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出         │ 短                                                                          
+  ─────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出         │ 短                                                                          
+  /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced
+  .py                                                                          │ .py                                                                         
+### data_table @ 160
+╭──────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────╮
+│ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py │
+╰──────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────╯
+### diff @ 160
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  + /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### donut @ 160
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### error @ 160
+[!!] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### gantt @ 160
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 [38;5;80m████████████████████████████████████████                                         0→5
+                                                                       ┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────
+                                                                       0                                                                              10
+### gauge @ 160
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  [38;5;215m72%
+  ┼────────────────────────────────────┼────────────────────────────────────┼───────────────────────────────────┼────────────────────────────────────┼
+  [38;5;215m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━◆                                         
+  0                                                                        50                                                                      100
+### heatmap @ 160
+                                      这 b  c 
+  这是一句故意写得很长的中文说明文字  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+  ，用来把窄终端撑爆，看看会不会溢出                                                                                                                            
+  /data/data/com.termux/files/home/   ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ ████████████████████████████████████████
+  xlly-harness/xlly_harness/cli/rich_                                                                                                                           
+  advanced.py                                                                                                                                                   
+低                                         ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓[0m
+  ▓▓▓▓▓████████████████████████████████████████ 高
+### hr @ 160
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+### icon_list @ 160
+  [ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### kv @ 160
+  很长的键名  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  路径        /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### kv_grid @ 160
+  a 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出         b 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出        
+c /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py d https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/i[0m
+  s/too/wide
+### line_chart @ 160
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+        9 │                                                                                               ●●●●●●●●●●●●●●●●●●●●●                                
+          │                                                     ●●●●●●●●●●●●●●●●●●●●●                     ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                     ●●●●●●●●●●●
+      5.8 │           ●●●●●●●●●●●●●●●●●●●●●                     ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                     ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                     ▒▒▒▒▒▒▒▒▒▒▒
+          │           ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                     ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒                     ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒
+      2.6 │           ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒●●●●●●●●●●●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          │●●●●●●●●●●●▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+          └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  最低 1   最高 9
+### list @ 160
+  - 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  - /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### log @ 160
+  12:24 [INFO] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### metric @ 160
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  89个 ↑ 1.0
+### next_steps @ 160
+  可以继续：
+    · 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+    · /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### note @ 160
+◦ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### numbered @ 160
+  1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  2. /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### panel_grid @ 160
+  ╭─ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ────╮  ╭─ 短 ──────────────────────────────────────────────────────────────────────╮
+  │ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出      │  │ 短                                                                        │
+  │ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanc│  │                                                                           │
+  │ ed.py                                                                     │  │                                                                           │
+  ╰───────────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────────────────────────────────────╯
+### progress @ 160
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ██████████████████████████████████████████████████████████████████████████████░░░░░░░░░░░░░[0m
+░░░░░░░░░░░░░░░░░░░░░░░░░  67.0% -
+### quote @ 160
+| 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### quote_box @ 160
+  ▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  ▌ — /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### refs @ 160
+  来源：
+[1] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出  https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/is/too/wi[0m
+    de
+[2] /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py  /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_adv[0m
+    anced.py
+### ring @ 160
+     ○○○●●●●   
+   ○○○     ●●● 
+  ○○         ●●
+  ○○   67%   ●●
+  ○○         ●●
+   ●●●     ●●● 
+     ●●●●●●●   
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### section @ 160
+  ────────────────────────────────────────── 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ──────────────────────────────────────────[0m
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### spacer @ 160
+
+### sparkline @ 160
+  这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ▁▁▁▁▁▄▄▄▄▄▄▄▄▄▂▂▂▂▂▂▂▂▂▂▇▇▇▇▇▇▇▇▇▁▁▁▁▁▁▁▁▁█████████▃▃▃▃▃▃▃▃▃▆▆▆▆▆▆▆▆▆▆▅▅▅▅▅▅▅▅▅▂▂▂▂▂ 9
+### stacked_bar @ 160
+  ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+█ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 3 (30%)  █ /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced[0m
+  .py 7 (70%)
+### stat_group @ 160
+  * 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 36G
+### steps @ 160
+  [ok] 1. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+       /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  [..] 2. 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### subtitle @ 160
+❯ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### success @ 160
+[ok] 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### table @ 160
+▐ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+  原来的毛病 : /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+  现在 : https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/is/too/wide
+▐ 短
+  原来的毛病 : 短
+  现在 : 短
+### text @ 160
+这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### timeline @ 160
+  o 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 12:24:58
+    /data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### title @ 160
+
+▐▌ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出 ────────────────────────────────────────────────────────────────────────────────────[0m
+### tree @ 160
+根目录/
+└── 很长的子目录名字
+    └── 再一层也很长的名字
+### uncertain @ 160
+  ? 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+    不确定原因：/data/data/com.termux/files/home/xlly-harness/xlly_harness/cli/rich_advanced.py
+### warn @ 160
+▲ 这是一句故意写得很长的中文说明文字，用来把窄终端撑爆，看看会不会溢出
+### x_ambiguous @ 40
+★☆○●◎◇◆□■△▲※→←
+### x_backspace @ 40
+abcX
+### x_cjk_mix @ 40
+中文ＡＢＣ，全角标点！？；：（）【】
+### x_combining @ 40
+éàñ ö ́
+### x_crlf_tabs @ 40
+a
+b	cd
+### x_cursor_seq @ 40
+[2J[Hclear
+### x_deep_tree @ 40
+根/
+└── 一级
+    └── 二级
+        └── 三级
+            └── 四级
+                └── 叶子
+### x_embedded_sgr @ 40
+[31mred[0m plain [1mbold[0m
+### x_emoji @ 40
+👨‍👩‍👧‍👦 👍🏽 🇨🇳 ✅❌⚠️
+### x_empty_card @ 40
+  ╭──────────────────────────────────╮
+  │                                  │
+  ╰──────────────────────────────────╯
+### x_empty_code @ 40
+[2m┌──────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m                               [2m│[0m
+[2m└──────────────────────────────────┘[0m
+### x_empty_columns @ 40
+(空)
+### x_empty_data_table @ 40
+(空表格)
+### x_empty_dict @ 40
+
+### x_empty_gantt @ 40
+  (空甘特图)
+### x_empty_kv @ 40
+[!!] 块类型 kv 渲染为空（可能字段缺失）
+### x_empty_kv_grid @ 40
+(无)
+### x_empty_list @ 40
+[!!] 块类型 list 渲染为空（可能字段缺失）
+### x_empty_next_steps @ 40
+[!!] 块类型 next_steps 渲染为空（可能字段缺失）
+### x_empty_numbered @ 40
+[!!] 块类型 numbered 渲染为空（可能字段缺失）
+### x_empty_progress @ 40
+░░░░░░░░░░░░░░░░░░░░   0.0% -
+### x_empty_quote @ 40
+| 
+### x_empty_refs @ 40
+[!!] 块类型 refs 渲染为空（可能字段缺失）
+### x_empty_section @ 40
+  ────────────────  ────────────────[0m
+### x_empty_steps @ 40
+(无步骤)
+### x_empty_table @ 40
+(空表格)
+### x_empty_text @ 40
+
+### x_empty_title @ 40
+
+▐▌  ────────────────────────────────[0m
+### x_empty_tree @ 40
+(空树)
+### x_invalid_int @ 40
+[!!] 无效块（不是字典）：123
+### x_invalid_list @ 40
+[!!] 无效块（不是字典）：['a', 'b']
+### x_invalid_none @ 40
+[!!] 无效块（不是字典）：None
+### x_invalid_str @ 40
+[!!] 无效块（不是字典）：'just a string'
+### x_katakana @ 40
+ｱｲｳ アイウ
+### x_kv_grid3 @ 40
+  k0 v0        k1 v1        k2 v2       
+  k3 v3        k4 v4        k5 v5       
+### x_list_many @ 40
+  - 条目0             - 条目1
+  - 条目2             - 条目3
+  - 条目4             - 条目5
+  - 条目6             - 条目7
+  - 条目8             - 条目9
+  - 条目10            - 条目11
+### x_long_ascii @ 40
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+### x_long_cjk @ 40
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉
+### x_long_code @ 40
+[2m┌─[0m[2m python [0m[2m─────────────────────────┐[0m
+[2m│[0m [2m 1[0m  v [38;5;252m=[0m [38;5;120m'wwwwwwwwwwwwwwwwwwwwwwww[0m[2m│[0m
+[2m└──────────────────────────────────┘[0m
+### x_long_kv @ 40
+k  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvv
+### x_long_list_item @ 40
+  - yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyy
+### x_long_numbered_item @ 40
+  1. zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzz
+### x_long_path @ 40
+/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment
+/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment
+/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment
+/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment
+/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment
+/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment
+/segment/segment/segment/segment/seg
+ment/segment
+### x_long_table_cell @ 40
+▐ cccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccc
+▐ cccccccc
+### x_long_words @ 40
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word word word word word word word 
+word
+### x_nul_bel @ 40
+a bc
+### x_numbered_many @ 40
+   1. 步骤0              2. 步骤1
+   3. 步骤2              4. 步骤3
+   5. 步骤4              6. 步骤5
+   7. 步骤6              8. 步骤7
+   9. 步骤8             10. 步骤9
+  11. 步骤10            12. 步骤11
+### x_osc8 @ 40
+]8;;https://example.com\link]8;;
+\
+### x_steps_many @ 40
+  [ok] 1. 步骤0       [ok] 2. 步骤1
+  [ok] 3. 步骤2       [ok] 4. 步骤3
+  [ok] 5. 步骤4       [ok] 6. 步骤5
+  [ok] 7. 步骤6       [ok] 8. 步骤7
+### x_unknown_type @ 40
+[!!] 未知块类型: definitely_unknown
+   可用类型见 styled_output 文档；请改用合法块，勿用占位符。
+### x_wide_table @ 40
+▐ 1
+  b : 2
+  c : 3
+  d : 4
+  e : 5
+  f : 6
+▐ 较长内容
+  b : x
+  c : yy
+  d : zzz
+  e : wwww
+  f : vvvvv
+### x_zwsp_bom @ 40
+﻿a​b‍c
+### x_ambiguous @ 80
+★☆○●◎◇◆□■△▲※→←
+### x_backspace @ 80
+abcX
+### x_cjk_mix @ 80
+中文ＡＢＣ，全角标点！？；：（）【】
+### x_combining @ 80
+éàñ ö ́
+### x_crlf_tabs @ 80
+a
+b	cd
+### x_cursor_seq @ 80
+[2J[Hclear
+### x_deep_tree @ 80
+根/
+└── 一级
+    └── 二级
+        └── 三级
+            └── 四级
+                └── 叶子
+### x_embedded_sgr @ 80
+[31mred[0m plain [1mbold[0m
+### x_emoji @ 80
+👨‍👩‍👧‍👦 👍🏽 🇨🇳 ✅❌⚠️
+### x_empty_card @ 80
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │                                                                          │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+### x_empty_code @ 80
+[2m┌────────────────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m                                                                 [2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### x_empty_columns @ 80
+(空)
+### x_empty_data_table @ 80
+(空表格)
+### x_empty_dict @ 80
+
+### x_empty_gantt @ 80
+  (空甘特图)
+### x_empty_kv @ 80
+[!!] 块类型 kv 渲染为空（可能字段缺失）
+### x_empty_kv_grid @ 80
+(无)
+### x_empty_list @ 80
+[!!] 块类型 list 渲染为空（可能字段缺失）
+### x_empty_next_steps @ 80
+[!!] 块类型 next_steps 渲染为空（可能字段缺失）
+### x_empty_numbered @ 80
+[!!] 块类型 numbered 渲染为空（可能字段缺失）
+### x_empty_progress @ 80
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% -
+### x_empty_quote @ 80
+| 
+### x_empty_refs @ 80
+[!!] 块类型 refs 渲染为空（可能字段缺失）
+### x_empty_section @ 80
+  ────────────────────────────────────  ────────────────────────────────────[0m
+### x_empty_steps @ 80
+(无步骤)
+### x_empty_table @ 80
+(空表格)
+### x_empty_text @ 80
+
+### x_empty_title @ 80
+
+▐▌  ────────────────────────────────────────────────────────────────────────[0m
+### x_empty_tree @ 80
+(空树)
+### x_invalid_int @ 80
+[!!] 无效块（不是字典）：123
+### x_invalid_list @ 80
+[!!] 无效块（不是字典）：['a', 'b']
+### x_invalid_none @ 80
+[!!] 无效块（不是字典）：None
+### x_invalid_str @ 80
+[!!] 无效块（不是字典）：'just a string'
+### x_katakana @ 80
+ｱｲｳ アイウ
+### x_kv_grid3 @ 80
+  k0 v0                     k1 v1                     k2 v2                    
+  k3 v3                     k4 v4                     k5 v5                    
+### x_list_many @ 80
+  - 条目0             - 条目1             - 条目2             - 条目3
+  - 条目4             - 条目5             - 条目6             - 条目7
+  - 条目8             - 条目9             - 条目10            - 条目11
+### x_long_ascii @ 80
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+### x_long_cjk @ 80
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉
+### x_long_code @ 80
+[2m┌─[0m[2m python [0m[2m───────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  v [38;5;252m=[0m [38;5;120m'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww[0m[2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### x_long_kv @ 80
+k  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+### x_long_list_item @ 80
+  - yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+### x_long_numbered_item @ 80
+  1. zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzz
+### x_long_path @ 80
+/segment/segment/segment/segment/segment/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment/segment/segment/segment/segment/segment
+/segment/segment/segment/segment/segment/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment/segment/segment/segment/segment/segment
+/segment/segment/segment/segment/segment/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment/segment/segment/segment/segment/segment
+/segment/segment/segment
+### x_long_table_cell @ 80
+▐ cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+### x_long_words @ 80
+word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word
+### x_nul_bel @ 80
+a bc
+### x_numbered_many @ 80
+   1. 步骤0              2. 步骤1              3. 步骤2              4. 步骤3
+   5. 步骤4              6. 步骤5              7. 步骤6              8. 步骤7
+   9. 步骤8             10. 步骤9             11. 步骤10            12. 步骤11
+### x_osc8 @ 80
+]8;;https://example.com\link]8;;\
+### x_steps_many @ 80
+  [ok] 1. 步骤0       [ok] 2. 步骤1       [ok] 3. 步骤2       [ok] 4. 步骤3
+  [ok] 5. 步骤4       [ok] 6. 步骤5       [ok] 7. 步骤6       [ok] 8. 步骤7
+### x_unknown_type @ 80
+[!!] 未知块类型: definitely_unknown
+   可用类型见 styled_output 文档；请改用合法块，勿用占位符。
+### x_wide_table @ 80
+╭────────────────────────┬────┬──────┬─────────┬───────────┬─────────────╮
+│ a                      │ b  │ c    │ d       │ e         │ f           │
+├────────────────────────┼────┼──────┼─────────┼───────────┼─────────────┤
+│ 1                      │ 2  │ 3    │ 4       │ 5         │ 6           │
+│ 较长内容               │ x  │ yy   │ zzz     │ wwww      │ vvvvv       │
+╰────────────────────────┴────┴──────┴─────────┴───────────┴─────────────╯
+### x_zwsp_bom @ 80
+﻿a​b‍c
+### x_ambiguous @ 160
+★☆○●◎◇◆□■△▲※→←
+### x_backspace @ 160
+abcX
+### x_cjk_mix @ 160
+中文ＡＢＣ，全角标点！？；：（）【】
+### x_combining @ 160
+éàñ ö ́
+### x_crlf_tabs @ 160
+a
+b	cd
+### x_cursor_seq @ 160
+[2J[Hclear
+### x_deep_tree @ 160
+根/
+└── 一级
+    └── 二级
+        └── 三级
+            └── 四级
+                └── 叶子
+### x_embedded_sgr @ 160
+[31mred[0m plain [1mbold[0m
+### x_emoji @ 160
+👨‍👩‍👧‍👦 👍🏽 🇨🇳 ✅❌⚠️
+### x_empty_card @ 160
+  ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  │                                                                                                                                                          │
+  ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+### x_empty_code @ 160
+[2m┌────────────────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m                                                                 [2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### x_empty_columns @ 160
+(空)
+### x_empty_data_table @ 160
+(空表格)
+### x_empty_dict @ 160
+
+### x_empty_gantt @ 160
+  (空甘特图)
+### x_empty_kv @ 160
+[!!] 块类型 kv 渲染为空（可能字段缺失）
+### x_empty_kv_grid @ 160
+(无)
+### x_empty_list @ 160
+[!!] 块类型 list 渲染为空（可能字段缺失）
+### x_empty_next_steps @ 160
+[!!] 块类型 next_steps 渲染为空（可能字段缺失）
+### x_empty_numbered @ 160
+[!!] 块类型 numbered 渲染为空（可能字段缺失）
+### x_empty_progress @ 160
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0.0% -
+### x_empty_quote @ 160
+| 
+### x_empty_refs @ 160
+[!!] 块类型 refs 渲染为空（可能字段缺失）
+### x_empty_section @ 160
+  ────────────────────────────────────────────────────────────────────────────  ────────────────────────────────────────────────────────────────────────────[0m
+### x_empty_steps @ 160
+(无步骤)
+### x_empty_table @ 160
+(空表格)
+### x_empty_text @ 160
+
+### x_empty_title @ 160
+
+▐▌  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+### x_empty_tree @ 160
+(空树)
+### x_invalid_int @ 160
+[!!] 无效块（不是字典）：123
+### x_invalid_list @ 160
+[!!] 无效块（不是字典）：['a', 'b']
+### x_invalid_none @ 160
+[!!] 无效块（不是字典）：None
+### x_invalid_str @ 160
+[!!] 无效块（不是字典）：'just a string'
+### x_katakana @ 160
+ｱｲｳ アイウ
+### x_kv_grid3 @ 160
+  k0 v0                                                k1 v1                                                k2 v2                                               
+  k3 v3                                                k4 v4                                                k5 v5                                               
+### x_list_many @ 160
+  - 条目0                                 - 条目1                                 - 条目2                                 - 条目3
+  - 条目4                                 - 条目5                                 - 条目6                                 - 条目7
+  - 条目8                                 - 条目9                                 - 条目10                                - 条目11
+### x_long_ascii @ 160
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+### x_long_cjk @ 160
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉汉
+汉汉汉汉汉汉
+### x_long_code @ 160
+[2m┌─[0m[2m python [0m[2m───────────────────────────────────────────────────────────┐[0m
+[2m│[0m [2m 1[0m  v [38;5;252m=[0m [38;5;120m'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww[0m[2m│[0m
+[2m└────────────────────────────────────────────────────────────────────┘[0m
+### x_long_kv @ 160
+k  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv[0m
+  vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+### x_long_list_item @ 160
+  - yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+    yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+### x_long_numbered_item @ 160
+  1. zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+    zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+### x_long_path @ 160
+/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/seg
+ment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment
+/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/segment/seg
+ment/segment
+### x_long_table_cell @ 160
+▐ cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+▐ cccccccccccccccccccccccccccccccccccccccccccccccc
+### x_long_words @ 160
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word 
+word word word word word word word word word word word word word word word word word word word word word word word word word word word
+### x_nul_bel @ 160
+a bc
+### x_numbered_many @ 160
+   1. 步骤0                                  2. 步骤1                                  3. 步骤2                                  4. 步骤3
+   5. 步骤4                                  6. 步骤5                                  7. 步骤6                                  8. 步骤7
+   9. 步骤8                                 10. 步骤9                                 11. 步骤10                                12. 步骤11
+### x_osc8 @ 160
+]8;;https://example.com\link]8;;\
+### x_steps_many @ 160
+  [ok] 1. 步骤0       [ok] 2. 步骤1       [ok] 3. 步骤2       [ok] 4. 步骤3       [ok] 5. 步骤4       [ok] 6. 步骤5       [ok] 7. 步骤6       [ok] 8. 步骤7
+### x_unknown_type @ 160
+[!!] 未知块类型: definitely_unknown
+   可用类型见 styled_output 文档；请改用合法块，勿用占位符。
+### x_wide_table @ 160
+╭────────────────────────────────────────────────────┬───────┬─────────────┬───────────────────┬─────────────────────────┬───────────────────────────────╮
+│ a                                                  │ b     │ c           │ d                 │ e                       │ f                             │
+├────────────────────────────────────────────────────┼───────┼─────────────┼───────────────────┼─────────────────────────┼───────────────────────────────┤
+│ 1                                                  │ 2     │ 3           │ 4                 │ 5                       │ 6                             │
+│ 较长内容                                           │ x     │ yy          │ zzz               │ wwww                    │ vvvvv                         │
+╰────────────────────────────────────────────────────┴───────┴─────────────┴───────────────────┴─────────────────────────┴───────────────────────────────╯
+### x_zwsp_bom @ 160
+﻿a​b‍c

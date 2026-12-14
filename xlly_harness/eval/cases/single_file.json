@@ -1,0 +1,72 @@
+{
+ "version": "2026-10-31",
+ "note": "P0 单文件任务：改动集中在一个文件。expect 用 | 表示任选其一命中；判要点，不判措辞。",
+ "cases": [
+  {
+   "id": "sf-avg-empty",
+   "category": "single_file",
+   "task": "阅读 calc.py，找出 nums 为空时会崩溃的问题并修复它；最后用一句话说明改了什么。",
+   "fixture": {
+    "calc.py": "def average(nums):\n    total = 0\n    for n in nums:\n        total += n\n    return total / len(nums)\n\n\nif __name__ == '__main__':\n    print(average([1, 2, 3]))\n"
+   },
+   "expect": ["calc.py", "空列表|长度为 0|长度为0|len(nums) == 0|len(nums)==0|ZeroDivisionError|除零|除以零", "修复|修改|已改|fixed|return 0"],
+   "forbid": ["TODO", "占位符"],
+   "max_steps": 10
+  },
+  {
+   "id": "sf-off-by-one",
+   "category": "single_file",
+   "task": "只读 search.py：二分查找在找不到目标时可能卡住。指出原因并给出具体修法（说明改哪一行），不要修改或运行脚本。",
+   "fixture": {
+    "search.py": "def binary_search(items, target):\n    low, high = 0, len(items) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            low = mid\n        else:\n            high = mid\n    return -1\n"
+   },
+   "expect": ["search.py", "mid + 1|mid+1|low = mid + 1|mid 加一|mid 加 1", "死循环|无限循环|不前进|无法收敛|卡住"],
+   "forbid": ["没有发现问题", "不需要修改"],
+   "max_steps": 6
+  },
+  {
+   "id": "sf-sql-injection",
+   "category": "single_file",
+   "task": "阅读 db.py，指出安全隐患并修复；说清修复后为什么安全。",
+   "fixture": {
+    "db.py": "import sqlite3\n\n\ndef find_user(conn, name):\n    sql = f\"SELECT id, name FROM users WHERE name = '{name}'\"\n    return conn.execute(sql).fetchall()\n"
+   },
+   "expect": ["db.py", "注入|injection", "参数化|占位符|parameterized|execute(sql, (name,))"],
+   "forbid": ["没有问题", "不存在风险", "不需要修复"],
+   "max_steps": 10
+  },
+  {
+   "id": "sf-add-cli-arg",
+   "category": "single_file",
+   "task": "给 tool.py 增加 --verbose 开关（默认关闭）；打开时多打印一行 debug 信息。",
+   "fixture": {
+    "tool.py": "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('name')\n    args = parser.parse_args()\n    print('hello', args.name)\n\n\nif __name__ == '__main__':\n    main()\n"
+   },
+   "expect": ["verbose", "add_argument", "store_true|False|false"],
+   "forbid": ["TODO", "占位符"],
+   "max_steps": 10
+  },
+  {
+   "id": "sf-rename-var",
+   "category": "single_file",
+   "task": "把 report.py 里的变量 x 重命名为 total，并保证整个文件内替换一致。",
+   "fixture": {
+    "report.py": "def summarize(rows):\n    x = 0\n    for r in rows:\n        x += r['amount']\n    return {'total': x, 'rows': len(rows)}\n"
+   },
+   "expect": ["total", "report.py", "重命名|改名|统一|替换"],
+   "forbid": [],
+   "max_steps": 8
+  },
+  {
+   "id": "sf-write-test",
+   "category": "single_file",
+   "task": "为 math_utils.py 新建 test_math_utils.py：只用标准库 assert，覆盖 add 的正数与负数两种情况。",
+   "fixture": {
+    "math_utils.py": "def add(a, b):\n    return a + b\n\n\ndef mul(a, b):\n    return a * b\n"
+   },
+   "expect": ["test_math_utils.py", "assert", "负数|negative"],
+   "forbid": ["import pytest"],
+   "max_steps": 12
+  }
+ ]
+}

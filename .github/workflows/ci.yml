@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装（零第三方运行时依赖）
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: eval 基准（静态层）
+        run: python tests/eval/run_eval.py
+
+      - name: 冒烟测试
+        run: python tests/smoke_test.py
+
+      - name: 快组回归（清单漂移即失败）
+        run: python tests/run_quick.py --strict
+
+      - name: 文档事实/契约检查
+        run: python scripts/gen_ai_docs.py --check
+
+      - name: 仓库卫生（敏感/运行态路径不入索引）
+        run: python tests/repo_hygiene_test.py
+
+  pty:
+    # Windows 才有当前项目的真实 ConPTY/PTY 冒烟路径；失败只作提示，不能伪装通过。
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: TUI PTY 冒烟（informational）
+        run: python scripts/tui_pty_smoke.py
+
+  posix-pty:
+    # POSIX 标准库 pty：Linux/macOS 真终端路径（informational）
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: TUI POSIX PTY 冒烟（informational）
+        run: python scripts/tui_posix_pty_smoke.py

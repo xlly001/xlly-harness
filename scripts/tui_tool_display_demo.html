@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TUI 工具显示：修复前 / 后</title>
+<style>  body{background:#0d1117;color:#c9d1d9;font:14px/1.7 ui-monospace,Menlo,Consolas,monospace;margin:0;padding:24px}
+  h1{font-size:18px;color:#e6edf3;margin:0 0 4px}
+  .sub{color:#8b949e;margin:0 0 20px;font-size:13px}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 18px;margin-bottom:20px}
+  .card h2{font-size:14px;margin:0 0 12px;color:#e6edf3}
+  .card.before{border-color:#6e2a2a}
+  .card.after{border-color:#2a6e3a}
+  .row{display:flex;align-items:center;gap:10px;padding:4px 0;white-space:nowrap;overflow:hidden}
+  .ico{font-size:15px;width:18px;text-align:center;flex:0 0 18px}
+  .txt{color:#e6edf3}
+  .suf{color:#8b949e;font-size:12px}
+  .st{margin-left:auto;color:#3fb950;font-size:12px}
+  .st.fail{color:#f85149}
+  .note{color:#8b949e;font-size:12px;margin-top:10px}</style></head><body>
+<h1>TUI 工具调用显示 · 修复前 vs 修复后</h1>
+<p class="sub">图标与颜色取自代码真实分类（ui_spec.tool_role + tui_app.tool_icon）。修复前约 94% 的工具退化为同一个菱形符号加灰色，且只显示工具名。</p>
+
+<div class="card before">
+  <h2>修复前（用户截图里的样子）</h2>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">run_shell</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">read_file</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">write_file</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">edit_file</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">grep</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">web_search</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">remember</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">spawn_subagent</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">ask_user</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">win_screenshot</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">ckg_query</span><span class="suf"></span><span class="st ">·</span></div>
+<div class="row"><span class="ico" style="color:#5C6773">◇</span><span class="txt">web_fetch</span><span class="suf"></span><span class="st ">·</span></div>
+  <div class="note">所有工具都是同一个 ◇ 加灰色，且只有工具名 —— 这就是"调用的工具都显示同样的字符"。</div>
+</div>
+
+<div class="card after">
+  <h2>修复后（按类别上色 + 语义摘要 + 参数明细 + diff）</h2>
+<div class="row"><span class="ico" style="color:#5CD7EE">$</span><span class="txt">python probe_cost.py</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#6EE7A0">→</span><span class="txt">读取 xlly_harness/cli/tui_app.py</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#FFC46B">←</span><span class="txt">修改 scripts/fix.py</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#FFC46B">←</span><span class="txt">修改 core.py</span><span class="suf"> · +1/-1</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#56D68A">✱</span><span class="txt">搜索 def render_frame</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#76BEFF">◈</span><span class="txt">搜索 opencode tui 实现</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#B296FF">✦</span><span class="txt">记忆 · 用户坚持中文回复</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#FFC850">⊕</span><span class="txt">子Agent · 审查支付模块</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#FFC850">⊕</span><span class="txt">等你拍板：选方案 A 还是 B？</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#FF8ACD">▤</span><span class="txt">设备操作 · screen.png</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#56D68A">✱</span><span class="txt">ckg_query · render 调用链</span><span class="suf"> · 3 行</span><span class="st ">✓</span></div>
+<div class="row"><span class="ico" style="color:#FF7A85">◈</span><span class="txt">抓取 https://opencode.ai/docs/tui/</span><span class="suf"> · 失败</span><span class="st fail">✗ 失败</span></div>
+  <div class="note">10 类图标（→ ← $ ✱ ◈ ▤ ✦ ⚙ ⊕ ▦）按 tool_role 自动取；读写类折叠态给 diff，
+命令类给输出预览，提问类给"等你拍板"。<b>展开后先显示传入参数</b>（键对齐 + 规模提示 + shell/json 语法高亮，
+对齐 CLI 的 fmt_tool_args），再显示结果正文。</div>
+</div>
+</body></html>

@@ -1,0 +1,49 @@
+{
+ "date": "2026-10-23",
+ "version": "0.40.0",
+ "mode": "offline-mock",
+ "elapsed_s": 0.9,
+ "passed": false,
+ "fails": [
+  "A 建会话（sessions/default/port-demo.json）+ 笔记文件",
+  "A->U 盘：会话/notes 同步到 U 盘",
+  "U 盘->B：B 恢复会话文件 + notes",
+  "B 恢复后继续会话成功（同一 --session 接力）"
+ ],
+ "steps": [
+  {
+   "step": 0,
+   "name": "mock provider",
+   "ok": true
+  },
+  {
+   "step": 1,
+   "name": "设备 A 建会话/写文件",
+   "ok": [],
+   "rc": 0,
+   "session_files": 0
+  },
+  {
+   "step": 2,
+   "name": "A->U 盘同步",
+   "ok": false,
+   "actions": 6
+  },
+  {
+   "step": 3,
+   "name": "U 盘->B 恢复",
+   "ok": false
+  },
+  {
+   "step": 4,
+   "name": "设备 B 继续会话",
+   "ok": false,
+   "rc": 0
+  }
+ ],
+ "data_roots": {
+  "devA": "C:\\Users\\<user>\\AppData\\Local\\Temp\\xlly-portability-gzol__ru\\devA",
+  "usb": "C:\\Users\\<user>\\AppData\\Local\\Temp\\xlly-portability-gzol__ru\\usb",
+  "devB": "C:\\Users\\<user>\\AppData\\Local\\Temp\\xlly-portability-gzol__ru\\devB"
+ }
+}

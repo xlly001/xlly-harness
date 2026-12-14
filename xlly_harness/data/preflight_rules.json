@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "enabled": true,
+  "fail_mode": "open",
+  "rules": [
+    {
+      "id": "A-env-ready",
+      "enabled": true,
+      "match": {
+        "tool": ["win_*", "uia_*", "browser_*"],
+        "tool_exclude": ["win_caps"]
+      },
+      "require": {
+        "probe_tool": "win_caps",
+        "probe_args": {"force": false},
+        "pass_when": {
+          "type": "output_not_contains",
+          "values": ["[!!]"]
+        }
+      },
+      "cache_ttl_sec": 120,
+      "on_fail": {
+        "message": "规则 A 拦截：目标环境未就绪（调用前必须先探测）",
+        "hint": "先跑 {{probe_tool}} 确认依赖/设备状态，再重试 {{tool}}"
+      }
+    },
+    {
+      "id": "B-live-evidence",
+      "enabled": true,
+      "match": {
+        "tool": ["styled_output", "render", "create_markdown", "create_docx"],
+        "args_regex": ["本机没", "本机未", "未插", "不存在", "不支持", "没安装", "MISSING"]
+      },
+      "require": {
+        "evidence_within_turn": true,
+        "window_sec": 180,
+        "evidence_tools": [
+          "win_which", "win_caps", "win_hardware", "win_net", "win_disk",
+          "run_shell", "run_shell_bg", "list_apps", "current_app",
+          "android_*", "uia_*", "device_info", "storage_info"
+        ]
+      },
+      "on_fail": {
+        "message": "规则 B 拦截：输出里有环境断言，但本回合没有取过证",
+        "hint": "先跑取证工具（如 win_which / win_hardware / run_shell）确认现状，再重新输出结论"
+      }
+    }
+  ]
+}

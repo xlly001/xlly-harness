@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轨迹 · XLLY</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+  <a href="/">对话</a>
+  <a href="/static/manage.html">控制台</a>
+  <a href="/events.html">事件</a>
+  <a href="/workflows.html">工作流</a>
+  <a href="/traces.html" class="active">轨迹</a>
+  <a href="/schedule.html">定时</a>
+  <a href="/logs.html">日志</a>
+</nav>
+<main class="split">
+  <aside>
+    <h2>轨迹列表</h2>
+    <div id="list"></div>
+  </aside>
+  <section id="detail">
+    <h2>详情</h2>
+    <p class="muted">从左边选一条轨迹</p>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+let traces = [];
+async function loadList() {
+  const d = await API.get('/api/traces');
+  traces = d.traces;
+  const el = document.getElementById('list');
+  el.innerHTML = '';
+  for (const t of traces.slice().reverse()) {
+    const div = document.createElement('div');
+    div.className = 'trace-row';
+    div.innerHTML = `
+      <span class="ts">${t.ts ? t.ts.slice(11,19) : '?'}</span>
+      <code>${t.id}</code>
+      <span class="meta">${t.duration_ms}ms · ${t.spans}</span>
+    `;
+    div.querySelector('code').onclick = () => showDetail(t.id);
+    el.appendChild(div);
+  }
+}
+async function showDetail(id) {
+  const d = await API.get('/api/traces/' + id);
+  const el = document.getElementById('detail');
+  el.innerHTML = '<h2>轨迹 ' + id + '</h2>';
+  const spans = {};
+  const roots = [];
+  for (const r of d.records) {
+    if (r.type === 'span_start') spans[r.span_id] = {info: r, children: [], events: []};
+  }
+  for (const r of d.records) {
+    if (r.type === 'span_start') {
+      const n = spans[r.span_id];
+      if (r.parent && spans[r.parent]) spans[r.parent].children.push(n);
+      else roots.push(n);
+    } else if (r.type === 'span_end') {
+      const n = spans[r.span_id];
+      if (n) n.end = r;
+    } else if (r.type === 'event') {
+      const n = spans[r.span_id];
+      if (n) n.events.push(r);
+    }
+  }
+  renderTree(roots, el, 0);
+}
+function renderTree(nodes, parent, depth) {
+  for (const n of nodes) {
+    const div = document.createElement('div');
+    div.className = 'span ' + n.info.kind;
+    div.style.paddingLeft = (depth * 14) + 'px';
+    const dur = n.end ? n.end.duration_ms + 'ms' : '…';
+    div.innerHTML = `<span class="name">${n.info.name}</span>
+                     <span class="dur">${dur}</span>`;
+    parent.appendChild(div);
+    for (const e of n.events) {
+      const ed = document.createElement('div');
+      ed.className = 'span-event';
+      ed.style.paddingLeft = ((depth + 1) * 14) + 'px';
+      ed.textContent = '- ' + e.name + ' ' + JSON.stringify(e.data).slice(0, 80);
+      parent.appendChild(ed);
+    }
+    renderTree(n.children, parent, depth + 1);
+  }
+}
+loadList();
+</script>
+</body>
+</html>

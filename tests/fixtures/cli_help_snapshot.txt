@@ -1,0 +1,19 @@
+# `xlly --help` 快照（记录现状，不代替断言）
+# 生成方式：python -m xlly_harness.cli.repl --help 的「用法」块逐行摘录
+# 覆盖：entry.COMMANDS 全部 16 个子命令；顺序与 COMMANDS 一致
+  xlly init      首启向导：选模型/填 key/数据根/权限档 + 健康检查（--yes 非交互）
+  xlly run       非交互执行一轮任务；支持 -p、管道输入、--json/--jsonl
+  xlly eval      能力评测：run 跑用例出报告 / diff 对比质量 Δ 与 token Δ
+  xlly sessions  列出会话；--json 供脚本/编辑器用
+  xlly switch    切换后端当前会话：xlly switch <名字>（只切已有）
+  xlly model     模型：list/use/key/add（配 key：xlly model key <名字> <key>）
+  xlly config    查看/设置配置（脱敏）：xlly config [get|set]
+  xlly doctor    全量自检：平台/python/数据根/权限/adb/网络/磁盘/密钥（--json）
+  xlly sync      三端同步：xlly sync [--go]（默认 dry-run 列步骤）
+  xlly web       启动 Web 控制台（xlly-saas gateway + 前端）
+  xlly update    检查新版本：xlly update --check
+  xlly support   收集脱敏诊断包：xlly support bundle
+  xlly tui       全屏 TUI（opencode 式界面；Ctrl+X 组合键，备用屏幕）
+  xlly superagent 并发内核：N 个 Session + DAG + HITL 审批（交互终端上 TUI 大屏）
+  xlly version   打印版本号（等价于 xlly --version）
+  xlly help      查看子命令用法（xlly help <命令>）

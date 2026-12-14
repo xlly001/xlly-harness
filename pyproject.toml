@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xlly-harness"
+version = "0.46.0"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+xlly-server = "xlly_harness.server.app:main"
+xlly = "xlly_harness.cli.repl:main"
+# [2026-10-05 新增] 固定底栏 CLI。原先 fcli 做好了但**没有任何命令能进它** ——
+# pick_program() 只认 repl/wui，XLLY_UI=fcli 会静默回落到 repl。
+# 补上独立入口，并让 pick_program 认 fcli。
+xlly-fcli = "xlly_harness.cli.fcli:main"
+# [2026-09-29] share.py 已补回（按 client SDK 重新实现），入口恢复
+xlly-share = "xlly_harness.share:handle_shared"
+xlly-sched = "xlly_harness.scheduler.runner:run_foreground"
+# [2026-10-01 P3] 原指向 xlly_harness.web.server:start（已弃用的独立旧服务，
+# 功能被 server/app.py 完全覆盖，且与 xlly-server 抢 8765 端口）。
+# 现别名到主服务入口，行为与 xlly-server 一致，不会再起一个冲突进程。
+xlly-web = "xlly_harness.server.app:main"
+xlly-daemon = "xlly_harness.boot.daemon:run"
+# [2026-09-29] daemon.py 已补回（cli_send 基于 client SDK 实现），入口恢复
+xlly-send = "xlly_harness.daemon:cli_send"
+xlly-mcp = "xlly_harness.mcp.server:run"
+
+[tool.setuptools.packages.find]
+include = ["xlly_harness*"]
+# [2026-09-28 fix] 本包树依赖 PEP 420 命名空间包（多数子目录无 __init__.py），
+# 必须开启 namespaces，否则 find_packages 发现 0 个包、pip install 装不上任何东西。
+namespaces = true
+
+[tool.setuptools.package-data]
+# [2026-10-04] 原为 "xlly_harness.web" = ["static/*", "sw.js"]。
+# web/static 与 sw.js 已随「只保留 saas 版 Web」删除，这两条 glob 现在什么都
+# 匹配不到，留着只会让人以为包里还有前端资源，故移除。
+# 若将来 web/ 下重新放静态资源，在这里补回对应 glob。
+# 需要保留的静态资源目前在 xlly_harness/data/（model_catalog_online.json、
+# preflight_rules.json），由 PEP 420 命名空间包机制随包分发。

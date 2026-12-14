@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "glyph_mode": "unicode",
+  "frames": {
+    "message_flow": {
+      "sha16": "855efb7bad074d8a",
+      "cols": 80,
+      "rows": 24,
+      "bytes": 2678
+    },
+    "code_block": {
+      "sha16": "ab84ce37cf4beb19",
+      "cols": 80,
+      "rows": 24,
+      "bytes": 2696
+    },
+    "diff_view": {
+      "sha16": "205259a124c8fc50",
+      "cols": 80,
+      "rows": 24,
+      "bytes": 2695
+    },
+    "table": {
+      "sha16": "3121c5ddc7554a82",
+      "cols": 90,
+      "rows": 24,
+      "bytes": 3057
+    },
+    "dialog": {
+      "sha16": "e5ebb4e84c844d1e",
+      "cols": 80,
+      "rows": 24,
+      "bytes": 2708
+    },
+    "sidebar_footer": {
+      "sha16": "86b3a0216381dec7",
+      "cols": 100,
+      "rows": 24,
+      "bytes": 2841
+    },
+    "narrow_40": {
+      "sha16": "761e4a7c3d97fd50",
+      "cols": 40,
+      "rows": 16,
+      "bytes": 1288
+    },
+    "wide_200": {
+      "sha16": "ae6e94adbf5d7577",
+      "cols": 200,
+      "rows": 30,
+      "bytes": 7947
+    }
+  }
+}

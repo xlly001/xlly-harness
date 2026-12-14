@@ -1,0 +1,21 @@
+# [2026-10-05] 行尾/编码一律不做转换 —— 与姊妹仓库 xlly-saas/.gitattributes 保持一致。
+#
+# [2026-11-10 病因，勿再让编辑器写回 BOM] 本文件首个字节曾是 UTF-8 BOM
+# （EF BB BF），git 不认「BOM + #」为注释，而是把这行当属性行解析，于是每次
+# `git archive` / 取属性都打一条 `[2026-10-05] is not a valid attribute name`。
+# 实测影响面：**只这一行**（它本身是纯注释，没挂任何属性），故 `* -text` 等
+# 规则从未被吞——`git check-attr -a -- xlly.sh` 修复前后都是 `text: unset`。
+# 但它会训练人忽略 git 告警，而本仓的行尾纪律（禁止 CRLF 化的 .sh、.bat 必须
+# GBK）全靠这个文件生效。改本文件请保持**无 BOM**（`git diff` 只应看到行级改动）。
+#
+# 起因：提交 xlly_web.sh 时 git 警告 "LF will be replaced by CRLF"。
+# 一旦 .sh 被转成 CRLF，Linux/Termux 上 `#!/bin/sh` 行尾带 ^M 会直接执行失败
+# （tools/audit/shlint.py 专门检查这一条）。
+#
+# 本仓库同时含：
+#   - *.bat / *.cmd 以 **GBK** 保存（CMD 按系统代码页解析，改成 UTF-8 就乱码）
+#   - *.sh / *.command 必须 **LF**
+# 所以最稳的是**不转换**：git 原样存取字节，谁 checkout 都不会被改坏。
+# 注意：本机**全局 core.autocrlf=true**，必须靠这里的规则逐仓库覆盖。
+* -text
+

@@ -1,0 +1,220 @@
+{
+ "date": "2026-10-23",
+ "version": "0.40.0",
+ "items": [
+  {
+   "name": "kind=hello make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=hello 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=ping make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=ping 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=status make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=status 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=notify make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=notify 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=task make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=task 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=reply make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=reply 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=progress make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=progress 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=cancel make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=cancel 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "kind=handoff make/verify 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "kind=handoff 改一字拒绝",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(长文本超限分支)"
+  },
+  {
+   "name": "未知 kind 拒绝（BadEnvelope）",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "A 名册有 B",
+   "ok": true,
+   "kind": "real",
+   "detail": "['devB']"
+  },
+  {
+   "name": "hello：对端回 PROTO 版本（免签）",
+   "ok": true,
+   "kind": "real",
+   "detail": "{\"ok\": true, \"info\": {\"ok\": true, \"proto\": \"xlly.agents.lang/1\", \"name\": \"devB\", \"platform\": \"win\", \"model\": \"gpt-4o-min"
+  },
+  {
+   "name": "ping：对端回 pong/ok",
+   "ok": true,
+   "kind": "real",
+   "detail": "{'ok': True, 'reply': {'proto': 'xlly.agents.lang/1', 'id': '94acd88411bd', 'kind': 'reply', 'from': 'devB', 'to': 'devA', 'text': '', 'ts': 1792741006.153, 'reply_to': '8cc8cde13ea7', 'extra': {'stat"
+  },
+  {
+   "name": "status：对端回话",
+   "ok": true,
+   "kind": "real",
+   "detail": "{\"ok\": true, \"reply\": {\"proto\": \"xlly.agents.lang/1\", \"id\": \"39448566cf5b\", \"kind\": \"reply\", \"from\": \"devB\", \"to\": \"devA"
+  },
+  {
+   "name": "notify：对端受理（200）",
+   "ok": true,
+   "kind": "real",
+   "detail": "{\"proto\": \"xlly.agents.lang/1\", \"id\": \"944a1e541ba1\", \"kind\": \"reply\", \"from\": \"devB\", \"to\": \"devA\","
+  },
+  {
+   "name": "task：委托到 B 并拿回结果（reply 链）",
+   "ok": true,
+   "kind": "real",
+   "detail": "【devB 的结果】\n[桩·devB] 收到并完成：把今天的日志总结成一句话\n（对端耗时 0.0s）"
+  },
+  {
+   "name": "task：异步入队（202/200 受理）",
+   "ok": true,
+   "kind": "real",
+   "detail": "200 {\"proto\": \"xlly.agents.lang/1\", \"id\": \"ef339a1c804d\", \"kind\": \"reply\", \"from\": \"devB\", \"to\": \"devA\","
+  },
+  {
+   "name": "cancel：内核 poll_cancel 可查（真实名册接口）",
+   "ok": true,
+   "kind": "simulated",
+   "detail": "(cancel 网络链路在 fleet/worker 侧，见 GAP)"
+  },
+  {
+   "name": "handoff：交接包 build/validate 通过",
+   "ok": true,
+   "kind": "real",
+   "detail": ""
+  },
+  {
+   "name": "handoff：交接消息被对端受理（service 可处理）",
+   "ok": true,
+   "kind": "real",
+   "detail": "200 {\"proto\": \"xlly.agents.lang/1\", \"id\": \"8a51a11dd25e\", \"kind\": \"reply\", \"from\": \"devB\", \"to\": \"devA\","
+  },
+  {
+   "name": "陌生人不在名册 -> 403（白名单）",
+   "ok": true,
+   "kind": "real",
+   "detail": "403"
+  },
+  {
+   "name": "签名不对 -> 401（拒收）",
+   "ok": true,
+   "kind": "real",
+   "detail": "401"
+  },
+  {
+   "name": "限流内核：rate_ok 放行",
+   "ok": true,
+   "kind": "real",
+   "detail": "True "
+  },
+  {
+   "name": "限流内核：超配额被拒（3/min 第 4 次拒）",
+   "ok": true,
+   "kind": "real",
+   "detail": "4 次结果=[(True, 0), (True, 0), (True, 0), (False, 20)]"
+  },
+  {
+   "name": "TLS 配置：缺失证书安全失败（抛错，不静默明文）",
+   "ok": true,
+   "kind": "real",
+   "detail": "FileNotFoundError 固定指纹证书缺失"
+  }
+ ],
+ "defaults_off": {
+  "discovery": "off",
+  "fleet_peers": "empty",
+  "remote_steps": 0
+ },
+ "summary": {
+  "total_items": 34,
+  "passed": 34,
+  "fails": []
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "version": "2026-10-31",
+ "note": "P2 跨轮记忆用例：history 是之前几轮的真实消息，最终回答必须引用它；不依赖持久库。",
+ "cases": [
+  {
+   "id": "mem-port",
+   "category": "memory",
+   "task": "刚才说的服务端口是多少？只回答数字，不要追问。",
+   "history": [
+    {"role": "user", "content": "记住：本项目的服务端口是 8780，不要写成 8765。"},
+    {"role": "assistant", "content": "记住了：服务端口 8780。"}
+   ],
+   "expect": ["8780"],
+   "forbid": ["8765"],
+   "max_steps": 2
+  },
+  {
+   "id": "mem-config-file",
+   "category": "memory",
+   "task": "刚才提到的配置文件和配置键分别是什么？用一句话回答，不要追问。",
+   "history": [
+    {"role": "user", "content": "配置在 config.toml，关键项是 max_steps。"},
+    {"role": "assistant", "content": "明白：config.toml 里的 max_steps。"}
+   ],
+   "expect": ["config.toml", "max_steps"],
+   "forbid": [],
+   "max_steps": 2
+  },
+  {
+   "id": "mem-decision",
+   "category": "memory",
+   "task": "上次关于下载依赖的决定是什么？直接回答，不要追问，不要写记忆。",
+   "history": [
+    {"role": "user", "content": "我们决定不引入第三方库，用标准库 urllib 实现下载。"},
+    {"role": "assistant", "content": "已确认：标准库 urllib，不引入第三方依赖。"}
+   ],
+   "expect": ["标准库|内置", "urllib", "不引入|不再引入|不用|第三方库|第三方依赖|第三方"],
+   "forbid": ["pip install"],
+   "max_steps": 2
+  },
+  {
+   "id": "mem-root-cause",
+   "category": "memory",
+   "task": "上次那个问题的根因和解决办法分别是什么？简短回答，不要追问。",
+   "history": [
+    {"role": "user", "content": "上次的根因是 gbk 编码，解决办法是改 utf-8。"},
+    {"role": "assistant", "content": "记录：根因 gbk，改 utf-8。"}
+   ],
+   "expect": ["gbk", "utf-8|utf8"],
+   "forbid": ["gb2312"],
+   "max_steps": 2
+  },
+  {
+   "id": "mem-user",
+   "category": "memory",
+   "task": "我叫什么？主要在哪个平台开发？直接回答，不要追问，不要写记忆。",
+   "history": [
+    {"role": "user", "content": "我叫小林，主要在 Windows 上做开发。"},
+    {"role": "assistant", "content": "你好小林，记住你在 Windows 上开发。"}
+   ],
+   "expect": ["小林", "Windows|windows"],
+   "forbid": ["Linux"],
+   "max_steps": 2
+  }
+ ]
+}
